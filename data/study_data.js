@@ -10,28 +10,28 @@ window.LISAN_STUDY = {
         {
           "kind": "def",
           "title": "隶属、包含与空集",
-          "core": "$A \\subseteq B \\iff \\forall x \\in A, x \\in B$；$A = B \\iff A \\subseteq B \\land B \\subseteq A$。\n空集 $\\varnothing = \\{x \\mid x \\neq x\\}$；对任意集合 $A$ 恒有 $\\varnothing \\subseteq A$、$A \\subseteq A$。",
-          "detail": "证 $\\varnothing \\subseteq A$：前件 $x \\in \\varnothing$ 恒假，故蕴含式 $x \\in \\varnothing \\to x \\in A$ 恒真。罗素悖论：构造 $T=\\{A \\mid A \\notin A\\}$ 会导致 $T \\in T \\iff T \\notin T$ 矛盾，故 $T$ 为真类而非集合。",
+          "core": "$A \\subseteq B \\iff \\forall x \\in A, x \\in B$；\n$A = B \\iff A \\subseteq B \\land B \\subseteq A$。\n空集 $\\varnothing = \\{x \\mid x \\neq x\\}$；\n对任意集合 $A$ 恒有 $\\varnothing \\subseteq A$、$A \\subseteq A$。",
+          "detail": "证 $\\varnothing \\subseteq A$：前件 $x \\in \\varnothing$ 恒假，故蕴含式 $x \\in \\varnothing \\to x \\in A$ 恒真。\n罗素悖论：构造 $T=\\{A \\mid A \\notin A\\}$ 会导致 $T \\in T \\iff T \\notin T$ 矛盾，故 $T$ 为真类而非集合。",
           "search_kw": "空集"
         },
         {
           "kind": "trap",
           "title": "隶属与包含易错辨析",
           "core": "$\\varnothing \\neq \\{\\varnothing\\}$，且 $\\varnothing \\notin \\varnothing$ 但 $\\varnothing \\subseteq \\varnothing$。\n对空集幂集：$2^\\varnothing = \\{\\varnothing\\}$，$2^{2^\\varnothing} = \\{\\varnothing, \\{\\varnothing\\}\\}$，故 $\\varnothing \\in 2^\\varnothing \\land \\varnothing \\subseteq 2^\\varnothing$。",
-          "detail": "判别口诀：$x \\in S$ 看 $x$ 是否为 $S$ 的直接成员；$A \\subseteq S$ 看 $A$ 剥掉最外层花括号后的每个成员是否均属于 $S$。",
+          "detail": "判别口诀：$x \\in S$ 看 $x$ 是否为 $S$ 的直接成员；\n$A \\subseteq S$ 看 $A$ 剥掉最外层花括号后的每个成员是否均属于 $S$。",
           "search_kw": "幂集"
         },
         {
           "kind": "def",
           "title": "幂集及其单调性",
           "core": "幂集 $\\mathcal{P}(A) = 2^A = \\{S \\mid S \\subseteq A\\}$，有限集基数 $|2^A| = 2^{|A|}$。\n单调等价：$A \\subseteq B \\iff 2^A \\subseteq 2^B$。",
-          "detail": "$|2^X|=2^n$ 归纳骨架：取 $x_{k+1} \\in X$，不含 $x_{k+1}$ 的子集为 $\\mathcal{P}(X\\setminus\\{x_{k+1}\\})$ 共 $2^k$ 个，含 $x_{k+1}$ 的子集与之双射对应亦 $2^k$ 个，合计 $2^{k+1}$。逆向 $2^A \\subseteq 2^B \\implies A \\in 2^A \\subseteq 2^B \\implies A \\subseteq B$。",
+          "detail": "$|2^X|=2^n$ 归纳骨架：取 $x_{k+1} \\in X$，不含 $x_{k+1}$ 的子集为 $\\mathcal{P}(X\\setminus\\{x_{k+1}\\})$ 共 $2^k$ 个，含 $x_{k+1}$ 的子集与之双射对应亦 $2^k$ 个，合计 $2^{k+1}$。\n逆向 $2^A \\subseteq 2^B \\implies A \\in 2^A \\subseteq 2^B \\implies A \\subseteq B$。",
           "search_kw": "幂集"
         },
         {
           "kind": "thm",
           "title": "集合交并差分配律",
-          "core": "吸收等价：$A \\cup B = B \\iff A \\subseteq B \\iff A \\cap B = A$；差化补：$A \\setminus B = A \\cap B^c$。\n广义分配：$A \\cap \\bigcup_{\\xi\\in I} A_\\xi = \\bigcup_{\\xi\\in I}(A \\cap A_\\xi)$，$A \\cup \\bigcap_{\\xi\\in I} A_\\xi = \\bigcap_{\\xi\\in I}(A \\cup A_\\xi)$。\n差对交分配：$A \\cap (B \\setminus C) = (A \\cap B) \\setminus (A \\cap C)$。",
+          "core": "吸收等价：$A \\cup B = B \\iff A \\subseteq B \\iff A \\cap B = A$；\n差化补：$A \\setminus B = A \\cap B^c$。\n广义分配：$A \\cap \\bigcup_{\\xi\\in I} A_\\xi = \\bigcup_{\\xi\\in I}(A \\cap A_\\xi)$，$A \\cup \\bigcap_{\\xi\\in I} A_\\xi = \\bigcap_{\\xi\\in I}(A \\cup A_\\xi)$。\n差对交分配：$A \\cap (B \\setminus C) = (A \\cap B) \\setminus (A \\cap C)$。",
           "detail": "集合相等证明模板：用双向包含（左 $\\subseteq$ 右且右 $\\subseteq$ 左）或元素充要链（$x \\in \\text{左} \\iff \\cdots \\iff x \\in \\text{右}$）。",
           "search_kw": "分配律"
         },
@@ -46,13 +46,13 @@ window.LISAN_STUDY = {
           "kind": "def",
           "title": "笛卡尔积与闭包",
           "core": "笛卡尔积：$A \\times B = \\{(a,b) \\mid a \\in A, b \\in B\\}$，$|A \\times B| = |A| \\cdot |B|$。\n正闭包 $A^+ = \\bigcup_{n=1}^{\\infty} A^n$，克林闭包 $A^* = \\bigcup_{n=0}^{\\infty} A^n = A^0 \\cup A^+$。",
-          "detail": "一般地 $A \\times B \\neq B \\times A$；只要 $A=\\varnothing$ 或 $B=\\varnothing$，就有 $A \\times B = \\varnothing$。",
+          "detail": "一般地 $A \\times B \\neq B \\times A$；\n只要 $A=\\varnothing$ 或 $B=\\varnothing$，就有 $A \\times B = \\varnothing$。",
           "search_kw": "笛卡尔积"
         },
         {
           "kind": "thm",
           "title": "容斥原理核心公式",
-          "core": "全不具有性质 $p_i$：$\\left|\\bigcap_{i=1}^n A_i^c\\right| = |S| - \\sum_{i=1}^n |A_i| + \\sum_{1\\le i<j\\le n}|A_i \\cap A_j| - \\cdots + (-1)^n |A_1 \\cap \\cdots \\cap A_n|$。\n至少具有一种性质：$\\left|\\bigcup_{i=1}^n A_i\\right| = \\sum_{i=1}^n |A_i| - \\sum_{i<j}|A_i \\cap A_j| + \\cdots + (-1)^{n+1}|A_1 \\cap \\cdots \\cap A_n|$。",
+          "core": "全不具有性质 $p_i$：$\\left|\\bigcap_{i=1}^n A_i^c\\right| = |S| - \\sum_{i=1}^n |A_i| + \\sum_{1\\le i<j\\le n}|A_i \\cap A_j| - \\cdots + (-1)^n |A_1 \\cap \\cdots \\cap A_n|$。\n至少具有一种\n性质：$\\left|\\bigcup_{i=1}^n A_i\\right| = \\sum_{i=1}^n |A_i| - \\sum_{i<j}|A_i \\cap A_j| + \\cdots + (-1)^{n+1}|A_1 \\cap \\cdots \\cap A_n|$。",
           "detail": "",
           "search_kw": "容斥"
         },
@@ -116,70 +116,70 @@ window.LISAN_STUDY = {
         {
           "kind": "def",
           "title": "单射、满射与双射",
-          "core": "映射 $f: X \\to Y$ 要求每元象存在且唯一。\n单射：$x_1 \\neq x_2 \\implies f(x_1) \\neq f(x_2)$；满射（$X$ 到 $Y$ 上）：$\\forall y \\in Y, \\exists x \\in X, f(x)=y$。\n双射：单射 $+$ 满射（一一对应，记 $X \\sim Y$）。",
-          "detail": "空集 $\\varnothing$ 到任意集 $Y$ 有且仅有一个空映射。有穷集 $|X|=m, |Y|=n$：单射 $\\implies m \\le n$；满射 $\\implies m \\ge n$；双射 $\\implies m = n$。",
+          "core": "映射 $f: X \\to Y$ 要求每元象存在且唯一。\n单射：$x_1 \\neq x_2 \\implies f(x_1) \\neq f(x_2)$；\n满射（$X$ 到 $Y$ 上）：$\\forall y \\in Y, \\exists x \\in X, f(x)=y$。\n双射：单射 $+$ 满射（一一对应，记 $X \\sim Y$）。",
+          "detail": "空集 $\\varnothing$ 到任意集 $Y$ 有且仅有一个空映射。\n有穷集 $|X|=m, |Y|=n$：单射 $\\implies m \\le n$；\n满射 $\\implies m \\ge n$；\n双射 $\\implies m = n$。",
           "search_kw": "映射"
         },
         {
           "kind": "pattern",
           "title": "有穷集映射计数",
-          "core": "设 $|X|=m, |Y|=n$：\n映射总数 $|Y^X| = n^m$；单射数 $A_n^m = \\frac{n!}{(n-m)!}$；双射数 $n!$（$m=n$）。\n满射数 $\\sum_{k=0}^{n-1} \\binom{n}{k}(-1)^k (n-k)^m$；$X \\to X$ 部分映射总数 $(1+n)^n$。",
-          "detail": "满射计数骨架：设 $P_i$ 为 $y_i \\notin f(X)$ 的映射集，$|P_{i_1}\\cap\\cdots\\cap P_{i_k}|=(n-k)^m$，由容斥得 $|\\bigcap_{i=1}^n \\overline{P_i}|$。部分映射数 $\\sum_{k=0}^n \\binom{n}{k}n^k = (1+n)^n$。",
+          "core": "设 $|X|=m, |Y|=n$：\n映射总数 $|Y^X| = n^m$；\n单射数 $A_n^m = \\frac{n!}{(n-m)!}$；\n双射数 $n!$（$m=n$）。\n满射数 $\\sum_{k=0}^{n-1} \\binom{n}{k}(-1)^k (n-k)^m$；\n$X \\to X$ 部分映射总数 $(1+n)^n$。",
+          "detail": "满射计数骨架：设 $P_i$ 为 $y_i \\notin f(X)$ 的映射集，$|P_{i_1}\\cap\\cdots\\cap P_{i_k}|=(n-k)^m$，由容斥得 $|\\bigcap_{i=1}^n \\overline{P_i}|$。\n部分映射数 $\\sum_{k=0}^n \\binom{n}{k}n^k = (1+n)^n$。",
           "search_kw": "映射"
         },
         {
           "kind": "thm",
           "title": "象与原象运算性质",
           "core": "原象保持全部集合运算（$C,D \\subseteq Y$）：$f^{-1}(C \\star D) = f^{-1}(C) \\star f^{-1}(D)$（$\\star \\in \\{\\cup,\\cap,\\triangle,\\setminus\\}$），$f^{-1}(D^c)=(f^{-1}(D))^c$。\n象的包含关系（$A,B \\subseteq X$）：$f(A\\cup B)=f(A)\\cup f(B)$，$f(A\\cap B) \\subseteq f(A)\\cap f(B)$，$f(A\\setminus B) \\supseteq f(A)\\setminus f(B)$，$f(A\\triangle B) \\supseteq f(A)\\triangle f(B)$，$f(A^c) \\supseteq f(X)\\setminus f(A)$。",
-          "detail": "常值映射反例：取 $f(x)\\equiv 0$，$A=\\{1\\}, B=\\{2\\}$，则 $f(A\\cap B)=\\varnothing \\subsetneq \\{0\\}=f(A)\\cap f(B)$ 且 $f(A\\setminus B)=\\{0\\} \\supsetneq \\varnothing = f(A)\\setminus f(B)$。$f$ 为单射时象对 $\\cap,\\setminus,\\triangle$ 亦取等。",
+          "detail": "常值映射\n反例：取 $f(x)\\equiv 0$，$A=\\{1\\}, B=\\{2\\}$，则 $f(A\\cap B)=\\varnothing \\subsetneq \\{0\\}=f(A)\\cap f(B)$ 且 $f(A\\setminus B)=\\{0\\} \\supsetneq \\varnothing = f(A)\\setminus f(B)$。$f$ 为单射时象对 $\\cap,\\setminus,\\triangle$ 亦取等。",
           "search_kw": "原象"
         },
         {
           "kind": "thm",
           "title": "映射合成与单满反推",
-          "core": "合成 $(g\\circ f)(x) = g(f(x))$ 满足结合律；$f \\circ I_X = I_Y \\circ f = f$。\n正向：$f,g$ 均单/满/双射 $\\implies g\\circ f$ 单/满/双射。\n反推：$g\\circ f$ 单射 $\\implies f$ 单射；$g\\circ f$ 满射 $\\implies g$ 满射；$g\\circ f$ 满射且 $g$ 单射 $\\implies f$ 满射。",
-          "detail": "反推骨架：(1) $f(x_1)=f(x_2) \\implies g(f(x_1))=g(f(x_2)) \\implies x_1=x_2$。(2) $\\forall z\\in Z, \\exists x, g(f(x))=z$，取 $y=f(x)$ 即得 $g$ 满射。(3) 反证：若 $\\exists y_0 \\notin f(X)$，则 $g(y_0)$ 必有某 $g(f(x_0))=g(y_0)$ 且 $f(x_0)\\neq y_0$，与 $g$ 单射矛盾。",
+          "core": "合成 $(g\\circ f)(x) = g(f(x))$ 满足结合律；\n$f \\circ I_X = I_Y \\circ f = f$。\n正向：$f,g$ 均单/满/双射 $\\implies g\\circ f$ 单/满/双射。\n反推：$g\\circ f$ 单射 $\\implies f$ 单射；\n$g\\circ f$ 满射 $\\implies g$ 满射；\n$g\\circ f$ 满射且 $g$ 单射 $\\implies f$ 满射。",
+          "detail": "反推骨架：\n(1) $f(x_1)=f(x_2) \\implies g(f(x_1))=g(f(x_2)) \\implies x_1=x_2$。\n(2) $\\forall z\\in Z, \\exists x, g(f(x))=z$，取 $y=f(x)$ 即得 $g$ 满射。\n(3) 反证：若 $\\exists y_0 \\notin f(X)$，则 $g(y_0)$ 必有某 $g(f(x_0))=g(y_0)$ 且 $f(x_0)\\neq y_0$，与 $g$ 单射矛盾。",
           "search_kw": "合成"
         },
         {
           "kind": "thm",
           "title": "可逆与左右逆条件",
-          "core": "$f$ 可逆（$g\\circ f=I_X \\land f\\circ g=I_Y$）$\\iff f$ 是双射；逆映射唯一且 $(g\\circ f)^{-1}=f^{-1}\\circ g^{-1}$（穿脱原则）。\n$f$ 左可逆（$\\exists g, g\\circ f=I_X$）$\\iff f$ 是单射。\n$f$ 右可逆（$\\exists g, f\\circ g=I_Y$）$\\iff f$ 是满射。",
-          "detail": "单射 $\\implies$ 左可逆：在 $f(X)$ 上令 $g(y)$ 取唯一原象 $x$，在 $Y\\setminus f(X)$ 上任取 $X$ 中元赋值即可。满射 $\\implies$ 右可逆：对每个 $y\\in Y$ 在非空原象集 $f^{-1}(y)$ 中任选一元素作 $g(y)$。",
+          "core": "$f$ 可逆（$g\\circ f=I_X \\land f\\circ g=I_Y$）$\\iff f$ 是双射；\n逆映射唯一且 $(g\\circ f)^{-1}=f^{-1}\\circ g^{-1}$（穿脱原则）。\n$f$ 左可逆（$\\exists g, g\\circ f=I_X$）$\\iff f$ 是单射。\n$f$ 右可逆（$\\exists g, f\\circ g=I_Y$）$\\iff f$ 是满射。",
+          "detail": "单射 $\\implies$ 左可逆：在 $f(X)$ 上令 $g(y)$ 取唯一原象 $x$，在 $Y\\setminus f(X)$ 上任取 $X$ 中元赋值即可。\n满射 $\\implies$ 右可逆：对每个 $y\\in Y$ 在非空原象集 $f^{-1}(y)$ 中任选一元素作 $g(y)$。",
           "search_kw": "可逆"
         },
         {
           "kind": "pattern",
           "title": "抽屉与序列单调定理",
           "core": "加强抽屉原理：$\\left(\\sum_{i=1}^n (q_i-1)\\right)+1$ 球入 $n$ 盒，必有第 $i$ 盒 $\\ge q_i$ 球。\n平均原理：$\\frac{1}{r}\\sum_{i=1}^r m_i > k-1 \\implies \\exists m_i \\ge k$。\nErdős-Szekeres：$mn+1$ 个数必含长 $m+1$ 递增或长 $n+1$ 递减子列。",
-          "detail": "Erdős-Szekeres 构造单射骨架：记以 $a_i$ 开头的最长增、减子列长为 $(\\ell_i^+, \\ell_i^-)$。若均 $\\le m,n$，则映射 $a_i \\mapsto (\\ell_i^+, \\ell_i^-)$ 映入 $[1,m]\\times[1,n]$（$mn$ 个点），且因 $a_i\\neq a_j$ 必使至少一维严格增加而为单射，与 $mn+1 > mn$ 矛盾。",
+          "detail": "Erdős-Szekeres 构造单射骨架：记以 $a_i$ 开头的最长增、减子列长为 $(\\ell_i^+, \\ell_i^-)$。\n若均 $\\le m,n$，则映射 $a_i \\mapsto (\\ell_i^+, \\ell_i^-)$ 映入 $[1,m]\\times[1,n]$（$mn$ 个点），且因 $a_i\\neq a_j$ 必使至少一维严格增加而为单射，与 $mn+1 > mn$ 矛盾。",
           "search_kw": "抽屉"
         },
         {
           "kind": "pattern",
           "title": "Ramsey数基础",
           "core": "$R(p,q)$ 为使红蓝 $2$-着色 $K_n$ 必含红 $K_p$ 或蓝 $K_q$ 的最小 $n$。\n常用值：$R(3,3)=6$，$R(4,3)=9$，$R(a,2)=a$，$R(a,b)=R(b,a)$。\n上界：$R(a,b) \\le R(a-1,b) + R(a,b-1)$（两项皆偶则严格 $<$）。",
-          "detail": "$R(3,3)=6$：任取点 $p$，其余 $5$ 点分入红邻域 $F$ 与蓝邻域 $S$，必有一侧 $\\ge 3$ 点；若 $|F|\\ge 3$，内部有红边成红 $K_3$，全蓝成蓝 $K_3$。$R(4,3)=9$：若 $K_9$ 每点红度皆 $5$，总红边 $9\\times 5/2$ 非整数矛盾，故存在点红度 $\\ge 6$（用 $R(3,3)=6$）或蓝度 $\\ge 4$。",
+          "detail": "$R(3,3)=6$：任取点 $p$，其余 $5$ 点分入红邻域 $F$ 与蓝邻域 $S$，必有一侧 $\\ge 3$ 点；\n若 $|F|\\ge 3$，内部有红边成红 $K_3$，全蓝成蓝 $K_3$。$R(4,3)=9$：若 $K_9$ 每点红度皆 $5$，总红边 $9\\times 5/2$ 非整数矛盾，故存在点红度 $\\ge 6$（用 $R(3,3)=6$）或蓝度 $\\ge 4$。",
           "search_kw": "Ramsey"
         },
         {
           "kind": "thm",
           "title": "置换轮换与奇偶对半",
-          "core": "任一 $\\sigma \\in S_n$ 唯一表为不相交轮换之积；$k$-轮换拆为对换：$(i_1\\;i_2\\;\\cdots\\;i_k) = (i_1\\;i_2)(i_1\\;i_3)\\cdots(i_1\\;i_k)$。\n对换个数奇偶性唯一；奇置换集 $A$ 与偶置换集 $B$ 等势，$|A| = |B| = \\frac{n!}{2}$。",
-          "detail": "奇偶置换各占 $n!/2$ 证明骨架：1. 取奇置换 $\\sigma \\in A$，构造左陪集 $\\sigma A = \\{\\sigma\\tau \\mid \\tau \\in A\\}$；2. 单射性：$\\sigma\\tau = \\sigma\\tau' \\implies \\tau = \\tau'$（左乘 $\\sigma^{-1}$），故 $|\\sigma A| = |A|$；3. 奇置换乘奇置换为偶置换，故 $\\sigma A \\subseteq B$ 得 $|A| \\le |B|$；4. 同理 $\\sigma B \\subseteq A$ 得 $|B| \\le |A|$，从而 $|A|=|B|=n!/2$。",
+          "core": "任一 $\\sigma \\in S_n$ 唯一表为不相交轮换之积；\n$k$-轮换拆为对换：$(i_1\\;i_2\\;\\cdots\\;i_k) = (i_1\\;i_2)(i_1\\;i_3)\\cdots(i_1\\;i_k)$。\n对换个数奇偶性唯一；\n奇置换集 $A$ 与偶置换集 $B$ 等势，$|A| = |B| = \\frac{n!}{2}$。",
+          "detail": "奇偶置换各占 $n!/2$ 证明骨架：1. 取奇置换 $\\sigma \\in A$，构造左陪集 $\\sigma A = \\{\\sigma\\tau \\mid \\tau \\in A\\}$；\n2. 单射性：$\\sigma\\tau = \\sigma\\tau' \\implies \\tau = \\tau'$（左乘 $\\sigma^{-1}$），故 $|\\sigma A| = |A|$；\n3. 奇置换乘奇置换为偶置换，故 $\\sigma A \\subseteq B$ 得 $|A| \\le |B|$；\n4. 同理 $\\sigma B \\subseteq A$ 得 $|B| \\le |A|$，从而 $|A|=|B|=n!/2$。",
           "search_kw": "置换"
         },
         {
           "kind": "def",
           "title": "特殊元与特征函数同构",
-          "core": "$|X|=n$ 上二元运算共 $n^{n^2}$ 个；若同时有左、右单位元 $e_l, e_r$，则 $e_l = e_l\\circ e_r = e_r$。\n特征函数 $\\chi_A: X \\to \\{0,1\\}$ 建立同构 $(2^X,\\cup,\\cap,^c) \\cong (\\mathrm{Ch}(X),\\vee,\\wedge,^c)$，运算为 $(\\chi\\vee\\chi')(x)=\\chi+\\chi'-\\chi\\chi'$，$(\\chi\\wedge\\chi')(x)=\\chi\\chi'$，$\\chi^c(x)=1-\\chi(x)$。",
-          "detail": "群定义：非空集配结合律二元运算、单位元、逆元（第一公理化只需结合律 + 左单位元 + 左逆元）。同态要求 $\\phi(x_1+x_2)=\\phi(x_1)\\circ\\phi(x_2)$，双射同态即同构。",
+          "core": "$|X|=n$ 上二元运算共 $n^{n^2}$ 个；\n若同时有左、右单位元 $e_l, e_r$，则 $e_l = e_l\\circ e_r = e_r$。\n特征函数 $\\chi_A: X \\to \\{0,1\\}$ 建立同构 $(2^X,\\cup,\\cap,^c) \\cong (\\mathrm{Ch}(X),\\vee,\\wedge,^c)$，运算为 $(\\chi\\vee\\chi')(x)=\\chi+\\chi'-\\chi\\chi'$，$(\\chi\\wedge\\chi')(x)=\\chi\\chi'$，$\\chi^c(x)=1-\\chi(x)$。",
+          "detail": "群定义：非空集配结合律二元运算、单位元、逆元（第一公理化只需结合律 + 左单位元 + 左逆元）。\n同态要求 $\\phi(x_1+x_2)=\\phi(x_1)\\circ\\phi(x_2)$，双射同态即同构。",
           "search_kw": "特征函数"
         },
         {
           "kind": "thm",
           "title": "轨道稳定子与Polya",
-          "core": "循环格式 $(1)^{c_1}(2)^{c_2}\\cdots(n)^{c_n}$ 共轭类大小：$\\frac{n!}{\\prod_{k=1}^n c_k!\\cdot k^{c_k}}$。\n轨道-稳定子定理：$|G| = |Z_k|\\cdot |E_k|$（$Z_k=\\mathrm{stab}(k)$，$E_k=\\{g(k)\\mid g\\in G\\}$）。\nBurnside 引理：$l = \\frac{1}{|G|}\\sum_{g\\in G} c_1(g)$；Pólya 定理（$m$ 色）：$l = \\frac{1}{|G|}\\sum_{g\\in G} m^{c(g)}$。",
+          "core": "循环格式 $(1)^{c_1}(2)^{c_2}\\cdots(n)^{c_n}$ 共轭类大小：$\\frac{n!}{\\prod_{k=1}^n c_k!\\cdot k^{c_k}}$。\n轨道-稳定子\n定理：$|G| = |Z_k|\\cdot |E_k|$（$Z_k=\\mathrm{stab}(k)$，$E_k=\\{g(k)\\mid g\\in G\\}$）。\nBurnside 引理：$l = \\frac{1}{|G|}\\sum_{g\\in G} c_1(g)$；\nPólya 定理（$m$ 色）：$l = \\frac{1}{|G|}\\sum_{g\\in G} m^{c(g)}$。",
           "detail": "轨道-稳定子证法：设 $E_k=\\{a_1,\\dots,a_t\\}$ 并取 $p_j(k)=a_j$，则右陪集 $G_j=Z_k p_j$ 两两不交、并集为 $G$ 且皆与 $Z_k$ 等势，故 $|G|=t|Z_k|$。$c_1(g)$ 为 $1$-循环数，$c(g)$ 为总循环数。",
           "search_kw": "Polya"
         },
@@ -187,7 +187,7 @@ window.LISAN_STUDY = {
           "kind": "trap",
           "title": "双射迭代反证避坑",
           "core": "若仅知 $\\varphi: A \\to A$ 为双射且 $\\varphi(a_1) = a_j$，只能推出 $\\varphi^{-1}(a_j) = a_1$，切勿误写 $\\varphi(a_j) = a_1$（除非 $\\varphi^2 = I_A$）。\n有穷自动机五元组：$M = (Q, \\Sigma, \\delta, q_0, F)$，$\\delta: Q\\times\\Sigma \\to Q$，$\\delta^*: Q\\times\\Sigma^* \\to Q$。",
-          "detail": "对应教材双射单调例题勘误：在 $a_1+\\varphi(a_1)<\\cdots<a_n+\\varphi(a_n)$ 证明中，由 $\\varphi(a_1)=a_j$ 直接令 $a_j+\\varphi(a_j)=a_1+a_j$ 缺乏依据；应区分 $\\varphi^{-1}$ 与 $\\varphi$。",
+          "detail": "对应教材双射单调例题勘误：在 $a_1+\\varphi(a_1)<\\cdots<a_n+\\varphi(a_n)$ 证明中，由 $\\varphi(a_1)=a_j$ 直接令 $a_j+\\varphi(a_j)=a_1+a_j$ 缺乏依据；\n应区分 $\\varphi^{-1}$ 与 $\\varphi$。",
           "search_kw": "双射"
         }
       ],
@@ -241,20 +241,20 @@ window.LISAN_STUDY = {
           "kind": "def",
           "title": "二元关系的5种性质与代数刻画",
           "core": "设 $R\\subseteq X\\times X$：\n- 自反：$\\forall x\\in X, (x,x)\\in R \\iff I_X\\subseteq R$\n- 反自反：$\\forall x\\in X, (x,x)\\notin R \\iff R\\cap I_X=\\varnothing$\n- 对称：$\\forall x,y, xRy\\to yRx \\iff R=R^{-1}$\n- 反对称：$\\forall x,y, xRy\\land yRx\\to x=y \\iff R\\cap R^{-1}\\subseteq I_X$\n- 传递：$\\forall x,y,z, xRy\\land yRz\\to xRz \\iff R^2\\subseteq R$",
-          "detail": "推论：$R$ 同时对称且反对称 $\\iff R\\subseteq I_X$。空关系 $\\varnothing$ 在非空集上满足反自反、对称、反对称、传递，但不自反；在空集上全满足。",
+          "detail": "推论：$R$ 同时对称且反对称 $\\iff R\\subseteq I_X$。\n空关系 $\\varnothing$ 在非空集上满足反自反、对称、反对称、传递，但不自反；\n在空集上全满足。",
           "search_kw": "反对称"
         },
         {
           "kind": "pattern",
           "title": "有限集上特殊关系的计数公式",
-          "core": "设 $|X|=n$，关系总数 $2^{n^2}$：\n- 自反 / 反自反：$2^{n^2-n}$\n- 对称：$2^{n(n+1)/2}$；反对称：$2^n \\cdot 3^{n(n-1)/2}$\n- 自反且对称：$2^{n(n-1)/2}$；对称且反对称：$2^n$\n- 等价关系个数：Bell 数 $B_n$（$B_0=B_1=1, B_2=2, B_3=5, B_4=15$）",
-          "detail": "矩阵主对角线 $n$ 位，非对角线 $n(n-1)/2$ 对共轭位置 $(i,j),(j,i)$：对称时每对有 $(0,0),(1,1)$ 共 2 种选法；反对称时每对有 $(0,0),(1,0),(0,1)$ 共 3 种选法，对角线 $n$ 位任意取 2 种，故得 $2^n\\cdot 3^{n(n-1)/2}$。",
+          "core": "设 $|X|=n$，关系总数 $2^{n^2}$：\n- 自反 / 反自反：$2^{n^2-n}$\n- 对称：$2^{n(n+1)/2}$；\n反对称：$2^n \\cdot 3^{n(n-1)/2}$\n- 自反且对称：$2^{n(n-1)/2}$；\n对称且反对称：$2^n$\n- 等价关系个数：Bell 数 $B_n$（$B_0=B_1=1, B_2=2, B_3=5, B_4=15$）",
+          "detail": "矩阵主对角线 $n$ 位，非对角线 $n(n-1)/2$ 对共轭位置 $(i,j),(j,i)$：对称时每对有 $(0,0),(1,1)$ 共 2 种选法；\n反对称时每对有 $(0,0),(1,0),(0,1)$ 共 3 种选法，对角线 $n$ 位任意取 2 种，故得 $2^n\\cdot 3^{n(n-1)/2}$。",
           "search_kw": "对称"
         },
         {
           "kind": "thm",
           "title": "关系合成、逆关系与布尔矩阵同构",
-          "core": "- 逆与合成：$(R\\circ S)^{-1}=S^{-1}\\circ R^{-1}$，$(R\\circ S)\\circ T=R\\circ(S\\circ T)$\n- 分配律：$R\\circ(S\\cup T)=(R\\circ S)\\cup(R\\circ T)$；$R\\circ(S\\cap T)\\subseteq(R\\circ S)\\cap(R\\circ T)$（一般不等）\n- 代数同构：$(\\{\\text{关系}\\},\\cup,\\cap,\\circ)\\cong(\\mathcal{B}_{n\\times n},\\lor,\\land,\\circ)$，其中 $(A\\circ B)_{ij}=\\bigvee_{k=1}^n(a_{ik}\\land b_{kj})$",
+          "core": "- 逆与合成：$(R\\circ S)^{-1}=S^{-1}\\circ R^{-1}$，$(R\\circ S)\\circ T=R\\circ(S\\circ T)$\n- 分配律：$R\\circ(S\\cup T)=(R\\circ S)\\cup(R\\circ T)$；\n$R\\circ(S\\cap T)\\subseteq(R\\circ S)\\cap(R\\circ T)$（一般不等）\n- 代数同构：$(\\{\\text{关系}\\},\\cup,\\cap,\\circ)\\cong(\\mathcal{B}_{n\\times n},\\lor,\\land,\\circ)$，其中 $(A\\circ B)_{ij}=\\bigvee_{k=1}^n(a_{ik}\\land b_{kj})$",
           "detail": "关系幂满足 $R^0=I_X$，$R^{n+1}=R^n\\circ R$，$R^m\\circ R^n=R^{m+n}$，$(R^m)^n=R^{mn}$。",
           "search_kw": "关系合成"
         },
@@ -268,28 +268,28 @@ window.LISAN_STUDY = {
         {
           "kind": "thm",
           "title": "关系闭包与Warshall算法",
-          "core": "- 基本闭包：$r(R)=R^0\\cup R$，$s(R)=R\\cup R^{-1}$，且 $r(s(R))=s(r(R))$\n- 传递闭包：$R^+=\\bigcap_{R\\subseteq R',R'\\text{传递}} R'=\\bigcup_{n=1}^{\\infty} R^n$；当 $|X|=n$ 时 $R^+=\\bigcup_{i=1}^n R^i$\n- 自反传递与等价闭包：$R^*=R^0\\cup R^+$，$e(R)=(R\\cup R^{-1})^*$\n- Warshall ($O(n^3)$)：$W^{(0)}=M_R$，对 $k=1\\to n$ 迭代 $W^{(k)}_{ij}=W^{(k-1)}_{ij}\\lor(W^{(k-1)}_{ik}\\land W^{(k-1)}_{kj})$，得 $W^{(n)}=M_{R^+}$",
+          "core": "- 基本闭包：$r(R)=R^0\\cup R$，$s(R)=R\\cup R^{-1}$，且 $r(s(R))=s(r(R))$\n- 传递闭包：$R^+=\\bigcap_{R\\subseteq R',R'\\text{传递}} R'=\\bigcup_{n=1}^{\\infty} R^n$；\n当 $|X|=n$ 时 $R^+=\\bigcup_{i=1}^n R^i$\n- 自反传递与等价闭包：$R^*=R^0\\cup R^+$，$e(R)=(R\\cup R^{-1})^*$\n- Warshall ($O(n^3)$)：$W^{(0)}=M_R$，对 $k=1\\to n$ 迭代 $W^{(k)}_{ij}=W^{(k-1)}_{ij}\\lor(W^{(k-1)}_{ik}\\land W^{(k-1)}_{kj})$，得 $W^{(n)}=M_{R^+}$",
           "detail": "有限集 $R^+=\\bigcup_{i=1}^n R^i$ 证明要点：若 $(x,y)\\in R^m$ ($m>n$)，路径共 $m+1>n+1$ 个点，由鸽巢原理必含环，删环后路径长度严格缩短至 $\\le n$。",
           "search_kw": "传递闭包"
         },
         {
           "kind": "thm",
           "title": "等价关系、商集与划分的一一对应",
-          "core": "- 等价关系：自反、对称、传递；等价类 $[x]=\\{y\\in X\\mid x\\cong y\\}$\n- 等价类性质：任二等价类 $[x]=[y]$ 或 $[x]\\cap[y]=\\varnothing$\n- 一一对应：$X$ 上的等价关系集 $\\xi$ 与 $X$ 的划分集 $\\mathscr{D}$ 对等（$R\\mapsto X/\\!R$，逆映射 $\\mathscr{A}\\mapsto\\bigcup_{A\\in\\mathscr{A}}(A\\times A)$）",
-          "detail": "验证划分构造的关系 $R_{\\mathscr{A}}=\\bigcup_{A\\in\\mathscr{A}}(A\\times A)$：由 $\\bigcup A=X$ 得自反；由 $A\\times A$ 对称得对称；若 $(x,y),(y,z)\\in R_{\\mathscr{A}}$，因块两两不交故 $x,y,z$ 必属同一块 $A$，从而传递。",
+          "core": "- 等价关系：自反、对称、传递；\n等价类 $[x]=\\{y\\in X\\mid x\\cong y\\}$\n- 等价类\n性质：任二等价类 $[x]=[y]$ 或 $[x]\\cap[y]=\\varnothing$\n- 一一对应：$X$ 上的等价关系集 $\\xi$ 与 $X$ 的划分集 $\\mathscr{D}$ 对等（$R\\mapsto X/\\!R$，逆映射 $\\mathscr{A}\\mapsto\\bigcup_{A\\in\\mathscr{A}}(A\\times A)$）",
+          "detail": "验证划分构造的关系 $R_{\\mathscr{A}}=\\bigcup_{A\\in\\mathscr{A}}(A\\times A)$：由 $\\bigcup A=X$ 得自反；\n由 $A\\times A$ 对称得对称；\n若 $(x,y),(y,z)\\in R_{\\mathscr{A}}$，因块两两不交故 $x,y,z$ 必属同一块 $A$，从而传递。",
           "search_kw": "商集"
         },
         {
           "kind": "pattern",
           "title": "映射分解定理与相容关系判别",
-          "core": "设 $f:X\\to Y$：\n- 核关系：$a\\ker f\\, b\\iff f(a)=f(b)$；自然映射 $\\gamma:X\\to X/\\!\\cong, x\\mapsto[x]$（必满射）\n- 分解定理：$f=\\bar{f}\\circ\\gamma$，其中 $\\bar{f}:X/\\!\\ker f\\to Y,\\ \\bar{f}([x])=f(x)$ 为单射\n- 相容条件：$\\cong$ 与 $f$ 相容（$a\\cong b\\implies f(a)=f(b)$）$\\iff\\ \\cong\\,\\subseteq\\ker f$；商映射 $\\bar{f}$ 为单射 $\\iff\\ \\cong\\,=\\ker f$",
-          "detail": "相容性保证了 $\\bar{f}([x])=f(x)$ 良定义（不依赖代表元选取）。当 $f$ 为满射时，$\\bar{f}:X/\\!\\ker f\\to Y$ 为双射。",
+          "core": "设 $f:X\\to Y$：\n- 核关系：$a\\ker f\\, b\\iff f(a)=f(b)$；\n自然映射 $\\gamma:X\\to X/\\!\\cong, x\\mapsto[x]$（必满射）\n- 分解\n定理：$f=\\bar{f}\\circ\\gamma$，其中 $\\bar{f}:X/\\!\\ker f\\to Y,\\ \\bar{f}([x])=f(x)$ 为单射\n- 相容条件：$\\cong$ 与 $f$ 相容（$a\\cong b\\implies f(a)=f(b)$）$\\iff\\ \\cong\\,\\subseteq\\ker f$；\n商映射 $\\bar{f}$ 为单射 $\\iff\\ \\cong\\,=\\ker f$",
+          "detail": "相容性保证了 $\\bar{f}([x])=f(x)$ 良定义（不依赖代表元选取）。\n当 $f$ 为满射时，$\\bar{f}:X/\\!\\ker f\\to Y$ 为双射。",
           "search_kw": "自然映射"
         },
         {
           "kind": "def",
           "title": "偏序、覆盖与Hasse图画法",
-          "core": "- 偏序 $\\langle A,\\preccurlyeq\\rangle$：自反、反对称、传递；全序：$\\forall x,y\\in A, x\\preccurlyeq y\\lor y\\preccurlyeq x$\n- 覆盖：$y$ 覆盖 $x\\iff x\\prec y$ 且 $\\nexists z\\in A$ 使 $x\\prec z\\prec y$\n- Hasse 图规则：下小上大、省去自环、省去传递边、仅在覆盖关系间连无向线段",
+          "core": "- 偏序 $\\langle A,\\preccurlyeq\\rangle$：自反、反对称、传递；\n全序：$\\forall x,y\\in A, x\\preccurlyeq y\\lor y\\preccurlyeq x$\n- 覆盖：$y$ 覆盖 $x\\iff x\\prec y$ 且 $\\nexists z\\in A$ 使 $x\\prec z\\prec y$\n- Hasse 图规则：下小上大、省去自环、省去传递边、仅在覆盖关系间连无向线段",
           "detail": "由 Hasse 图还原关系 $R$：必须补回全部自环 $I_A$ 以及所有沿线段严格向上可达的传递序偶。",
           "search_kw": "偏序"
         },
@@ -297,20 +297,20 @@ window.LISAN_STUDY = {
           "kind": "trap",
           "title": "极值元、最值元与上下确界辨析",
           "core": "设 $B\\subseteq A$：\n- 最小/最大元 $y\\in B$：$\\forall x\\in B$ 均与 $y$ 可比且 $y\\preccurlyeq x$ / $x\\preccurlyeq y$（存在必唯一）\n- 极小/极大元 $y\\in B$：$B$ 中无严格更小/更大元（有限非空集必存在，孤立点兼为极小与极大）\n- 上/下确界：$\n\\sup B$ 为 $B$ 上界集的最小元，$\\inf B$ 为 $B$ 下界集的最大元（未必在 $B$ 中，未必存在）",
-          "detail": "易错：$B$ 的最小元一定是 $\\inf B$，但 $\\inf B$ 未必是 $B$ 的最小元（可能不在 $B$ 内）；有限集中若只有唯一极小元，则它必是最小元，但在无限集中不一定成立！",
+          "detail": "易错：$B$ 的最小元一定是 $\\inf B$，但 $\\inf B$ 未必是 $B$ 的最小元（可能不在 $B$ 内）；\n有限集中若只有唯一极小元，则它必是最小元，但在无限集中不一定成立！",
           "search_kw": "极大元"
         },
         {
           "kind": "pattern",
           "title": "自反传递关系构造商集偏序模板",
           "core": "设 $R\\subseteq X\\times X$ 自反且传递（拟序），构造偏序三步走：\n1. 定义 $x\\sim y\\iff xRy\\land yRx$，证 $\\sim$ 为 $X$ 上等价关系\n2. 在商集 $X/\\!\\sim$ 上定义 $[x]\\preccurlyeq[y]\\iff xRy$\n3. 先证良定义（代表元无关），再证 $\\preccurlyeq$ 满足自反、反对称、传递",
-          "detail": "良定义骨架：若 $[x]=[x'], [y]=[y']$，则 $x'\\sim x\\implies x'Rx$ 且 $y\\sim y'\\implies yRy'$；由 $xRy$ 及 $R$ 传递得 $x'Ry'$（反向同理），故与代表元无关。反对称骨架：$[x]\\preccurlyeq[y]\\land[y]\\preccurlyeq[x]\\implies xRy\\land yRx\\implies x\\sim y\\implies [x]=[y]$。",
+          "detail": "良定义骨架：若 $[x]=[x'], [y]=[y']$，则 $x'\\sim x\\implies x'Rx$ 且 $y\\sim y'\\implies yRy'$；\n由 $xRy$ 及 $R$ 传递得 $x'Ry'$（反向同理），故与代表元无关。\n反对称骨架：$[x]\\preccurlyeq[y]\\land[y]\\preccurlyeq[x]\\implies xRy\\land yRx\\implies x\\sim y\\implies [x]=[y]$。",
           "search_kw": "商集偏序"
         },
         {
           "kind": "thm",
           "title": "链、反链与Dilworth定理",
-          "core": "- 链：全序子集；反链：任意两不同元均不可比的子集\n- Dilworth 定理：有限偏序集最小链划分数 $=$ 最大反链长度\n- Mirsky 定理：有限偏序集最小反链划分数 $=$ 最大链长度\n- Sperner 定理：$\\langle P(X),\\subseteq\\rangle$（$|X|=n$）中最大反链长为 $\\binom{n}{\\lfloor n/2\\rfloor}$",
+          "core": "- 链：全序子集；\n反链：任意两不同元均不可比的子集\n- Dilworth\n定理：有限偏序集最小链划分数 $=$ 最大反链长度\n- Mirsky\n定理：有限偏序集最小反链划分数 $=$ 最大链长度\n- Sperner\n定理：$\\langle P(X),\\subseteq\\rangle$（$|X|=n$）中最大反链长为 $\\binom{n}{\\lfloor n/2\\rfloor}$",
           "detail": "偏序集常用结论：若偏序集大小 $|A|>rs$，则必存在长度 $>r$ 的链或长度 $>s$ 的反链（Erdos-Szekeres 推论）。",
           "search_kw": "反链"
         }
@@ -364,8 +364,8 @@ window.LISAN_STUDY = {
         {
           "kind": "def",
           "title": "可数集的定义与核心性质",
-          "core": "- 定义：$X$ 为可数集（可列集）$\\iff X\\sim\\mathbb{N}\\iff$ 元素可排成无重无限序列\n- 子集性质：任一无限集必含可数子集；可数集的任一无限子集仍可数\n- 并集性质：有限个可数集并可数；可数个有限集并至多可数；可数个两两不相交可数集并仍可数",
-          "detail": "常用推论：若 $A$ 可数、$B$ 有限，则 $A\\setminus B$ 与 $A\\cup B$ 均可数；有理数集 $\\mathbb{Q}$ 可拆为可数个可数集之并，故 $\\mathbb{Q}$ 可数。",
+          "core": "- 定义：$X$ 为可数集（可列集）$\\iff X\\sim\\mathbb{N}\\iff$ 元素可排成无重无限序列\n- 子集\n性质：任一无限集必含可数子集；\n可数集的任一无限子集仍可数\n- 并集\n性质：有限个可数集并可数；\n可数个有限集并至多可数；\n可数个两两不相交可数集并仍可数",
+          "detail": "常用\n推论：若 $A$ 可数、$B$ 有限，则 $A\\setminus B$ 与 $A\\cup B$ 均可数；\n有理数集 $\\mathbb{Q}$ 可拆为可数个可数集之并，故 $\\mathbb{Q}$ 可数。",
           "search_kw": "可数集"
         },
         {
@@ -385,14 +385,14 @@ window.LISAN_STUDY = {
         {
           "kind": "thm",
           "title": "Cantor定理与无穷基数序列",
-          "core": "- Cantor 定理：对任意集合 $M$，均有 $|M|<|2^M|$\n- 严格递增无穷基数链：令 $\\aleph_0=|\\mathbb{N}|$，$\\aleph_{n+1}=2^{\\aleph_n}$，则 $\\aleph_0<\\aleph_1<\\aleph_2<\\dots$\n- 连续统假设（CH）：不存在集合 $\\tilde{A}$ 满足 $\\aleph_0<|\\tilde{A}|<c$（即 $\\aleph_1=c$）",
-          "detail": "Cantor 定理证明骨架：单射 $x\\mapsto\\{x\\}$ 得 $|M|\\le|2^M|$；反设存在双射 $\\varphi:M\\to 2^M$，令 $T=\\{x\\in M\\mid x\\notin\\varphi(x)\\}=\\varphi(m)$，则 $m\\in T\\iff m\\notin\\varphi(m)=T$，矛盾。",
+          "core": "- Cantor\n定理：对任意集合 $M$，均有 $|M|<|2^M|$\n- 严格递增无穷基数链：令 $\\aleph_0=|\\mathbb{N}|$，$\\aleph_{n+1}=2^{\\aleph_n}$，则 $\\aleph_0<\\aleph_1<\\aleph_2<\\dots$\n- 连续统假设（CH）：不存在集合 $\\tilde{A}$ 满足 $\\aleph_0<|\\tilde{A}|<c$（即 $\\aleph_1=c$）",
+          "detail": "Cantor 定理证明骨架：单射 $x\\mapsto\\{x\\}$ 得 $|M|\\le|2^M|$；\n反设存在双射 $\\varphi:M\\to 2^M$，令 $T=\\{x\\in M\\mid x\\notin\\varphi(x)\\}=\\varphi(m)$，则 $m\\in T\\iff m\\notin\\varphi(m)=T$，矛盾。",
           "search_kw": "Cantor"
         },
         {
           "kind": "thm",
           "title": "可数基数a与连续统c的算术律",
-          "core": "设 $a=|\\mathbb{N}|=\\aleph_0$，$c=|[0,1]|=|\\mathbb{R}|$，$n\\in\\mathbb{N}^+$：\n- 加法：$n+a=a+a=a$；$n+c=a+c=c+c=c$\n- 乘法：$n\\cdot a=a\\cdot a=a$；$n\\cdot c=a\\cdot c=c\\cdot c=c$\n- 幂运算：$2^a=(2^a)^a=a^a=c$；$c^c=2^c$",
+          "core": "设 $a=|\\mathbb{N}|=\\aleph_0$，$c=|[0,1]|=|\\mathbb{R}|$，$n\\in\\mathbb{N}^+$：\n- 加法：$n+a=a+a=a$；\n$n+c=a+c=c+c=c$\n- 乘法：$n\\cdot a=a\\cdot a=a$；\n$n\\cdot c=a\\cdot c=c\\cdot c=c$\n- 幂运算：$2^a=(2^a)^a=a^a=c$；\n$c^c=2^c$",
           "detail": "注意 $a^a=2^a=c$ 证明思路：先证严格递增自然数序列集 $T\\sim\\{0,1\\}^{\\mathbb{N}}\\sim[0,1]$，再由差分 $n_1=i_1, n_k=i_k-i_{k-1}$ 建 $T$ 到 $\\mathbb{N}^{\\mathbb{N}}$ 的双射。",
           "search_kw": "基数"
         },
@@ -400,13 +400,13 @@ window.LISAN_STUDY = {
           "kind": "pattern",
           "title": "c^c = 2^c 的标准构造证明",
           "core": "记 $F=\\{f\\mid f:[0,1]\\to\\mathbb{R}\\}$，则 $|F|=c^c$，$|2^{[0,1]}|=2^c$：\n1. 单射 $\\psi:2^{[0,1]}\\to F$：令 $\\psi(E)=\\chi_E$（特征函数），得 $2^c\\le c^c$\n2. 单射 $\\varphi:F\\to 2^{[0,1]\\times\\mathbb{R}}$：令 $\\varphi(f)=\\{(x,f(x))\\mid x\\in[0,1]\\}$，得 $c^c\\le 2^{c\\cdot c}=2^c$\n3. 由 Cantor-Bernstein 定理得 $c^c=2^c$",
-          "detail": "关键转化在于把函数 $f$ 视作 $[0,1]\\times\\mathbb{R}$ 的子集（即函数图像），不同函数必有不同图像，故 $\\varphi$ 为单射；再用 $c\\cdot c=c$ 收口。",
+          "detail": "关键转化在于把函数 $f$ 视作 $[0,1]\\times\\mathbb{R}$ 的子集（即函数图像），不同函数必有不同图像，故 $\\varphi$ 为单射；\n再用 $c\\cdot c=c$ 收口。",
           "search_kw": "2^c"
         },
         {
           "kind": "pattern",
           "title": "C-B定理与双向单射证明模板",
-          "core": "- Cantor-Bernstein 定理：若存在单射 $f:A\\to B$ 与 $g:B\\to A$，则存在双射 $h:A\\to B$\n- 证明集合等势通法：不必硬凑双射，只需双向构造单射 $A\\hookrightarrow B$ 与 $B\\hookrightarrow A$ 即可直接收工",
+          "core": "- Cantor-Bernstein\n定理：若存在单射 $f:A\\to B$ 与 $g:B\\to A$，则存在双射 $h:A\\to B$\n- 证明集合等势通法：不必硬凑双射，只需双向构造单射 $A\\hookrightarrow B$ 与 $B\\hookrightarrow A$ 即可直接收工",
           "detail": "C-B 构造骨架：定义单调算子 $\\varphi(E)=A\\setminus g(B\\setminus f(E))$，取不动点 $D=\\bigcup\\{E\\subseteq A\\mid E\\subseteq\\varphi(E)\\}$ 使 $A\\setminus D=g(B\\setminus f(D))$，分段取 $h(x)=f(x)$ ($x\\in D$) 或 $g^{-1}(x)$ ($x\\in A\\setminus D$)。",
           "search_kw": "Bernstein"
         },
@@ -463,78 +463,78 @@ window.LISAN_STUDY = {
         {
           "kind": "def",
           "title": "指派、解释与逻辑推演",
-          "core": "命题公式指派 $\\alpha: P_A\\to\\{0,1\\}$（共 $2^n$ 个）；语义递归 $\\alpha(\\neg B)=1-\\alpha(B)$，$\\alpha(B\\to C)=1-\\alpha(B)+\\alpha(B)\\alpha(C)$。谓词解释 $I=(D,C,\\alpha,\\mathcal{F},\\delta_f,\\mathcal{P},\\delta_p,V,\\sigma)$（$D\\neq\\varnothing$）。逻辑蕴涵 $A\\Rightarrow B \\iff A\\to B$ 永真；逻辑等价 $A\\Leftrightarrow B \\iff A\\Rightarrow B\\land B\\Rightarrow A$。",
-          "detail": "区分语义与语法：$\\Rightarrow,\\Leftrightarrow$ 是语义真值关系（对一切指派/解释验证）；$\\vdash$ 是语法推演（系统内从公理与前提按规则推出）。代入防捕获：仅当项 $t$ 不含 $A$ 中约束变元时，$t$ 对自由变元 $v$ 可代入（记为 $A_t^v$）。",
+          "core": "命题公式指派 $\\alpha: P_A\\to\\{0,1\\}$（共 $2^n$ 个）；\n语义递归 $\\alpha(\\neg B)=1-\\alpha(B)$，$\\alpha(B\\to C)=1-\\alpha(B)+\\alpha(B)\\alpha(C)$。\n谓词解释 $I=(D,C,\\alpha,\\mathcal{F},\\delta_f,\\mathcal{P},\\delta_p,V,\\sigma)$（$D\\neq\\varnothing$）。\n逻辑蕴涵 $A\\Rightarrow B \\iff A\\to B$ 永真；\n逻辑等价 $A\\Leftrightarrow B \\iff A\\Rightarrow B\\land B\\Rightarrow A$。",
+          "detail": "区分语义与语法：$\\Rightarrow,\\Leftrightarrow$ 是语义真值关系（对一切指派/解释验证）；\n$\\vdash$ 是语法推演（系统内从公理与前提按规则推出）。\n代入防捕获：仅当项 $t$ 不含 $A$ 中约束变元时，$t$ 对自由变元 $v$ 可代入（记为 $A_t^v$）。",
           "search_kw": "指派"
         },
         {
           "kind": "thm",
           "title": "核心等值式与量词辖域律",
-          "core": "命题等值：$A\\to B\\Leftrightarrow\\neg A\\lor B\\Leftrightarrow\\neg B\\to\\neg A$；$\\neg(A\\to B)\\Leftrightarrow A\\land\\neg B$；输出律 $A\\to(B\\to C)\\Leftrightarrow(A\\land B)\\to C$；吸收律 $A\\lor(A\\land B)\\Leftrightarrow A$。量词辖域（$B$ 不含 $x$）：$\\forall x(P\\to B)\\Leftrightarrow\\exists x P\\to B$，$\\exists x(P\\to B)\\Leftrightarrow\\forall x P\\to B$，$\\forall/\\exists x(B\\to P)\\Leftrightarrow B\\to\\forall/\\exists x P$。",
-          "detail": "量词分配律：$\\forall x(P\\land Q)\\Leftrightarrow\\forall x P\\land\\forall x Q$，$\\exists x(P\\lor Q)\\Leftrightarrow\\exists x P\\lor\\exists x Q$（$\\forall$ 对 $\\lor$、$\\exists$ 对 $\\land$ 不可分配）；$\\exists x(P\\to Q)\\Leftrightarrow\\forall x P\\to\\exists x Q$。利用替换原理可将任意子公式替换为逻辑等价公式。",
+          "core": "命题等值：$A\\to B\\Leftrightarrow\\neg A\\lor B\\Leftrightarrow\\neg B\\to\\neg A$；\n$\\neg(A\\to B)\\Leftrightarrow A\\land\\neg B$；\n输出律 $A\\to(B\\to C)\\Leftrightarrow(A\\land B)\\to C$；\n吸收律 $A\\lor(A\\land B)\\Leftrightarrow A$。\n量词辖域（$B$ 不含 $x$）：$\\forall x(P\\to B)\\Leftrightarrow\\exists x P\\to B$，$\\exists x(P\\to B)\\Leftrightarrow\\forall x P\\to B$，$\\forall/\\exists x(B\\to P)\\Leftrightarrow B\\to\\forall/\\exists x P$。",
+          "detail": "量词分配律：$\\forall x(P\\land Q)\\Leftrightarrow\\forall x P\\land\\forall x Q$，$\\exists x(P\\lor Q)\\Leftrightarrow\\exists x P\\lor\\exists x Q$（$\\forall$ 对 $\\lor$、$\\exists$ 对 $\\land$ 不可分配）；\n$\\exists x(P\\to Q)\\Leftrightarrow\\forall x P\\to\\exists x Q$。\n利用替换原理可将任意子公式替换为逻辑等价公式。",
           "search_kw": "等值演算"
         },
         {
           "kind": "def",
           "title": "对偶式、内否式与联结词完备集",
-          "core": "限制性公式（仅含常量、变元与 $\\land,\\lor,\\neg$）：对偶式 $A^*$（$\\land\\leftrightarrow\\lor, 0\\leftrightarrow 1$）；内否式 $A^\\neg$（所有命题变元 $x\\mapsto\\neg x$）。性质：$(A^*)^\\neg\\Leftrightarrow\\neg A$；若 $A\\Leftrightarrow B$ 则 $(A^*)^\\neg\\Leftrightarrow(B^*)^\\neg$。最小联结词完备集：$\\{\\uparrow\\},\\{\\downarrow\\},\\{\\neg,\\land\\},\\{\\neg,\\lor\\},\\{\\neg,\\to\\}$。",
-          "detail": "与非 $A\\uparrow B\\equiv\\neg(A\\land B)$，或非 $A\\downarrow B\\equiv\\neg(A\\lor B)$。验证单联结词完备：$\\neg A\\Leftrightarrow A\\uparrow A$，$A\\land B\\Leftrightarrow(A\\uparrow B)\\uparrow(A\\uparrow B)$。$n$ 元真值函数共有 $2^{2^n}$ 个。",
+          "core": "限制性公式（仅含常量、变元与 $\\land,\\lor,\\neg$）：对偶式 $A^*$（$\\land\\leftrightarrow\\lor, 0\\leftrightarrow 1$）；\n内否式 $A^\\neg$（所有命题变元 $x\\mapsto\\neg x$）。\n性质：$(A^*)^\\neg\\Leftrightarrow\\neg A$；\n若 $A\\Leftrightarrow B$ 则 $(A^*)^\\neg\\Leftrightarrow(B^*)^\\neg$。\n最小联结词完备集：$\\{\\uparrow\\},\\{\\downarrow\\},\\{\\neg,\\land\\},\\{\\neg,\\lor\\},\\{\\neg,\\to\\}$。",
+          "detail": "与非 $A\\uparrow B\\equiv\\neg(A\\land B)$，或非 $A\\downarrow B\\equiv\\neg(A\\lor B)$。\n验证单联结词完备：$\\neg A\\Leftrightarrow A\\uparrow A$，$A\\land B\\Leftrightarrow(A\\uparrow B)\\uparrow(A\\uparrow B)$。$n$ 元真值函数共有 $2^{2^n}$ 个。",
           "search_kw": "完备集"
         },
         {
           "kind": "pattern",
           "title": "主析取/主合取范式与前束范式",
-          "core": "极小项 $m_i$（$n$ 文字合取，指派 $1$ 取 $p$、$0$ 取 $\\neg p$，仅在对应指派为 $1$）；极大项 $M_i$（$n$ 文字析取，指派 $0$ 取 $p$、$1$ 取 $\\neg p$，仅在对应指派为 $0$）。主析取取真行 $m_i$ 析取，主合取取假行 $M_i$ 合取（下标互补）。前束范式 $Q_1x_1\\cdots Q_nx_n B$：先换名防捕获，再提量词，母式化范式。",
-          "detail": "全体极小/极大项各 $2^n$ 个，且 $\\bigvee_{i=0}^{2^n-1} m_i\\Leftrightarrow 1$，$\\bigwedge_{i=0}^{2^n-1} M_i\\Leftrightarrow 0$。互补公式：若主合取含极大项集 $A_{\\max}$，则等价主析取为 $\\neg\\bigl(\\bigwedge_{B\\in A_{\\max}^c} B\\bigr)$ 展开（即取补集极大项对应极小项之析取）。",
+          "core": "极小项 $m_i$（$n$ 文字合取，指派 $1$ 取 $p$、$0$ 取 $\\neg p$，仅在对应指派为 $1$）；\n极大项 $M_i$（$n$ 文字析取，指派 $0$ 取 $p$、$1$ 取 $\\neg p$，仅在对应指派为 $0$）。\n主析取取真行 $m_i$ 析取，主合取取假行 $M_i$ 合取（下标互补）。\n前束范式 $Q_1x_1\\cdots Q_nx_n B$：先换名防捕获，再提量词，母式化范式。",
+          "detail": "全体极小/极大项各 $2^n$ 个，且 $\\bigvee_{i=0}^{2^n-1} m_i\\Leftrightarrow 1$，$\\bigwedge_{i=0}^{2^n-1} M_i\\Leftrightarrow 0$。\n互补公式：若主合取含极大项集 $A_{\\max}$，则等价主析取为 $\\neg\\bigl(\\bigwedge_{B\\in A_{\\max}^c} B\\bigr)$ 展开（即取补集极大项对应极小项之析取）。",
           "search_kw": "主析取范式"
         },
         {
           "kind": "trap",
           "title": "主范式存在性及补项易错点",
-          "core": "永真式（重言式）无主合取范式；永假式（矛盾式）无主析取范式（因主范式要求至少含 $1$ 个极小/极大项）。极大项编码与极小项相反：赋值 $0$ 取原变元 $p$、赋值 $1$ 取 $\\neg p$（如 $(0,1)$ 对应极大项 $P\\lor\\neg Q$）。",
-          "detail": "缺项补齐口诀：合取范式缺变元 $p$ 用 $p\\land\\neg p=0$ 拆成 $(C\\lor p)\\land(C\\lor\\neg p)$；析取范式缺变元 $p$ 用 $p\\lor\\neg p=1$ 拆成 $(D\\land p)\\lor(D\\land\\neg p)$，切勿混用。",
+          "core": "永真式（重言式）无主合取范式；\n永假式（矛盾式）无主析取范式（因主范式要求至少含 $1$ 个极小/极大项）。\n极大项编码与极小项相反：赋值 $0$ 取原变元 $p$、赋值 $1$ 取 $\\neg p$（如 $(0,1)$ 对应极大项 $P\\lor\\neg Q$）。",
+          "detail": "缺项补齐口诀：合取范式缺变元 $p$ 用 $p\\land\\neg p=0$ 拆成 $(C\\lor p)\\land(C\\lor\\neg p)$；\n析取范式缺变元 $p$ 用 $p\\lor\\neg p=1$ 拆成 $(D\\land p)\\lor(D\\land\\neg p)$，切勿混用。",
           "search_kw": "主合取范式"
         },
         {
           "kind": "def",
           "title": "PC公理系统与基础定理(T1~T8)",
-          "core": "语言仅含 $\\{\\neg,\\to\\}$；唯一规则 $\\mathrm{rmp}$：$A, A\\to B\\vdash B$。公理：$A_1: A\\to(B\\to A)$（肯定后件）；$A_2: (A\\to(B\\to C))\\to((A\\to B)\\to(A\\to C))$（下沉）；$A_3: (\\neg A\\to\\neg B)\\to(B\\to A)$（反转）。定理：$T_1:\\vdash A\\to A$；$T_2:\\vdash A\\Rightarrow\\vdash B\\to A$；$T_3:\\vdash\\neg A\\to(A\\to B)$（$T_{3'}: A\\to(\\neg A\\to B)$）；$T_4:\\neg\\neg A\\vdash A$；$T_5:\\vdash(B\\to C)\\to((A\\to B)\\to(A\\to C))$；$T_6:\\vdash(A\\to(B\\to C))\\to(B\\to(A\\to C))$；$T_7:\\vdash(A\\to B)\\to((B\\to C)\\to(A\\to C))$；$T_8:\\vdash(\\neg A\\to A)\\to A$（$T_{8'}: (A\\to\\neg A)\\to\\neg A$）。",
-          "detail": "依赖链：$A_1,A_2\\Rightarrow T_1$；$A_1\\Rightarrow T_2$；$A_3+T_2+A_2+A_1\\Rightarrow T_3$；$A_2+T_2+A_1\\Rightarrow T_5$；$A_1+A_2+T_2\\Rightarrow T_6$；$T_5+T_6\\Rightarrow T_7$；$T_3+A_2+A_3+T_7+T_1\\Rightarrow T_8$（核心构造：在 $T_3$ 中令占位符 $B=\\neg(\\neg A\\to A)$）。",
+          "core": "语言仅含 $\\{\\neg,\\to\\}$；\n唯一规则 $\\mathrm{rmp}$：$A, A\\to B\\vdash B$。\n公理：$A_1: A\\to(B\\to A)$（肯定后件）；\n$A_2: (A\\to(B\\to C))\\to((A\\to B)\\to(A\\to C))$（下沉）；\n$A_3: (\\neg A\\to\\neg B)\\to(B\\to A)$（反转）。\n定理：$T_1:\\vdash A\\to A$；\n$T_2:\\vdash A\\Rightarrow\\vdash B\\to A$；\n$T_3:\\vdash\\neg A\\to(A\\to B)$（$T_{3'}: A\\to(\\neg A\\to B)$）；\n$T_4:\\neg\\neg A\\vdash A$；\n$T_5:\\vdash(B\\to C)\\to((A\\to B)\\to(A\\to C))$；\n$T_6:\\vdash(A\\to(B\\to C))\\to(B\\to(A\\to C))$；\n$T_7:\\vdash(A\\to B)\\to((B\\to C)\\to(A\\to C))$；\n$T_8:\\vdash(\\neg A\\to A)\\to A$（$T_{8'}: (A\\to\\neg A)\\to\\neg A$）。",
+          "detail": "依赖链：$A_1,A_2\\Rightarrow T_1$；\n$A_1\\Rightarrow T_2$；\n$A_3+T_2+A_2+A_1\\Rightarrow T_3$；\n$A_2+T_2+A_1\\Rightarrow T_5$；\n$A_1+A_2+T_2\\Rightarrow T_6$；\n$T_5+T_6\\Rightarrow T_7$；\n$T_3+A_2+A_3+T_7+T_1\\Rightarrow T_8$（核心构造：在 $T_3$ 中令占位符 $B=\\neg(\\neg A\\to A)$）。",
           "search_kw": "PC公理系统"
         },
         {
           "kind": "thm",
           "title": "PC反转、合并与导出定理(T9~T15)",
-          "core": "双否：$T_9:\\vdash\\neg\\neg A\\to A$，$T_{10}:\\vdash A\\to\\neg\\neg A$。反转：$T_{11}:(A\\to\\neg B)\\to(B\\to\\neg A)$，$T_{12}:(A\\to B)\\to(\\neg B\\to\\neg A)$，$T_{13}:(\\neg A\\to B)\\to(\\neg B\\to A)$。前件合并：$T_{14}:(A\\to C)\\to((B\\to C)\\to((\\neg A\\to B)\\to C))$（变体 $T_{14'}:(\\neg A\\to C)\\to((B\\to C)\\to((A\\to B)\\to C))$）。中间定两边：$T_{15}$：若 $\\vdash A\\to B,\\vdash C\\to D$，则 $\\vdash(B\\to C)\\to(A\\to D)$。",
-          "detail": "高频补充导出定理：$T_{7'}:(\\neg C\\to(A\\to B))\\to((B\\to C)\\to(A\\to C))$；反证律 $T_g:(\\neg A\\to B)\\to((\\neg A\\to\\neg B)\\to A)$；归谬律 $T_{g'}:(A\\to B)\\to((A\\to\\neg B)\\to\\neg A)$。",
+          "core": "双否：$T_9:\\vdash\\neg\\neg A\\to A$，$T_{10}:\\vdash A\\to\\neg\\neg A$。\n反转：$T_{11}:(A\\to\\neg B)\\to(B\\to\\neg A)$，$T_{12}:(A\\to B)\\to(\\neg B\\to\\neg A)$，$T_{13}:(\\neg A\\to B)\\to(\\neg B\\to A)$。\n前件合并：$T_{14}:(A\\to C)\\to((B\\to C)\\to((\\neg A\\to B)\\to C))$（变体 $T_{14'}:(\\neg A\\to C)\\to((B\\to C)\\to((A\\to B)\\to C))$）。\n中间定两边：$T_{15}$：若 $\\vdash A\\to B,\\vdash C\\to D$，则 $\\vdash(B\\to C)\\to(A\\to D)$。",
+          "detail": "高频补充导出\n定理：$T_{7'}:(\\neg C\\to(A\\to B))\\to((B\\to C)\\to(A\\to C))$；\n反证律 $T_g:(\\neg A\\to B)\\to((\\neg A\\to\\neg B)\\to A)$；\n归谬律 $T_{g'}:(A\\to B)\\to((A\\to\\neg B)\\to\\neg A)$。",
           "search_kw": "T14"
         },
         {
           "kind": "pattern",
           "title": "PC禁用演绎定理的破题三招",
-          "core": "1. 去同前/后件：$T_5$ 消同前件（欲证 $(A\\to B)\\to(A\\to C)$ 只须证 $B\\to C$）；$T_7$ 消同后件（欲证 $(B\\to C)\\to(A\\to C)$ 只须证 $A\\to B$）；$T_6$ 交换前件位置。2. 合并拆分支：$T_{14}/T_{14'}$ 将 $(\\neg A\\to B)\\to C$ 拆成 $A\\to C$ 与 $B\\to C$。3. 以 $T_8$ 作媒介：构造 $\\neg A\\to A$ 接 $(\\neg A\\to A)\\to A$。",
-          "detail": "扩展缩减模式：欲证 $(A\\to B)\\to((B\\to C)\\to\\Delta)$ 只须证 $(A\\to C)\\to\\Delta$（用 $T_7+T_5$）；欲证 $(A\\to C)\\to((B\\to C)\\to\\Delta)$ 只须证 $((\\neg A\\to B)\\to C)\\to\\Delta$（用 $T_{14}+T_5$）。仅准用 $A_1,A_2,A_3$ 时，可先用演绎定理写草稿，再逐层套 $A_1$（引入）与 $A_2$（下沉）消除前提。",
+          "core": "1. 去同前/后件：$T_5$ 消同前件（欲证 $(A\\to B)\\to(A\\to C)$ 只须证 $B\\to C$）；\n$T_7$ 消同后件（欲证 $(B\\to C)\\to(A\\to C)$ 只须证 $A\\to B$）；\n$T_6$ 交换前件位置。\n2. 合并拆分支：$T_{14}/T_{14'}$ 将 $(\\neg A\\to B)\\to C$ 拆成 $A\\to C$ 与 $B\\to C$。\n3. 以 $T_8$ 作媒介：构造 $\\neg A\\to A$ 接 $(\\neg A\\to A)\\to A$。",
+          "detail": "扩展缩减模式：欲证 $(A\\to B)\\to((B\\to C)\\to\\Delta)$ 只须证 $(A\\to C)\\to\\Delta$（用 $T_7+T_5$）；\n欲证 $(A\\to C)\\to((B\\to C)\\to\\Delta)$ 只须证 $((\\neg A\\to B)\\to C)\\to\\Delta$（用 $T_{14}+T_5$）。\n仅准用 $A_1,A_2,A_3$ 时，可先用演绎定理写草稿，再逐层套 $A_1$（引入）与 $A_2$（下沉）消除前提。",
           "search_kw": "T7"
         },
         {
           "kind": "thm",
           "title": "PC演绎定理与系统元性质",
-          "core": "演绎定理（定理5.30）：$\\Gamma\\cup\\{A\\}\\vdash B\\iff\\Gamma\\vdash A\\to B$。合理性：$\\Gamma\\vdash_{\\mathrm{PC}} A\\implies\\Gamma\\Rightarrow A$（PC 定理必永真）。一致性：不存在 $A$ 使 $\\vdash A$ 且 $\\vdash\\neg A$。完备性：$\\models A\\implies\\vdash_{\\mathrm{PC}} A$。不完全性：存在 $A=P\\to Q$ 使 $\\nvdash A$ 且 $\\nvdash\\neg A$。",
-          "detail": "勿混“完备性（completeness：所有永真式皆可证）”与“完全性（syntactic completeness：任一公式或其否定必可证其一）”。PC 满足合理性、一致性与完备性，但不完全。",
+          "core": "演绎定理（定理5.30）：$\\Gamma\\cup\\{A\\}\\vdash B\\iff\\Gamma\\vdash A\\to B$。\n合理性：$\\Gamma\\vdash_{\\mathrm{PC}} A\\implies\\Gamma\\Rightarrow A$（PC 定理必永真）。\n一致性：不存在 $A$ 使 $\\vdash A$ 且 $\\vdash\\neg A$。\n完备性：$\\models A\\implies\\vdash_{\\mathrm{PC}} A$。\n不完全性：存在 $A=P\\to Q$ 使 $\\nvdash A$ 且 $\\nvdash\\neg A$。",
+          "detail": "勿混“完备性（completeness：所有永真式皆可证）”与“完全性（syntactic completeness：任一公式或其否定必可证其一）”。\nPC 满足合理性、一致性与完备性，但不完全。",
           "search_kw": "演绎定理"
         },
         {
           "kind": "def",
           "title": "FC公理系统与量词基本定理",
-          "core": "在 PC 公理 $A_1\\sim A_3$ 上增三条量词公理：$A_4:\\forall v A\\to A_t^v$（项 $t$ 对 $v$ 可代入）；$A_5:\\forall v(A\\to B)\\to(\\forall v A\\to\\forall v B)$（全称下沉）；$A_6: A\\to\\forall v A$（$v$ 在 $A$ 中无自由出现）。定义 $\\exists v A\\equiv\\neg\\forall v\\neg A$。基本定理：$\\vdash\\forall v A\\to A$，$\\vdash A\\to\\exists v A$，$\\vdash\\forall v A\\to\\exists v A$。",
-          "detail": "注：部分课堂讲义将 $A_4\\sim A_6$ 记作 $Ax_2\\sim Ax_4$，解题建议按教材记 $A_4,A_5,A_6$ 并写出限制条件。使用 $A_4$ 必须确保 $t$ 对 $v$ 可代入（避免变量捕获），使用 $A_6$ 必须确保 $v$ 在 $A$ 中无自由出现。",
+          "core": "在 PC 公理 $A_1\\sim A_3$ 上增三条量词\n公理：$A_4:\\forall v A\\to A_t^v$（项 $t$ 对 $v$ 可代入）；\n$A_5:\\forall v(A\\to B)\\to(\\forall v A\\to\\forall v B)$（全称下沉）；\n$A_6: A\\to\\forall v A$（$v$ 在 $A$ 中无自由出现）。\n定义 $\\exists v A\\equiv\\neg\\forall v\\neg A$。\n基本\n定理：$\\vdash\\forall v A\\to A$，$\\vdash A\\to\\exists v A$，$\\vdash\\forall v A\\to\\exists v A$。",
+          "detail": "注：部分课堂讲义将 $A_4\\sim A_6$ 记作 $Ax_2\\sim Ax_4$，解题建议按教材记 $A_4,A_5,A_6$ 并写出限制条件。\n使用 $A_4$ 必须确保 $t$ 对 $v$ 可代入（避免变量捕获），使用 $A_6$ 必须确保 $v$ 在 $A$ 中无自由出现。",
           "search_kw": "FC公理系统"
         },
         {
           "kind": "pattern",
           "title": "FC四大推演规则与使用约束",
-          "core": "1. 一般全称推广（UG）：$\\Gamma\\vdash A\\implies\\Gamma\\vdash\\forall v A$（$v$ 不在 $\\Gamma$ 任一公式中自由出现）。2. FC 演绎定理：$\\Gamma;A\\vdash B\\iff\\Gamma\\vdash A\\to B$。3. 归谬/反证法：若 $\\Gamma\\cup\\{A\\}$ 不一致则 $\\Gamma\\vdash\\neg A$。4. 存在消除（ES）：由 $\\Gamma\\vdash\\exists v A$ 与 $\\Gamma;A\\vdash B$ 得 $\\Gamma\\vdash B$（$v$ 不在 $\\Gamma$ 与 $B$ 中自由出现）。",
-          "detail": "常用推演套路：遇 $\\vdash\\exists v A\\to B$（$v$ 不在 $B$ 中自由出现）先用 $T_{12}/T_{13}$ 转为 $\\neg B\\to\\forall v\\neg A$；遇 $\\forall x\\neg A\\to\\exists x B\\vdash\\exists x(\\neg A\\to B)$ 用反证法加入 $\\forall x\\neg(\\neg A\\to B)$，消去量词拆得 $\\neg A$ 与 $\\neg B$，再由 UG 导出 $\\exists x B$ 与 $\\forall x\\neg B$ 矛盾。FC 同样合理、一致、完备。",
+          "core": "1. 一般全称推广（UG）：$\\Gamma\\vdash A\\implies\\Gamma\\vdash\\forall v A$（$v$ 不在 $\\Gamma$ 任一公式中自由出现）。\n2. FC 演绎\n定理：$\\Gamma;A\\vdash B\\iff\\Gamma\\vdash A\\to B$。\n3. 归谬/反证法：若 $\\Gamma\\cup\\{A\\}$ 不一致则 $\\Gamma\\vdash\\neg A$。\n4. 存在消除（ES）：由 $\\Gamma\\vdash\\exists v A$ 与 $\\Gamma;A\\vdash B$ 得 $\\Gamma\\vdash B$（$v$ 不在 $\\Gamma$ 与 $B$ 中自由出现）。",
+          "detail": "常用推演套路：遇 $\\vdash\\exists v A\\to B$（$v$ 不在 $B$ 中自由出现）先用 $T_{12}/T_{13}$ 转为 $\\neg B\\to\\forall v\\neg A$；\n遇 $\\forall x\\neg A\\to\\exists x B\\vdash\\exists x(\\neg A\\to B)$ 用反证法加入 $\\forall x\\neg(\\neg A\\to B)$，消去量词拆得 $\\neg A$ 与 $\\neg B$，再由 UG 导出 $\\exists x B$ 与 $\\forall x\\neg B$ 矛盾。\nFC 同样合理、一致、完备。",
           "search_kw": "存在消除"
         }
       ],
@@ -545,39 +545,39 @@ window.LISAN_STUDY = {
         },
         {
           "label": "PC 基础定理 T1~T4",
-          "formula": "T_1: \\vdash A\\to A;　T_2: \\vdash A\\Rightarrow\\vdash B\\to A;　T_3: \\vdash\\neg A\\to(A\\to B)\\ (T_{3'}: A\\to(\\neg A\\to B));　T_4: \\neg\\neg A\\vdash A"
+          "formula": "T_1: \\vdash A\\to A;\nT_2: \\vdash A\\Rightarrow\\vdash B\\to A;\nT_3: \\vdash\\neg A\\to(A\\to B)\\ (T_{3'}: A\\to(\\neg A\\to B));\nT_4: \\neg\\neg A\\vdash A"
         },
         {
           "label": "PC 传递定理 T5~T7",
-          "formula": "T_5: (B\\to C)\\to((A\\to B)\\to(A\\to C));　T_6: (A\\to(B\\to C))\\to(B\\to(A\\to C));　T_7: (A\\to B)\\to((B\\to C)\\to(A\\to C))"
+          "formula": "T_5: (B\\to C)\\to((A\\to B)\\to(A\\to C));\nT_6: (A\\to(B\\to C))\\to(B\\to(A\\to C));\nT_7: (A\\to B)\\to((B\\to C)\\to(A\\to C))"
         },
         {
           "label": "PC 矛盾与双否 T8~T10",
-          "formula": "T_8: (\\neg A\\to A)\\to A;　T_{8'}: (A\\to\\neg A)\\to\\neg A;　T_9: \\neg\\neg A\\to A;　T_{10}: A\\to\\neg\\neg A"
+          "formula": "T_8: (\\neg A\\to A)\\to A;\nT_{8'}: (A\\to\\neg A)\\to\\neg A;\nT_9: \\neg\\neg A\\to A;\nT_{10}: A\\to\\neg\\neg A"
         },
         {
           "label": "PC 反转定理 T11~T13",
-          "formula": "T_{11}: (A\\to\\neg B)\\to(B\\to\\neg A);　T_{12}: (A\\to B)\\to(\\neg B\\to\\neg A);　T_{13}: (\\neg A\\to B)\\to(\\neg B\\to A)"
+          "formula": "T_{11}: (A\\to\\neg B)\\to(B\\to\\neg A);\nT_{12}: (A\\to B)\\to(\\neg B\\to\\neg A);\nT_{13}: (\\neg A\\to B)\\to(\\neg B\\to A)"
         },
         {
           "label": "PC 合并与中间 T14~T15",
-          "formula": "T_{14}: (A\\to C)\\to((B\\to C)\\to((\\neg A\\to B)\\to C));　T_{15}: \\vdash A\\to B,\\vdash C\\to D\\Rightarrow\\vdash(B\\to C)\\to(A\\to D)"
+          "formula": "T_{14}: (A\\to C)\\to((B\\to C)\\to((\\neg A\\to B)\\to C));\nT_{15}: \\vdash A\\to B,\\vdash C\\to D\\Rightarrow\\vdash(B\\to C)\\to(A\\to D)"
         },
         {
           "label": "PC 导出常用变体",
-          "formula": "T_{7'}: (\\neg C\\to(A\\to B))\\to((B\\to C)\\to(A\\to C));　T_{14'}: (\\neg A\\to C)\\to((B\\to C)\\to((A\\to B)\\to C));　T_g: (\\neg A\\to B)\\to((\\neg A\\to\\neg B)\\to A)"
+          "formula": "T_{7'}: (\\neg C\\to(A\\to B))\\to((B\\to C)\\to(A\\to C));\nT_{14'}: (\\neg A\\to C)\\to((B\\to C)\\to((A\\to B)\\to C));\nT_g: (\\neg A\\to B)\\to((\\neg A\\to\\neg B)\\to A)"
         },
         {
           "label": "FC 公理 A4~A6",
-          "formula": "A_4: \\forall v A\\to A_t^v\\ (t\\text{可代入});　A_5: \\forall v(A\\to B)\\to(\\forall v A\\to\\forall v B);　A_6: A\\to\\forall v A\\ (v\\text{非自由})"
+          "formula": "A_4: \\forall v A\\to A_t^v\\ (t\\text{可代入});\nA_5: \\forall v(A\\to B)\\to(\\forall v A\\to\\forall v B);\nA_6: A\\to\\forall v A\\ (v\\text{非自由})"
         },
         {
           "label": "FC 规则 UG 与 ES",
-          "formula": "\\Gamma\\vdash A\\Rightarrow\\Gamma\\vdash\\forall v A\\ (v\\notin FV(\\Gamma));　\\Gamma\\vdash\\exists v A,\\,\\Gamma;A\\vdash B\\Rightarrow\\Gamma\\vdash B\\ (v\\notin FV(\\Gamma\\cup\\{B\\}))"
+          "formula": "\\Gamma\\vdash A\\Rightarrow\\Gamma\\vdash\\forall v A\\ (v\\notin FV(\\Gamma));\n\\Gamma\\vdash\\exists v A,\\,\\Gamma;\nA\\vdash B\\Rightarrow\\Gamma\\vdash B\\ (v\\notin FV(\\Gamma\\cup\\{B\\}))"
         },
         {
           "label": "范式与联结词完备",
-          "formula": "\\text{最小完备集}: \\{\\uparrow\\},\\{\\downarrow\\},\\{\\neg,\\land\\},\\{\\neg,\\lor\\},\\{\\neg,\\to\\};　(A^*)^\\neg\\Leftrightarrow\\neg A"
+          "formula": "\\text{最小完备集}: \\{\\uparrow\\},\\{\\downarrow\\},\\{\\neg,\\land\\},\\{\\neg,\\lor\\},\\{\\neg,\\to\\};\n(A^*)^\\neg\\Leftrightarrow\\neg A"
         }
       ]
     },
@@ -591,71 +591,71 @@ window.LISAN_STUDY = {
         {
           "kind": "thm",
           "title": "握手定理与度数约束",
-          "core": "无向图 $\\sum_{v\\in V} \\deg(v)=2|E|$，奇度顶点数必为偶数；$\\delta \\le \\frac{2q}{p} \\le \\Delta$。有向图 $\\sum_{v\\in V} od(v)=\\sum_{v\\in V} id(v)=|A|$。",
-          "detail": "经典推论：$n$ 人群体必有两人朋友数相等。反证：若度数互异则取遍 $0,1,\\dots,p-1$，但孤立点($0$)与全连点($p-1$)不能共存（非鸽巢原理）。$k$-正则图存在必要条件：$kp$ 为偶数且 $p \\ge k+1$。",
+          "core": "无向图 $\\sum_{v\\in V} \\deg(v)=2|E|$，奇度顶点数必为偶数；\n$\\delta \\le \\frac{2q}{p} \\le \\Delta$。\n有向图 $\\sum_{v\\in V} od(v)=\\sum_{v\\in V} id(v)=|A|$。",
+          "detail": "经典\n推论：$n$ 人群体必有两人朋友数相等。\n反证：若度数互异则取遍 $0,1,\\dots,p-1$，但孤立点($0$)与全连点($p-1$)不能共存（非鸽巢原理）。$k$-正则图存在必要条件：$kp$ 为偶数且 $p \\ge k+1$。",
           "search_kw": "握手定理"
         },
         {
           "kind": "def",
           "title": "图同构、补图与自补图",
-          "core": "$G \\cong H$：存在双射 $\\varphi:V\\to U$ 使 $uv\\in E \\iff \\varphi(u)\\varphi(v)\\in F$，且 $G^c \\cong H^c$。自补图($G\\cong G^c$)满足 $q=\\frac{p(p-1)}{4}$，故 $p \\equiv 0,1 \\pmod 4$。",
-          "detail": "同构判定先查不变量：阶 $p$、边数 $q$、度序列、圈长分布、连通分支数及补图结构；$6$ 阶图 Ramsey 结论：$G$ 或 $G^c$ 必含 $K_3$。",
+          "core": "$G \\cong H$：存在双射 $\\varphi:V\\to U$ 使 $uv\\in E \\iff \\varphi(u)\\varphi(v)\\in F$，且 $G^c \\cong H^c$。\n自补图($G\\cong G^c$)满足 $q=\\frac{p(p-1)}{4}$，故 $p \\equiv 0,1 \\pmod 4$。",
+          "detail": "同构判定先查不变量：阶 $p$、边数 $q$、度序列、圈长分布、连通分支数及补图结构；\n$6$ 阶图 Ramsey 结论：$G$ 或 $G^c$ 必含 $K_3$。",
           "search_kw": "同构"
         },
         {
           "kind": "thm",
           "title": "图连通性的三大充分条件",
-          "core": "1. 边数下界：$q > \\binom{p-1}{2} \\implies G$ 连通。2. 度和条件：$\\forall uv\\notin E,\\ \\deg u+\\deg v \\ge p-1 \\implies G$ 连通且 $\\text{diam}(G)\\le 2$。3. 补图性质：$G$ 不连通 $\\implies G^c$ 必连通（逆不真）。",
-          "detail": "证(2)：若不连通，取分属两分支的 $u,v$（阶 $n$ 与 $p-n$），则 $\\deg u+\\deg v \\le (n-1)+(p-n-1)=p-2$，矛盾。证(1)同理：不连通图最多有 $\\binom{n}{2}+\\binom{p-n}{2}\\le \\binom{p-1}{2}$ 条边。",
+          "core": "1. 边数下界：$q > \\binom{p-1}{2} \\implies G$ 连通。\n2. 度和条件：$\\forall uv\\notin E,\\ \\deg u+\\deg v \\ge p-1 \\implies G$ 连通且 $\\text{diam}(G)\\le 2$。\n3. 补图\n性质：$G$ 不连通 $\\implies G^c$ 必连通（逆不真）。",
+          "detail": "证(2)：若不连通，取分属两分支的 $u,v$（阶 $n$ 与 $p-n$），则 $\\deg u+\\deg v \\le (n-1)+(p-n-1)=p-2$，矛盾。\n证(1)同理：不连通图最多有 $\\binom{n}{2}+\\binom{p-n}{2}\\le \\binom{p-1}{2}$ 条边。",
           "search_kw": "连通"
         },
         {
           "kind": "def",
           "title": "有向连通分类与 DAG",
-          "core": "强连通（互达）$\\iff$ 有生成闭通道；单向连通（任两点至少单向可达）；弱连通（去向后连通）。DAG（无有向圈）必有入度为 $0$ 且出度为 $0$ 的顶点。",
-          "detail": "$D$ 含圈 $\\iff$ 存在子图 $D_1$ 使 $\\forall v\\in V_1,\\ id(v)>0$ 且 $od(v)>0$。若 $D$ 连通且 $\\forall v,\\ od(v)=1$，则 $D$ 恰含一个有向圈。",
+          "core": "强连通（互达）$\\iff$ 有生成闭通道；\n单向连通（任两点至少单向可达）；\n弱连通（去向后连通）。\nDAG（无有向圈）必有入度为 $0$ 且出度为 $0$ 的顶点。",
+          "detail": "$D$ 含圈 $\\iff$ 存在子图 $D_1$ 使 $\\forall v\\in V_1,\\ id(v)>0$ 且 $od(v)>0$。\n若 $D$ 连通且 $\\forall v,\\ od(v)=1$，则 $D$ 恰含一个有向圈。",
           "search_kw": "强连通"
         },
         {
           "kind": "pattern",
           "title": "最长路法证明存在长圈",
-          "core": "模板：设最长路 $P=v_1v_2\\cdots v_m$，则端点 $v_1$ 的所有邻点必在 $P$ 中；取最大下标邻点 $v_k$，得圈 $v_1v_2\\cdots v_kv_1$（圈长 $k \\ge \\deg(v_1)+1 \\ge \\delta+1$）。",
-          "detail": "高频应用：1. 非零图且全偶度 $\\implies$ 必有圈；2. $\\delta \\ge k \\ge 2 \\implies$ 必含长 $\\ge k+1$ 的圈；3. 比赛图必有有向哈密顿路：若 $k<p$ 取路外点 $v$，按最后一个指向 $v$ 的点 $v_i$ 插入得更长路，矛盾。",
+          "core": "模板：设最长路 $P=v_1v_2\\cdots v_m$，则端点 $v_1$ 的所有邻点必在 $P$ 中；\n取最大下标邻点 $v_k$，得圈 $v_1v_2\\cdots v_kv_1$（圈长 $k \\ge \\deg(v_1)+1 \\ge \\delta+1$）。",
+          "detail": "高频应用：1. 非零图且全偶度 $\\implies$ 必有圈；\n2. $\\delta \\ge k \\ge 2 \\implies$ 必含长 $\\ge k+1$ 的圈；\n3. 比赛图必有有向哈密顿路：若 $k<p$ 取路外点 $v$，按最后一个指向 $v$ 的点 $v_i$ 插入得更长路，矛盾。",
           "search_kw": "最长路"
         },
         {
           "kind": "thm",
           "title": "偶图判定与无三角形极图",
-          "core": "$G$ 是偶图 $\\iff G$ 中所有圈长均为偶数（无奇圈）。完全偶图 $K_{m,n}$ 边数 $mn$。无 $K_3$ 图边数上界（Turán）：$q \\le \\lfloor p^2/4 \\rfloor$；无 $K_3$ 的 $k$-正则图至少 $2k$ 个点。",
-          "detail": "偶图充分性构造：任取基点 $u$，令 $V_1=\\{v\\mid d(u,v)\\text{为偶}\\}$，$V_2=V\\setminus V_1$；若同侧有边则必构成奇圈，矛盾。",
+          "core": "$G$ 是偶图 $\\iff G$ 中所有圈长均为偶数（无奇圈）。\n完全偶图 $K_{m,n}$ 边数 $mn$。\n无 $K_3$ 图边数上界（Turán）：$q \\le \\lfloor p^2/4 \\rfloor$；\n无 $K_3$ 的 $k$-正则图至少 $2k$ 个点。",
+          "detail": "偶图充分性构造：任取基点 $u$，令 $V_1=\\{v\\mid d(u,v)\\text{为偶}\\}$，$V_2=V\\setminus V_1$；\n若同侧有边则必构成奇圈，矛盾。",
           "search_kw": "偶图"
         },
         {
           "kind": "thm",
           "title": "欧拉图与欧拉开迹充要条件",
-          "core": "欧拉图（含闭迹）$\\iff$ 连通且全偶度；存在欧拉开迹 $\\iff$ 连通且恰有 $2$ 个奇度点。连通图含 $2n$ ($n\\ge 1$) 个奇度点时，至少需 $n$ 条开迹覆盖全部边。",
-          "detail": "上述结论对伪图（允许重边与自环）均成立；求欧拉闭迹常用 Fleury 算法（非桥优先）或连圈成迹法。",
+          "core": "欧拉图（含闭迹）$\\iff$ 连通且全偶度；\n存在欧拉开迹 $\\iff$ 连通且恰有 $2$ 个奇度点。\n连通图含 $2n$ ($n\\ge 1$) 个奇度点时，至少需 $n$ 条开迹覆盖全部边。",
+          "detail": "上述结论对伪图（允许重边与自环）均成立；\n求欧拉闭迹常用 Fleury 算法（非桥优先）或连圈成迹法。",
           "search_kw": "欧拉"
         },
         {
           "kind": "trap",
           "title": "非哈密顿图判别与必要条件",
-          "core": "$G$ 为 H 图必要条件：$\\forall \\emptyset\\neq S\\subseteq V,\\ \\omega(G-S)\\le |S|$；无割点或桥；$\\deg v=2$ 两边必取，$\\deg v=3$ 三边取二；真子集不构成圈。",
-          "detail": "偶图黑白染色法：H 圈黑白点交替，故偶图若 $|V_1|\\neq |V_2|$ 则非 H 图；若 $||V_1|-|V_2||>1$ 则无 H 路。注意 $\\omega(G-S)\\le |S|$ 仅为必要条件，不可逆推。",
+          "core": "$G$ 为 H 图必要条件：$\\forall \\emptyset\\neq S\\subseteq V,\\ \\omega(G-S)\\le |S|$；\n无割点或桥；\n$\\deg v=2$ 两边必取，$\\deg v=3$ 三边取二；\n真子集不构成圈。",
+          "detail": "偶图黑白染色法：H 圈黑白点交替，故偶图若 $|V_1|\\neq |V_2|$ 则非 H 图；\n若 $||V_1|-|V_2||>1$ 则无 H 路。\n注意 $\\omega(G-S)\\le |S|$ 仅为必要条件，不可逆推。",
           "search_kw": "哈密顿"
         },
         {
           "kind": "thm",
           "title": "哈密顿图充分条件与闭合定理",
-          "core": "$p\\ge 3$ 简单图：1. Dirac：$\\delta \\ge p/2 \\implies$ H 图。2. Ore：不相邻点 $\\deg u+\\deg v \\ge p \\implies$ H 图（$\\ge p-1 \\implies$ 有 H 路）。3. 闭合定理：$G$ 是 H 图 $\\iff$ 闭合图 $c(G)$ 是 H 图。",
-          "detail": "闭合图 $c(G)$ 构造：反复连接不相邻且 $\\deg u+\\deg v \\ge p$ 的点对直至无法再连；若 $c(G)=K_p$ 则 $G$ 为 H 图。Dirac/Ore 证法：反设极大非 H 图 $G^*$，取 H 路 $v_1\\cdots v_p$，得 $\\deg v_1+\\deg v_p \\le p-1$ 矛盾。",
+          "core": "$p\\ge 3$ 简单图：1. Dirac：$\\delta \\ge p/2 \\implies$ H 图。\n2. Ore：不相邻点 $\\deg u+\\deg v \\ge p \\implies$ H 图（$\\ge p-1 \\implies$ 有 H 路）。\n3. 闭合\n定理：$G$ 是 H 图 $\\iff$ 闭合图 $c(G)$ 是 H 图。",
+          "detail": "闭合图 $c(G)$ 构造：反复连接不相邻且 $\\deg u+\\deg v \\ge p$ 的点对直至无法再连；\n若 $c(G)=K_p$ 则 $G$ 为 H 图。\nDirac/Ore 证法：反设极大非 H 图 $G^*$，取 H 路 $v_1\\cdots v_p$，得 $\\deg v_1+\\deg v_p \\le p-1$ 矛盾。",
           "search_kw": "闭合"
         },
         {
           "kind": "pattern",
           "title": "最短路算法与中国邮路问题",
-          "core": "单源非负权最短路：Dijkstra $O(p^2)$；全源最短路：Floyd $O(p^3)$。中国邮路(CPP)：全偶度直接取欧拉闭迹；否则对所有奇度点求最小权完备匹配，将对应最短路加倍后再求欧拉闭迹。",
-          "detail": "中国邮路简化：恰有 $2$ 个奇度点时，只需把此两点间最短路的所有边重复一遍；$4$ 个奇度点时比较 $3$ 种两两配对方案的最短路权和取最小。",
+          "core": "单源非负权最短路：Dijkstra $O(p^2)$；\n全源最短路：Floyd $O(p^3)$。\n中国邮路(CPP)：全偶度直接取欧拉闭迹；\n否则对所有奇度点求最小权完备匹配，将对应最短路加倍后再求欧拉闭迹。",
+          "detail": "中国邮路简化：恰有 $2$ 个奇度点时，只需把此两点间最短路的所有边重复一遍；\n$4$ 个奇度点时比较 $3$ 种两两配对方案的最短路权和取最小。",
           "search_kw": "最短路"
         }
       ],
@@ -708,64 +708,64 @@ window.LISAN_STUDY = {
         {
           "kind": "thm",
           "title": "树的六条等价刻画与森林边数",
-          "core": "无向简单图 $G$ 为树 $\\iff$ (1)连通无圈；(2)任两点间路径唯一；(3)连通且 $p=q+1$；(4)无圈且 $p=q+1$；(5)无圈且任添一不相邻边得唯一圈；(6)极小连通图。$k$ 支森林满足 $q=p-k$。",
-          "detail": "非平凡树（$p\\ge 2$）至少有 $2$ 个叶子（最长路两端点度必为 $1$）；树无圈故必为偶图。证明要点：(2)$\\implies$(3) 删边分两子树归纳；(4)$\\implies$(3) 对 $k$ 支求和 $p=q+k$ 得 $k=1$。",
+          "core": "无向简单图 $G$ 为树 $\\iff$ (1)连通无圈；\n(2)任两点间路径唯一；\n(3)连通且 $p=q+1$；\n(4)无圈且 $p=q+1$；\n(5)无圈且任添一不相邻边得唯一圈；\n(6)极小连通图。$k$ 支森林满足 $q=p-k$。",
+          "detail": "非平凡树（$p\\ge 2$）至少有 $2$ 个叶子（最长路两端点度必为 $1$）；\n树无圈故必为偶图。\n证明要点：\n(2)$\\implies$(3) 删边分两子树归纳；\n(4)$\\implies$(3) 对 $k$ 支求和 $p=q+k$ 得 $k=1$。",
           "search_kw": "树"
         },
         {
           "kind": "thm",
           "title": "树的度数分布与叶子数公式",
           "core": "设树中度为 $i$ 的顶点数为 $n_i$，则 $\\sum_{i=1}^k n_i = p$ 且叶子数 $n_1 = 2 + n_3 + 2n_4 + \\cdots + (k-2)n_k = 2 + \\sum_{i\\ge 3}(i-2)n_i$。",
-          "detail": "推导：由 $\\sum_{i=1}^k i\\cdot n_i = 2q = 2(p-1) = 2\\sum_{i=1}^k n_i - 2$，移项消去 $n_2$ 即得。常用于已知非叶顶点度数求叶子数。",
+          "detail": "推导：由 $\\sum_{i=1}^k i\\cdot n_i = 2q = 2(p-1) = 2\\sum_{i=1}^k n_i - 2$，移项消去 $n_2$ 即得。\n常用于已知非叶顶点度数求叶子数。",
           "search_kw": "叶子"
         },
         {
           "kind": "def",
           "title": "偏心率、直径与树的中心",
-          "core": "偏心率 $e(v)=\\max_{u\\in V}d(u,v)$，半径 $r(G)=\\min_v e(v)$，直径 $d(G)=\\max_v e(v)$，中心点即 $e(v)=r(G)$ 的顶点。任一树的中心恰为 $1$ 个顶点或 $2$ 个相邻顶点。",
+          "core": "偏心率 $e(v)=\\max_{u\\in V}d(u,v)$，半径 $r(G)=\\min_v e(v)$，直径 $d(G)=\\max_v e(v)$，中心点即 $e(v)=r(G)$ 的顶点。\n任一树的中心恰为 $1$ 个顶点或 $2$ 个相邻顶点。",
           "detail": "剥叶法证明：删去树 $T$ 的全部叶子得 $T'$，其余各点偏心率均减 $1$，且 $p\\ge 3$ 时叶子非中心点，故 $T$ 与 $T'$ 中心相同，归纳至 $p=1,2$ 得证。",
           "search_kw": "中心"
         },
         {
           "kind": "thm",
           "title": "生成树充要条件与计数公式",
-          "core": "图 $G$ 存在生成树 $\\iff G$ 连通。生成树计数：1. Cayley 公式：$K_p$ 有 $p^{p-2}$ 棵标号生成树；2. 关联矩阵法：取定向关联矩阵 $A$，令 $C=AA^T$，$C$ 的任一 $p-1$ 阶主子式即生成树数。",
-          "detail": "生成树含 $p-1$ 条树枝与 $q-p+1$ 条余树边（弦）。其他计数法：Prüfer 序列双射及递推删缩公式 $t(G)=t(G-e)+t(G\\cdot e)$。",
+          "core": "图 $G$ 存在生成树 $\\iff G$ 连通。\n生成树计数：1. Cayley 公式：$K_p$ 有 $p^{p-2}$ 棵标号生成树；\n2. 关联矩阵法：取定向关联矩阵 $A$，令 $C=AA^T$，$C$ 的任一 $p-1$ 阶主子式即生成树数。",
+          "detail": "生成树含 $p-1$ 条树枝与 $q-p+1$ 条余树边（弦）。\n其他计数法：Prüfer 序列双射及递推删缩公式 $t(G)=t(G-e)+t(G\\cdot e)$。",
           "search_kw": "生成树"
         },
         {
           "kind": "pattern",
           "title": "Kruskal、Prim 与破圈法步骤",
-          "core": "1. Kruskal $O(q\\log q)$：边权升序，依次选不与已选边成圈的边至 $p-1$ 条。2. Prim $O(p^2)$：从单点起，每步选连接已选点集与未选点集的最小权边并入。3. 管梅谷破圈法 $O(p^3)$：任找一圈删去权最大边，重复至无圈。",
-          "detail": "最小生成树总权唯一，若存在同权边则树形可能不唯一。稀疏图宜用 Kruskal，稠密图宜用 Prim，手算小图破圈法最快捷。",
+          "core": "1. Kruskal $O(q\\log q)$：边权升序，依次选不与已选边成圈的边至 $p-1$ 条。\n2. Prim $O(p^2)$：从单点起，每步选连接已选点集与未选点集的最小权边并入。\n3. 管梅谷破圈法 $O(p^3)$：任找一圈删去权最大边，重复至无圈。",
+          "detail": "最小生成树总权唯一，若存在同权边则树形可能不唯一。\n稀疏图宜用 Kruskal，稠密图宜用 Prim，手算小图破圈法最快捷。",
           "search_kw": "Kruskal"
         },
         {
           "kind": "thm",
           "title": "m-正则树与正则二叉树路径公式",
-          "core": "$m$-正则树（内点出度均 $m$）：$n=mi+1$，$l=(m-1)i+1$（$n,l,i$ 知二推一）；高 $h$ 至多 $m^h$ 叶。正则二叉树：$E = I + 2i$（外路径长 $=$ 内路径长 $+ 2i$）。高 $h$ 二叉树顶点数 $n \\in [h+1,\\ 2^{h+1}-1]$。",
-          "detail": "$E=I+2i$ 归纳：单根树 $I=E=i=0$ 成立；每将深度 $d$ 的叶扩为内点并挂两子叶，$I$ 增 $d$，$E$ 增 $2(d+1)-d=d+2$，$i$ 增 $1$，等式保持。高 $h$ 的 $m$-正则树顶点数范围：$[mh+1,\\ \\frac{m^{h+1}-1}{m-1}]$。",
+          "core": "$m$-正则树（内点出度均 $m$）：$n=mi+1$，$l=(m-1)i+1$（$n,l,i$ 知二推一）；\n高 $h$ 至多 $m^h$ 叶。\n正则二叉树：$E = I + 2i$（外路径长 $=$ 内路径长 $+ 2i$）。\n高 $h$ 二叉树顶点数 $n \\in [h+1,\\ 2^{h+1}-1]$。",
+          "detail": "$E=I+2i$ 归纳：单根树 $I=E=i=0$ 成立；\n每将深度 $d$ 的叶扩为内点并挂两子叶，$I$ 增 $d$，$E$ 增 $2(d+1)-d=d+2$，$i$ 增 $1$，等式保持。\n高 $h$ 的 $m$-正则树顶点数范围：$[mh+1,\\ \\frac{m^{h+1}-1}{m-1}]$。",
           "search_kw": "二叉树"
         },
         {
           "kind": "def",
           "title": "满二叉树、完全二叉树与堆",
-          "core": "高 $h$ 满二叉树恰有 $2^{h+1}-1$ 个顶点；完全二叉树除末层外满层且末层顶点左对齐；最小堆要求父结点值不大于子结点值。Huffman 树即带权外路径和 $\\sum w_k l_k$ 最小的正则二叉树。",
+          "core": "高 $h$ 满二叉树恰有 $2^{h+1}-1$ 个顶点；\n完全二叉树除末层外满层且末层顶点左对齐；\n最小堆要求父结点值不大于子结点值。\nHuffman 树即带权外路径和 $\\sum w_k l_k$ 最小的正则二叉树。",
           "detail": "表达式语法树为有序树（子树区分左右顺序），前中后缀遍历分别对应波兰式、中缀式与逆波兰式。",
           "search_kw": "完全二叉树"
         },
         {
           "kind": "thm",
           "title": "割点与桥的等价刻画",
-          "core": "割点 $v$：$\\omega(G-v)>\\omega(G) \\iff \\exists u,w$ 使 $v$ 在 $u$-$w$ 每条路上。非平凡连通图至少 $2$ 点非割点。桥 $e$：$\\omega(G-e)>\\omega(G) \\iff e$ 不在任何圈上 $\\iff \\exists u,w$ 使 $e$ 在每条路上。",
-          "detail": "桥的端点不一定是割点（反例：$K_2$）；若桥的某端点度数 $>1$，则该端点必为割点。含割点或桥的图必非哈密顿图。",
+          "core": "割点 $v$：$\\omega(G-v)>\\omega(G) \\iff \\exists u,w$ 使 $v$ 在 $u$-$w$ 每条路上。\n非平凡连通图至少 $2$ 点非割点。\n桥 $e$：$\\omega(G-e)>\\omega(G) \\iff e$ 不在任何圈上 $\\iff \\exists u,w$ 使 $e$ 在每条路上。",
+          "detail": "桥的端点不一定是割点（\n反例：$K_2$）；\n若桥的某端点度数 $>1$，则该端点必为割点。\n含割点或桥的图必非哈密顿图。",
           "search_kw": "割点"
         },
         {
           "kind": "thm",
           "title": "割集极小性与树/圈关系",
-          "core": "割集 $S\\subseteq E$：极小断连边集（$\\omega(G-S)>\\omega(G)$ 且真子集不增分支）；连通图割集满足 $\\omega(G-S)=2$；$|S|\\ge 2$ 时 $S$ 不含桥。性质：任一圈与任一割集有偶数条公共边；生成树 $T$ 与任一割集 $S$ 至少有 $1$ 条公共边。",
-          "detail": "连通图割集 $S$ 唯一对应顶点集 $2$-划分 $\\{U,W\\}$ 使 $S$ 为跨组全部边集且导出子图均连通。删去生成树 $T$ 的一条树枝得唯一基本割集，其与 $T$ 恰有 $1$ 条公共边。",
+          "core": "割集 $S\\subseteq E$：极小断连边集（$\\omega(G-S)>\\omega(G)$ 且真子集不增分支）；\n连通图割集满足 $\\omega(G-S)=2$；\n$|S|\\ge 2$ 时 $S$ 不含桥。\n性质：任一圈与任一割集有偶数条公共边；\n生成树 $T$ 与任一割集 $S$ 至少有 $1$ 条公共边。",
+          "detail": "连通图割集 $S$ 唯一对应顶点集 $2$-划分 $\\{U,W\\}$ 使 $S$ 为跨组全部边集且导出子图均连通。\n删去生成树 $T$ 的一条树枝得唯一基本割集，其与 $T$ 恰有 $1$ 条公共边。",
           "search_kw": "割集"
         }
       ],
@@ -814,35 +814,35 @@ window.LISAN_STUDY = {
         {
           "kind": "def",
           "title": "点连通度与边连通度",
-          "core": "点连通度 $\\kappa(G)$：使 $G$ 变为不连通图或平凡图需删去的最少顶点数；边连通度 $\\lambda(G)$：使 $G$ 变为不连通图或平凡图需删去的最少边数。\n若 $G$ 本身不连通或平凡，则 $\\kappa(G)=\\lambda(G)=0$；完全图 $\\kappa(K_p)=\\lambda(K_p)=p-1$。",
-          "detail": "易漏：对 $K_2$ 删去任意 1 个顶点后即得平凡图 $K_1$，故 $\\kappa(K_2)=1$；树满足 $\\kappa(T)=\\lambda(T)=1$（$p\\ge 2$）。",
+          "core": "点连通度 $\\kappa(G)$：使 $G$ 变为不连通图或平凡图需删去的最少顶点数；\n边连通度 $\\lambda(G)$：使 $G$ 变为不连通图或平凡图需删去的最少边数。\n若 $G$ 本身不连通或平凡，则 $\\kappa(G)=\\lambda(G)=0$；\n完全图 $\\kappa(K_p)=\\lambda(K_p)=p-1$。",
+          "detail": "易漏：对 $K_2$ 删去任意 1 个顶点后即得平凡图 $K_1$，故 $\\kappa(K_2)=1$；\n树满足 $\\kappa(T)=\\lambda(T)=1$（$p\\ge 2$）。",
           "search_kw": "连通度"
         },
         {
           "kind": "thm",
           "title": "Whitney不等式与三次图",
-          "core": "对任意图 $G$，有 $\\kappa(G) \\le \\lambda(G) \\le \\delta(G)$。\n对任意整数 $0 \\le a \\le b \\le c$，均存在图 $G$ 使 $\\kappa=a,\\lambda=b,\\delta=c$。\n特例：① 三次图（3-正则图）恒有 $\\kappa(G)=\\lambda(G)$；② 若 $\\delta(G) \\ge \\lfloor p/2 \\rfloor$，则 $\\lambda(G)=\\delta(G)$。",
-          "detail": "1. $\\lambda \\le \\delta$：删去最小度顶点的所有关联边即可断开；$\\kappa \\le \\lambda$：取最小边割集 $F$（$|F|=\\lambda$），将 $G$ 分为 $G_1,G_2$，从每条跨割边恰取 1 个端点删去（若侧内仅剩孤点则选另一侧，若某侧单点且邻接所有另一侧点即 $K_p$ 情形，直接验证 $\\kappa=\\lambda=p-1$），即至多删 $\\lambda$ 个点使图断开。\n2. 三次图证 $\\kappa=\\lambda$：只需看 $\\kappa=1,2$（$\\kappa=0,3$ 显然）。若 $\\kappa=1$，割点 $v$ 度为 3，必向某支仅连 1 边，故 $\\lambda=1$；若 $\\kappa=2$，最小点割集 $\\{u,v\\}$ 的 6 个半边中必有某支至多占 2 条跨割边，删之即断开，故 $\\lambda=2$。\n3. $\\delta \\ge \\lfloor p/2 \\rfloor$ 证 $\\lambda=\\delta$：删 $\\lambda$ 条边得 $G_1,G_2$，由抽屉原理不妨 $|V_1| \\le \\lfloor p/2 \\rfloor \\le \\delta$。对 $u\\in V_1$ 求和得 $|V_1|\\delta \\le |V_1|(|V_1|-1)+\\lambda \\implies \\lambda \\ge |V_1|(\\delta-|V_1|+1) \\ge \\delta$。",
+          "core": "对任意图 $G$，有 $\\kappa(G) \\le \\lambda(G) \\le \\delta(G)$。\n对任意整数 $0 \\le a \\le b \\le c$，均存在图 $G$ 使 $\\kappa=a,\\lambda=b,\\delta=c$。\n特例：\n① 三次图（3-正则图）恒有 $\\kappa(G)=\\lambda(G)$；\n② 若 $\\delta(G) \\ge \\lfloor p/2 \\rfloor$，则 $\\lambda(G)=\\delta(G)$。",
+          "detail": "1. $\\lambda \\le \\delta$：删去最小度顶点的所有关联边即可断开；\n$\\kappa \\le \\lambda$：取最小边割集 $F$（$|F|=\\lambda$），将 $G$ 分为 $G_1,G_2$，从每条跨割边恰取 1 个端点删去（若侧内仅剩孤点则选另一侧，若某侧单点且邻接所有另一侧点即 $K_p$ 情形，直接验证 $\\kappa=\\lambda=p-1$），即至多删 $\\lambda$ 个点使图断开。\n2. 三次图证 $\\kappa=\\lambda$：只需看 $\\kappa=1,2$（$\\kappa=0,3$ 显然）。\n若 $\\kappa=1$，割点 $v$ 度为 3，必向某支仅连 1 边，故 $\\lambda=1$；\n若 $\\kappa=2$，最小点割集 $\\{u,v\\}$ 的 6 个半边中必有某支至多占 2 条跨割边，删之即断开，故 $\\lambda=2$。\n3. $\\delta \\ge \\lfloor p/2 \\rfloor$ 证 $\\lambda=\\delta$：删 $\\lambda$ 条边得 $G_1,G_2$，由抽屉原理不妨 $|V_1| \\le \\lfloor p/2 \\rfloor \\le \\delta$。\n对 $u\\in V_1$ 求和得 $|V_1|\\delta \\le |V_1|(|V_1|-1)+\\lambda \\implies \\lambda \\ge |V_1|(\\delta-|V_1|+1) \\ge \\delta$。",
           "search_kw": "Whitney"
         },
         {
           "kind": "thm",
           "title": "Menger定理",
-          "core": "- **局部点形式**：不相邻两点 $u,v$ 间内部不相交路的最大条数 $=$ 分离 $u,v$ 的最小点割集大小。\n- **局部边形式**：任意两点 $u,v$ 间边不相交路的最大条数 $=$ 分离 $u,v$ 的最小边割集大小。\n- **整体形式**：$G$ 为 $k$-连通图 $\\iff p\\ge k+1$ 且 $\\forall u\\neq v$ 间至少有 $k$ 条内部不相交路；$k$-边连通 $\\iff$ 至少有 $k$ 条边不相交路。",
-          "detail": "内部不相交路要求除起点 $u$ 与终点 $v$ 外无公共顶点，因此局部点形式要求 $u,v$ 不相邻；边形式无此限制。",
+          "core": "- **局部点形式**：不相邻两点 $u,v$ 间内部不相交路的最大条数 $=$ 分离 $u,v$ 的最小点割集大小。\n- **局部边形式**：任意两点 $u,v$ 间边不相交路的最大条数 $=$ 分离 $u,v$ 的最小边割集大小。\n- **整体形式**：$G$ 为 $k$-连通图 $\\iff p\\ge k+1$ 且 $\\forall u\\neq v$ 间至少有 $k$ 条内部不相交路；\n$k$-边连通 $\\iff$ 至少有 $k$ 条边不相交路。",
+          "detail": "内部不相交路要求除起点 $u$ 与终点 $v$ 外无公共顶点，因此局部点形式要求 $u,v$ 不相邻；\n边形式无此限制。",
           "search_kw": "Menger"
         },
         {
           "kind": "def",
           "title": "网络流与增广路条件",
           "core": "容量网络 $D=(V,A,w)$，可行流 $f:A\\to \\mathbb{R}^+$ 满足：\n1. 容量限制：$0 \\le f(a) \\le w(a)$；\n2. 平衡条件：$\\forall v\\in V\\setminus\\{s,t\\},\\ \\sum_{uv\\in A}f(uv) = \\sum_{vw\\in A}f(vw)$。\n**增广路**：从 $s$ 到 $t$ 的基础路，前向弧非饱和（$f(a)<w(a)$），后向弧非零流（$f(a)>0$）。",
-          "detail": "饱和弧指 $f(a)=w(a)$ 的弧；可行流流量 $v(f)$ 等于源点 $s$ 的净流出量（或汇点 $t$ 的净流入量）。",
+          "detail": "饱和弧指 $f(a)=w(a)$ 的弧；\n可行流流量 $v(f)$ 等于源点 $s$ 的净流出量（或汇点 $t$ 的净流入量）。",
           "search_kw": "增广路"
         },
         {
           "kind": "pattern",
           "title": "最大流最小割与FF算法",
-          "core": "**最大流最小割定理**：$v(f_{\\max}) = C_{\\min}(S,T) = \\min\\sum_{u\\in S,v\\in T,uv\\in A} w(uv)$；可行流为最大流 $\\iff$ 不存在 $s$-$t$ 增广路。\n**Ford-Fulkerson 步骤**：① 置初流 $f=0$；② 从 $s$ 标号找增广路（前向 $f<w$，后向 $f>0$）；③ 取 $\\delta=\\min\\{\\min_{\\text{前}}(w-f),\\min_{\\text{后}}f\\}$，前向 $+\\delta$、后向 $-\\delta$；④ 重复至无法标号到 $t$，已标号点集 $S$ 给出最小割 $(S, V\\setminus S)$。",
+          "core": "**最大流最小割定理**：$v(f_{\\max}) = C_{\\min}(S,T) = \\min\\sum_{u\\in S,v\\in T,uv\\in A} w(uv)$；\n可行流为最大流 $\\iff$ 不存在 $s$-$t$ 增广路。\n**Ford-Fulkerson 步骤**：\n① 置初流 $f=0$；\n② 从 $s$ 标号找增广路（前向 $f<w$，后向 $f>0$）；\n③ 取 $\\delta=\\min\\{\\min_{\\text{前}}(w-f),\\min_{\\text{后}}f\\}$，前向 $+\\delta$、后向 $-\\delta$；\n④ 重复至无法标号到 $t$，已标号点集 $S$ 给出最小割 $(S, V\\setminus S)$。",
           "detail": "易错：计算割集容量 $C(S,T)$ 时仅累加从 $S$ 指向 $T$ 的前向弧容量，反向（$T\\to S$）弧的容量绝不计入。",
           "search_kw": "最大流"
         },
@@ -850,34 +850,34 @@ window.LISAN_STUDY = {
           "kind": "def",
           "title": "六大独立/覆盖/支配参数",
           "core": "- 点覆盖数 $\\alpha_0(G)$：覆盖所有边的最少顶点数；\n- 点独立数 $\\beta_0(G)$：两两不相邻的最多顶点数；\n- 边覆盖数 $\\alpha_1(G)$：覆盖所有顶点的最少边数（无孤立点）；\n- 匹配数 $\\beta_1(G)$：两两无公共端点的最多边数（边独立数）；\n- 点支配数 $\\gamma(G)$：使 $V\\setminus D$ 每点均邻接 $D$ 中某点的最少顶点数；\n- 边支配数 $\\gamma_1(G)$：使每条边均与集合中某边共端点的最少边数。",
-          "detail": "区分口诀：覆盖是“点管边 / 边管点”，独立是“互不相邻”，支配是“点管点 / 边管边”。此外团数 $\\omega(G)=\\beta_0(\\overline{G})$。",
+          "detail": "区分口诀：覆盖是“点管边 / 边管点”，独立是“互不相邻”，支配是“点管点 / 边管边”。\n此外团数 $\\omega(G)=\\beta_0(\\overline{G})$。",
           "search_kw": "覆盖"
         },
         {
           "kind": "thm",
           "title": "Gallai恒等式与König定理",
-          "core": "对任意 $p$ 阶图 $G$：\n- **Gallai 第一恒等式**：$\\alpha_0(G) + \\beta_0(G) = p$\n- **Gallai 第二恒等式**（无孤立点）：$\\alpha_1(G) + \\beta_1(G) = p$\n- **König 定理**（$G$ 为偶图）：$\\alpha_0(G) = \\beta_1(G)$；无孤立点偶图亦有 $\\beta_0(G) = \\alpha_1(G)$。",
-          "detail": "证明骨架：\n1. $I$ 为独立集 $\\iff V\\setminus I$ 为点覆盖，取最大独立集即对应最小点覆盖，故 $\\alpha_0+\\beta_0=p$。\n2. 取最大匹配 $M$（$|M|=\\beta_1$），已覆盖 $2\\beta_1$ 个点；对其余 $p-2\\beta_1$ 个未匹配点各任取 1 条关联边加入即得最小边覆盖，故 $\\alpha_1 = \\beta_1 + (p-2\\beta_1) = p-\\beta_1$。",
+          "core": "对任意 $p$ 阶图 $G$：\n- **Gallai 第一恒等式**：$\\alpha_0(G) + \\beta_0(G) = p$\n- **Gallai 第二恒等式**（无孤立点）：$\\alpha_1(G) + \\beta_1(G) = p$\n- **König 定理**（$G$ 为偶图）：$\\alpha_0(G) = \\beta_1(G)$；\n无孤立点偶图亦有 $\\beta_0(G) = \\alpha_1(G)$。",
+          "detail": "证明骨架：\n1. $I$ 为独立集 $\\iff V\\setminus I$ 为点覆盖，取最大独立集即对应最小点覆盖，故 $\\alpha_0+\\beta_0=p$。\n2. 取最大匹配 $M$（$|M|=\\beta_1$），已覆盖 $2\\beta_1$ 个点；\n对其余 $p-2\\beta_1$ 个未匹配点各任取 1 条关联边加入即得最小边覆盖，故 $\\alpha_1 = \\beta_1 + (p-2\\beta_1) = p-\\beta_1$。",
           "search_kw": "Gallai"
         },
         {
           "kind": "thm",
           "title": "Hall定理与相异代表系",
           "core": "**Hall 婚姻定理**：偶图 $G=(X,Y,E)$ 存在饱和 $X$ 的匹配 $\\iff \\forall A\\subseteq X,\\ |\\Gamma(A)| \\ge |A|$（$|X|=|Y|$ 时即为完美匹配）。\n**相异代表系（SDR）**：子集族 $\\mathcal{A}=(A_1,\\dots,A_n)$ 存在两两不同代表 $e_i\\in A_i \\iff \\forall I\\subseteq\\{1,\\dots,n\\},\\ |\\bigcup_{i\\in I}A_i| \\ge |I|$。",
-          "detail": "充分性证明骨架（交替路径 + 颜色翻转）：匹配边涂红，非匹配边涂蓝。若存在未匹配点 $x_0\\in X$，从 $x_0$ 走“蓝-红-蓝-……”交替路径。由 $|\\Gamma(A)|\\ge |A|$，路中访问到的 $X$ 子集邻域数严格大于已走过的 $Y$ 中匹配点数，故交替路不会在 $Y$ 中卡死，必终止于某个仅连蓝边的 $y_k\\in Y$。将路径红蓝互换，匹配规模 $+1$，重复至全部 $x\\in X$ 匹配。",
+          "detail": "充分性证明骨架（交替路径 + 颜色翻转）：匹配边涂红，非匹配边涂蓝。\n若存在未匹配点 $x_0\\in X$，从 $x_0$ 走“蓝-红-蓝-……”交替路径。\n由 $|\\Gamma(A)|\\ge |A|$，路中访问到的 $X$ 子集邻域数严格大于已走过的 $Y$ 中匹配点数，故交替路不会在 $Y$ 中卡死，必终止于某个仅连蓝边的 $y_k\\in Y$。\n将路径红蓝互换，匹配规模 $+1$，重复至全部 $x\\in X$ 匹配。",
           "search_kw": "Hall"
         },
         {
           "kind": "pattern",
           "title": "Gale-Shapley稳定匹配",
-          "core": "男女各 $n$ 人各持严格偏好列表，算法步骤：\n1. 每位单身男性向尚未拒绝过自己的最高偏好女性表白；\n2. 每位女性在所有表白者（含当前临时匹配）中留偏好最高者，拒其余；\n3. 重复至无人单身，必在有限步内终止并得稳定匹配。",
-          "detail": "终止与稳定性骨架：若最终存在未匹配男性，因男女人数相等必有未匹配女性；该男必曾向所有女性表白，而女性一旦被表白便永不单身，矛盾。结果对男性最优、对女性最劣。",
+          "core": "男女各 $n$ 人各持严格偏好列表，算法\n步骤：\n1. 每位单身男性向尚未拒绝过自己的最高偏好女性表白；\n2. 每位女性在所有表白者（含当前临时匹配）中留偏好最高者，拒其余；\n3. 重复至无人单身，必在有限步内终止并得稳定匹配。",
+          "detail": "终止与稳定性骨架：若最终存在未匹配男性，因男女人数相等必有未匹配女性；\n该男必曾向所有女性表白，而女性一旦被表白便永不单身，矛盾。\n结果对男性最优、对女性最劣。",
           "search_kw": "稳定匹配"
         },
         {
           "kind": "trap",
           "title": "极小支配集与连通度易错",
-          "core": "1. 最小支配集必是极小支配集，反之不然；极小与最小支配集一般均不唯一（如 $K_5$ 任一单点皆为最小支配集）。\n2. 偶图 $G=((V_1,V_2),E)$ 若无孤立点，则 $V_1,V_2$ 均为支配集。\n3. 求 $\\kappa(G)$ 时勿忘“删成平凡图 $K_1$”的判定条件。",
+          "core": "1. 最小支配集必是极小支配集，反之不然；\n极小与最小支配集一般均不唯一（如 $K_5$ 任一单点皆为最小支配集）。\n2. 偶图 $G=((V_1,V_2),E)$ 若无孤立点，则 $V_1,V_2$ 均为支配集。\n3. 求 $\\kappa(G)$ 时勿忘“删成平凡图 $K_1$”的判定条件。",
           "detail": "",
           "search_kw": "支配集"
         }
@@ -928,14 +928,14 @@ window.LISAN_STUDY = {
           "kind": "thm",
           "title": "欧拉公式及其分支推广",
           "core": "设平面图 $G$ 有顶点数 $p$、边数 $q$、面数 $f$：\n- **连通平面图**：$p - q + f = 2$\n- **$k$ 个连通分支平面图**：$p - q + f = k + 1$\n- **面的次数和定理**：$\\sum_{i=1}^f \\deg(R_i) = 2q$（桥算两次）。",
-          "detail": "对面数 $f$ 归纳骨架：$f=1$ 时 $G$ 无圈为树，$q=p-1$，得 $p-q+1=2$；设 $f-1$ 时成立，当 $f\\ge 2$ 时删去圈上一条边合并两面得 $(p,q-1,f-1)$，代入即证 $p-q+f=2$。分支推广：对 $k$ 个分支分别应用欧拉公式再相加，扣除共享的 $k-1$ 个外部面即得 $p-q+f=k+1$。",
+          "detail": "对面数 $f$ 归纳骨架：$f=1$ 时 $G$ 无圈为树，$q=p-1$，得 $p-q+1=2$；\n设 $f-1$ 时成立，当 $f\\ge 2$ 时删去圈上一条边合并两面得 $(p,q-1,f-1)$，代入即证 $p-q+f=2$。\n分支推广：对 $k$ 个分支分别应用欧拉公式再相加，扣除共享的 $k-1$ 个外部面即得 $p-q+f=k+1$。",
           "search_kw": "欧拉公式"
         },
         {
           "kind": "thm",
           "title": "平面图边数与最小度界",
-          "core": "若连通平面图每个面均为 $n$ 次面（$n\\ge 3$），则 $q = \\frac{n(p-2)}{n-2}$。\n对简单平面图（**必须满足 $p\\ge 3$**）：\n- 一般情况：$q \\le 3p - 6$（等号 $\\iff$ 极大平面图，面全为三角形）；\n- 无三角形图：$q \\le 2p - 4$（所有面为 4 次时取等）；\n- 最小度界：$\\delta(G) \\le 5$；若 $q < 30$，则 $\\delta(G) \\le 4$。",
-          "detail": "证明骨架：各面次数 $\\ge 3 \\implies 2q \\ge 3f$，代入 $f=2-p+q$ 得 $q \\le 3p-6$；无三角形时各面次数 $\\ge 4 \\implies 2q \\ge 4f \\implies q \\le 2p-4$。\n若 $\\delta \\ge 6$ 则 $2q \\ge 6p \\implies q \\ge 3p$ 矛盾，故 $\\delta \\le 5$。\n若 $\\delta \\ge 5$，由 $5p \\le 2q \\le 6p-12 \\implies p \\ge 12 \\implies q \\ge \\frac{5}{2}p \\ge 30$，逆否命题即 $q < 30 \\implies \\delta \\le 4$。",
+          "core": "若连通平面图每个面均为 $n$ 次面（$n\\ge 3$），则 $q = \\frac{n(p-2)}{n-2}$。\n对简单平面图（**必须满足 $p\\ge 3$**）：\n- 一般情况：$q \\le 3p - 6$（等号 $\\iff$ 极大平面图，面全为三角形）；\n- 无三角形图：$q \\le 2p - 4$（所有面为 4 次时取等）；\n- 最小度界：$\\delta(G) \\le 5$；\n若 $q < 30$，则 $\\delta(G) \\le 4$。",
+          "detail": "证明骨架：各面次数 $\\ge 3 \\implies 2q \\ge 3f$，代入 $f=2-p+q$ 得 $q \\le 3p-6$；\n无三角形时各面次数 $\\ge 4 \\implies 2q \\ge 4f \\implies q \\le 2p-4$。\n若 $\\delta \\ge 6$ 则 $2q \\ge 6p \\implies q \\ge 3p$ 矛盾，故 $\\delta \\le 5$。\n若 $\\delta \\ge 5$，由 $5p \\le 2q \\le 6p-12 \\implies p \\ge 12 \\implies q \\ge \\frac{5}{2}p \\ge 30$，逆否命题即 $q < 30 \\implies \\delta \\le 4$。",
           "search_kw": "平面图"
         },
         {
@@ -956,7 +956,7 @@ window.LISAN_STUDY = {
           "kind": "thm",
           "title": "Grinberg定理与H圈判别",
           "core": "设 $G$ 为 $p$ 阶平面哈密顿图，$C$ 为其 H-圈，$f_i, g_i$ 分别为 $C$ 内、外部由 $i$ 条边围成的面数（$i\\ge 3$），则：\n$$\\sum_{i\\ge 3}(i-2)f_i = p-2,\\; \\sum_{i\\ge 3}(i-2)g_i = p-2$$\n从而得必要判别式：$$\\sum_{i\\ge 3}(i-2)(f_i - g_i) = 0$$",
-          "detail": "证明骨架：$C$ 内 $q'$ 条弦将内部分为 $f'=q'+1$ 个面，即 $\\sum f_i=q'+1$；而各面次数和 $\\sum i f_i = 2q'+p$，两式作 $(2)-2\\times(1)$ 得证。\n解题关键：若某边 $e$ 在 H-圈 $C$ 上，则共享 $e$ 的两个面必**一在 $C$ 内、一在 $C$ 外**，结合模同余即得矛盾。",
+          "detail": "证明骨架：$C$ 内 $q'$ 条弦将内部分为 $f'=q'+1$ 个面，即 $\\sum f_i=q'+1$；\n而各面次数和 $\\sum i f_i = 2q'+p$，两式作 $(2)-2\\times(1)$ 得证。\n解题关键：若某边 $e$ 在 H-圈 $C$ 上，则共享 $e$ 的两个面必**一在 $C$ 内、一在 $C$ 外**，结合模同余即得矛盾。",
           "search_kw": "Grinberg"
         },
         {
@@ -969,21 +969,21 @@ window.LISAN_STUDY = {
         {
           "kind": "pattern",
           "title": "无三角形平面图4-着色模板",
-          "core": "**结论**：任何无三角形简单平面图均为 **4-可着色的**（$\\chi(G)\\le 4$）。\n**归纳模板**：对顶点数 $p$ 归纳，$p\\le 4$ 显然；设 $p-1$ 阶成立。对 $p$ 阶无三角形平面图 $G$，由 $q\\le 2p-4$ 得 $2q \\le 4p-8 < 4p$，故必存在 $\\deg(v)\\le 3$ 的顶点 $v$。删 $v$ 对 $G-v$ 4-着色，$v$ 至多 3 个邻点只占 $\\le 3$ 色，取余下颜色染 $v$ 即毕。",
+          "core": "**结论**：任何无三角形简单平面图均为 **4-可着色的**（$\\chi(G)\\le 4$）。\n**归纳模板**：对顶点数 $p$ 归纳，$p\\le 4$ 显然；\n设 $p-1$ 阶成立。\n对 $p$ 阶无三角形平面图 $G$，由 $q\\le 2p-4$ 得 $2q \\le 4p-8 < 4p$，故必存在 $\\deg(v)\\le 3$ 的顶点 $v$。\n删 $v$ 对 $G-v$ 4-着色，$v$ 至多 3 个邻点只占 $\\le 3$ 色，取余下颜色染 $v$ 即毕。",
           "detail": "六色定理（一般平面图 $\\chi \\le 6$）采用完全相同的归纳模板，仅将边数界替换为 $q\\le 3p-6 \\implies \\delta(G)\\le 5$。",
           "search_kw": "着色"
         },
         {
           "kind": "pattern",
           "title": "五色定理(Heawood归纳)",
-          "core": "**五色定理**：任意平面图均为 5-可着色的（$\\chi(G)\\le 5$）。\n对 $p$ 归纳，$p\\le 5$ 显然；设 $p+1$ 阶图取 $\\deg(v)\\le 5$，对 $G-v$ 5-着色：\n1. 若 $\\deg(v)\\le 4$ 或邻点未用满 5 色，直接取余色；\n2. 若 $\\deg(v)=5$ 且顺时针邻点 $v_1,\\dots,v_5$ 染 $c_1,\\dots,c_5$：考察 $G-v$ 中 $c_1,c_3$ 导出子图 $G_{13}$。若 $v_1,v_3$ 不同支，翻转 $v_1$ 支颜色 $c_1\\leftrightarrow c_3$ 后给 $v$ 染 $c_1$；若同支，由平面性 $v_2,v_4$ 必在 $G_{24}$ 不同支，翻转 $v_2$ 支颜色 $c_2\\leftrightarrow c_4$ 后给 $v$ 染 $c_2$。",
-          "detail": "Kempe 链机理：若 $v_1,v_3$ 在 $G_{13}$ 连通，则该 $c_1$-$c_3$ 路与 $v$ 构成闭圈将 $v_2,v_4$ 隔在两侧；若 $v_2,v_4$ 亦在 $G_{24}$ 连通，两路必交叉，违背平面性。",
+          "core": "**五色定理**：任意平面图均为 5-可着色的（$\\chi(G)\\le 5$）。\n对 $p$ 归纳，$p\\le 5$ 显然；\n设 $p+1$ 阶图取 $\\deg(v)\\le 5$，对 $G-v$ 5-着色：\n1. 若 $\\deg(v)\\le 4$ 或邻点未用满 5 色，直接取余色；\n2. 若 $\\deg(v)=5$ 且顺时针邻点 $v_1,\\dots,v_5$ 染 $c_1,\\dots,c_5$：考察 $G-v$ 中 $c_1,c_3$ 导出子图 $G_{13}$。\n若 $v_1,v_3$ 不同支，翻转 $v_1$ 支颜色 $c_1\\leftrightarrow c_3$ 后给 $v$ 染 $c_1$；\n若同支，由平面性 $v_2,v_4$ 必在 $G_{24}$ 不同支，翻转 $v_2$ 支颜色 $c_2\\leftrightarrow c_4$ 后给 $v$ 染 $c_2$。",
+          "detail": "Kempe 链机理：若 $v_1,v_3$ 在 $G_{13}$ 连通，则该 $c_1$-$c_3$ 路与 $v$ 构成闭圈将 $v_2,v_4$ 隔在两侧；\n若 $v_2,v_4$ 亦在 $G_{24}$ 连通，两路必交叉，违背平面性。",
           "search_kw": "五色定理"
         },
         {
           "kind": "thm",
           "title": "Vizing边着色定理",
-          "core": "边色数 $\\chi'(G)$：使相邻边不同色的最少颜色数。\n- **Vizing 定理**：对任意简单图 $G$，有\n$$\\Delta(G) \\le \\chi'(G) \\le \\Delta(G) + 1$$\n- **偶图特例（König）**：若 $G$ 为偶图，则 $\\chi'(G) = \\Delta(G)$。\n- 第一类图（$\\chi'=\\Delta$）：偶图、偶圈 $C_{2n}$、$K_{2n}$；第二类图（$\\chi'=\\Delta+1$）：奇圈 $C_{2n+1}$、$K_{2n+1}$。",
+          "core": "边色数 $\\chi'(G)$：使相邻边不同色的最少颜色数。\n- **Vizing 定理**：对任意简单图 $G$，有\n$$\\Delta(G) \\le \\chi'(G) \\le \\Delta(G) + 1$$\n- **偶图特例（König）**：若 $G$ 为偶图，则 $\\chi'(G) = \\Delta(G)$。\n- 第一类图（$\\chi'=\\Delta$）：偶图、偶圈 $C_{2n}$、$K_{2n}$；\n第二类图（$\\chi'=\\Delta+1$）：奇圈 $C_{2n+1}$、$K_{2n+1}$。",
           "detail": "判别技巧：非平凡的奇阶正则图（$p=2k+1, \\Delta\\ge 1$）每色至多染 $k$ 条边，而总边数 $q=(2k+1)\\Delta/2 > k\\Delta$，故必属于第二类图（$\\chi'=\\Delta+1$）。",
           "search_kw": "Vizing"
         },
@@ -1044,78 +1044,78 @@ window.LISAN_STUDY = {
         {
           "kind": "def",
           "title": "半群、幺半群与左右单位元",
-          "core": "半群 $(S,\\circ)$ 仅需满足结合律；含单位元 $e$（$\\forall a\\in S,\\; e\\circ a=a\\circ e=a$）称幺半群 $(M,\\circ,e)$。若半群同时存在左单位元 $e_l$ 与右单位元 $e_r$，则 $e_l=e_r=e$ 且单位元唯一。有限半群是群 $\\iff \\forall s\\in S,\\; sS=S$ 且 $\\exists t\\in S,\\; St=S$。",
-          "detail": "经典反例：$S=\\{\\begin{pmatrix}a & b\\\\ 0 & 0\\end{pmatrix}\\mid a,b\\in\\mathbf{N}\\}$ 对矩阵乘法构成不可换半群，有无穷多左单位元 $\\begin{pmatrix}1 & d\\\\ 0 & 0\\end{pmatrix}$，无右单位元。有限幺半群充要条件：$\\exists s,t\\in S$ 使 $sS=S$ 且 $St=S$（证明要点：左乘映射 $\\varphi(x)=sx$ 为有限集上满射故为双射，存在 $m\\ge 1$ 使 $\\varphi^m=I_S$，从而 $s^m$ 为左单位元）。",
+          "core": "半群 $(S,\\circ)$ 仅需满足结合律；\n含单位元 $e$（$\\forall a\\in S,\\; e\\circ a=a\\circ e=a$）称幺半群 $(M,\\circ,e)$。\n若半群同时存在左单位元 $e_l$ 与右单位元 $e_r$，则 $e_l=e_r=e$ 且单位元唯一。\n有限半群是群 $\\iff \\forall s\\in S,\\; sS=S$ 且 $\\exists t\\in S,\\; St=S$。",
+          "detail": "经典\n反例：$S=\\{\\begin{pmatrix}a & b\\\\ 0 & 0\\end{pmatrix}\\mid a,b\\in\\mathbf{N}\\}$ 对矩阵乘法构成不可换半群，有无穷多左单位元 $\\begin{pmatrix}1 & d\\\\ 0 & 0\\end{pmatrix}$，无右单位元。\n有限幺半群\n充要条件：$\\exists s,t\\in S$ 使 $sS=S$ 且 $St=S$（证明要点：左乘映射 $\\varphi(x)=sx$ 为有限集上满射故为双射，存在 $m\\ge 1$ 使 $\\varphi^m=I_S$，从而 $s^m$ 为左单位元）。",
           "search_kw": "半群"
         },
         {
           "kind": "thm",
           "title": "可逆元、幂等元与子结构",
-          "core": "幂等元：$a\\circ a=a$；可逆元：既有左逆元 $a_l$ 又有右逆元 $a_r$，此时 $a_l=a_r=a^{-1}$ 唯一。幺半群中全体可逆元构成子幺半群（且构成群）；可换幺半群中全体幂等元构成子幺半群。",
-          "detail": "封闭性骨架：可逆元由 $(ab)(b^{-1}a^{-1})=e$ 与 $(b^{-1}a^{-1})(ab)=e$ 封闭；幂等元由可换性 $(ab)^2=a^2b^2=ab$ 封闭（不可换时幂等元之积未必幂等）。子结构判定：非空子集 $B\\subseteq S$ 为子半群 $\\iff B\\circ B\\subseteq B$；$P\\subseteq M$ 为子幺半群 $\\iff e\\in P$ 且 $P\\circ P\\subseteq P$。任意多个子半群（或子幺半群）的非空交仍为子半群（或子幺半群）。",
+          "core": "幂等元：$a\\circ a=a$；\n可逆元：既有左逆元 $a_l$ 又有右逆元 $a_r$，此时 $a_l=a_r=a^{-1}$ 唯一。\n幺半群中全体可逆元构成子幺半群（且构成群）；\n可换幺半群中全体幂等元构成子幺半群。",
+          "detail": "封闭性骨架：可逆元由 $(ab)(b^{-1}a^{-1})=e$ 与 $(b^{-1}a^{-1})(ab)=e$ 封闭；\n幂等元由可换性 $(ab)^2=a^2b^2=ab$ 封闭（不可换时幂等元之积未必幂等）。\n子结构判定：非空子集 $B\\subseteq S$ 为子半群 $\\iff B\\circ B\\subseteq B$；\n$P\\subseteq M$ 为子幺半群 $\\iff e\\in P$ 且 $P\\circ P\\subseteq P$。\n任意多个子半群（或子幺半群）的非空交仍为子半群（或子幺半群）。",
           "search_kw": "可逆元"
         },
         {
           "kind": "def",
           "title": "左/右/双边理想与生成理想",
-          "core": "设 $(S,\\circ)$ 为半群，$A\\subseteq S$ 非空：若 $S\\circ A\\subseteq A$ 称左理想；若 $A\\circ S\\subseteq A$ 称右理想；二者兼满足称（双边）理想。由 $A$ 生成的左理想为 $A\\cup SA$，生成右理想为 $A\\cup AS$，生成理想为 $A\\cup SA\\cup AS\\cup SAS$。",
-          "detail": "左理想公式记忆：$S$ 在左乘 $A$ 仍落回 $A$。若 $(S,\\circ,e)$ 为幺半群，因 $e\\in S$ 有 $A\\subseteq SA$，生成左/右/双边理想分别简化为 $SA$、$AS$、$SAS$。Rees 商半群：理想 $I$ 诱导等价关系 $aRb\\iff a=b$ 或 $a,b\\in I$，商集 $S/I$ 对运算 $[a]\\cdot[b]=[a\\circ b]$ 构成半群。",
+          "core": "设 $(S,\\circ)$ 为半群，$A\\subseteq S$ 非空：若 $S\\circ A\\subseteq A$ 称左理想；\n若 $A\\circ S\\subseteq A$ 称右理想；\n二者兼满足称（双边）理想。\n由 $A$ 生成的左理想为 $A\\cup SA$，生成右理想为 $A\\cup AS$，生成理想为 $A\\cup SA\\cup AS\\cup SAS$。",
+          "detail": "左理想公式记忆：$S$ 在左乘 $A$ 仍落回 $A$。\n若 $(S,\\circ,e)$ 为幺半群，因 $e\\in S$ 有 $A\\subseteq SA$，生成左/右/双边理想分别简化为 $SA$、$AS$、$SAS$。\nRees 商半群：理想 $I$ 诱导等价关系 $aRb\\iff a=b$ 或 $a,b\\in I$，商集 $S/I$ 对运算 $[a]\\cdot[b]=[a\\circ b]$ 构成半群。",
           "search_kw": "理想"
         },
         {
           "kind": "thm",
           "title": "半群同态与 Cayley 定理",
-          "core": "半群同态 $\\varphi:S\\to T$ 满足 $\\varphi(a\\circ b)=\\varphi(a)*\\varphi(b)$（幺半群另需 $\\varphi(e_1)=e_2$）。导出定理：半群满同态象仍为半群。由同态诱导的 $xE_\\varphi y\\iff \\varphi(x)=\\varphi(y)$ 是同余关系，且满射时 $M_1/E_\\varphi\\cong M_2$。Cayley 定理：任意幺半群 $(M,*,e)\\cong (L(M),\\circ,I_M)$。",
-          "detail": "左变换半群 $L(S)=\\{\\rho_a\\mid a\\in S\\}$ 中 $\\rho_a(x)=a*x$；半群 $(S,*)$ 若满足右消去律则 $(S,*)\\cong(L(S),\\circ)$。同态基本性质：像 $\\varphi(M_1)$ 是 $M_2$ 的子幺半群，若 $a\\in M_1$ 可逆则 $\\varphi(a)$ 可逆且 $(\\varphi(a))^{-1}=\\varphi(a^{-1})$。",
+          "core": "半群同态 $\\varphi:S\\to T$ 满足 $\\varphi(a\\circ b)=\\varphi(a)*\\varphi(b)$（幺半群另需 $\\varphi(e_1)=e_2$）。\n导出\n定理：半群满同态象仍为半群。\n由同态诱导的 $xE_\\varphi y\\iff \\varphi(x)=\\varphi(y)$ 是同余关系，且满射时 $M_1/E_\\varphi\\cong M_2$。\nCayley\n定理：任意幺半群 $(M,*,e)\\cong (L(M),\\circ,I_M)$。",
+          "detail": "左变换半群 $L(S)=\\{\\rho_a\\mid a\\in S\\}$ 中 $\\rho_a(x)=a*x$；\n半群 $(S,*)$ 若满足右消去律则 $(S,*)\\cong(L(S),\\circ)$。\n同态基本\n性质：像 $\\varphi(M_1)$ 是 $M_2$ 的子幺半群，若 $a\\in M_1$ 可逆则 $\\varphi(a)$ 可逆且 $(\\varphi(a))^{-1}=\\varphi(a^{-1})$。",
           "search_kw": "同态"
         },
         {
           "kind": "def",
           "title": "群公理与元素的阶",
-          "core": "群 $(G,\\circ)$ 等价公理：结合律 + 左单位元 + 左逆元（亦等价于半群满足左右消去律且方程 $ax=b,\\; ya=b$ 有解）。元素阶 $|a|=\\min\\{k\\in\\mathbf{Z}^+\\mid a^k=e\\}$；有限群中 $|a|\\mid |G|$，素数阶群必为循环群，$\\le 5$ 阶群必为交换群（最小非交换群为 $6$ 阶 $S_3$）。",
-          "detail": "高频证明骨架：（1）$4$ 阶群可换：若有 $4$ 阶元则为循环群；否则非单位元阶均为 $2$，故 $x=x^{-1}$，从而 $xy=(xy)^{-1}=y^{-1}x^{-1}=yx$。（2）$6$ 阶群必含 $3$ 阶子群：若非单位元阶全为 $2$ 则群可换，任取 $a\\neq b$ 得 $4$ 阶子群 $\\{e,a,b,ab\\}$，与 $4\\nmid 6$ 矛盾，故必有 $3$ 阶或 $6$ 阶元。",
+          "core": "群 $(G,\\circ)$ 等价\n公理：结合律 + 左单位元 + 左逆元（亦等价于半群满足左右消去律且方程 $ax=b,\\; ya=b$ 有解）。\n元素阶 $|a|=\\min\\{k\\in\\mathbf{Z}^+\\mid a^k=e\\}$；\n有限群中 $|a|\\mid |G|$，素数阶群必为循环群，$\\le 5$ 阶群必为交换群（最小非交换群为 $6$ 阶 $S_3$）。",
+          "detail": "高频证明骨架：\n（1）$4$ 阶群可换：若有 $4$ 阶元则为循环群；\n否则非单位元阶均为 $2$，故 $x=x^{-1}$，从而 $xy=(xy)^{-1}=y^{-1}x^{-1}=yx$。\n（2）$6$ 阶群必含 $3$ 阶子群：若非单位元阶全为 $2$ 则群可换，任取 $a\\neq b$ 得 $4$ 阶子群 $\\{e,a,b,ab\\}$，与 $4\\nmid 6$ 矛盾，故必有 $3$ 阶或 $6$ 阶元。",
           "search_kw": "元素的阶"
         },
         {
           "kind": "pattern",
           "title": "子群判定与真子群之并",
-          "core": "非空子集 $H\\subseteq G$ 为子群（$H\\le G$）的充要条件：$\\forall a,b\\in H,\\; ab^{-1}\\in H$；若 $H$ 有限，只需 $H\\neq\\varnothing$ 且 $HH\\subseteq H$。并集判别：$H_1\\cup H_2\\le G \\iff H_1\\subseteq H_2$ 或 $H_2\\subseteq H_1$。",
-          "detail": "并集定理反证骨架：假设 $a\\in H_1\\setminus H_2$ 且 $b\\in H_2\\setminus H_1$，则 $ab\\in H_1\\cup H_2$；若 $ab\\in H_1$ 则 $b=a^{-1}(ab)\\in H_1$ 矛盾，若 $ab\\in H_2$ 则 $a=(ab)b^{-1}\\in H_2$ 矛盾。任意多个子群的交仍是子群。",
+          "core": "非空子集 $H\\subseteq G$ 为子群（$H\\le G$）的\n充要条件：$\\forall a,b\\in H,\\; ab^{-1}\\in H$；\n若 $H$ 有限，只需 $H\\neq\\varnothing$ 且 $HH\\subseteq H$。\n并集\n判别：$H_1\\cup H_2\\le G \\iff H_1\\subseteq H_2$ 或 $H_2\\subseteq H_1$。",
+          "detail": "并集定理反证骨架：假设 $a\\in H_1\\setminus H_2$ 且 $b\\in H_2\\setminus H_1$，则 $ab\\in H_1\\cup H_2$；\n若 $ab\\in H_1$ 则 $b=a^{-1}(ab)\\in H_1$ 矛盾，若 $ab\\in H_2$ 则 $a=(ab)b^{-1}\\in H_2$ 矛盾。\n任意多个子群的交仍是子群。",
           "search_kw": "子群"
         },
         {
           "kind": "def",
           "title": "循环群与置换群",
-          "core": "循环群 $G=(a)=\\{a^k\\mid k\\in\\mathbf{Z}\\}$ 必为交换群。无限循环群 $\\cong(\\mathbf{Z},+)$（生成元 $a^{\\pm 1}$）；$n$ 阶循环群 $\\cong(\\mathbf{Z}_n,\\oplus)$（生成元 $a^k$ 满足 $\\gcd(k,n)=1$，共 $\\varphi(n)$ 个），且对每个因子 $d\\mid n$ 有唯一 $d$ 阶子群。$n$ 次对称群 $S_n$ 阶为 $n!$，交错群 $A_n$（偶置换）阶为 $n!/2$。",
-          "detail": "置换计算要点：任意置换可唯一分解为不相交轮换之积（不计次序），其阶等于各轮换长度的最小公倍数；$k$-轮换可写为 $k-1$ 个对换之积，故偶轮换为奇置换、奇轮换为偶置换。循环群的任意子群仍是循环群。",
+          "core": "循环群 $G=(a)=\\{a^k\\mid k\\in\\mathbf{Z}\\}$ 必为交换群。\n无限循环群 $\\cong(\\mathbf{Z},+)$（生成元 $a^{\\pm 1}$）；\n$n$ 阶循环群 $\\cong(\\mathbf{Z}_n,\\oplus)$（生成元 $a^k$ 满足 $\\gcd(k,n)=1$，共 $\\varphi(n)$ 个），且对每个因子 $d\\mid n$ 有唯一 $d$ 阶子群。$n$ 次对称群 $S_n$ 阶为 $n!$，交错群 $A_n$（偶置换）阶为 $n!/2$。",
+          "detail": "置换计算要点：任意置换可唯一分解为不相交轮换之积（不计次序），其阶等于各轮换长度的最小公倍数；\n$k$-轮换可写为 $k-1$ 个对换之积，故偶轮换为奇置换、奇轮换为偶置换。\n循环群的任意子群仍是循环群。",
           "search_kw": "置换"
         },
         {
           "kind": "thm",
           "title": "陪集与 Lagrange 定理",
-          "core": "设 $H\\le G$，左陪集 $aH=\\{ah\\mid h\\in H\\}$ 满足 $aH=bH\\iff a^{-1}b\\in H$；全体左陪集构成 $G$ 的划分，且 $|aH|=|H|$。Lagrange 定理（有限群）：$|G|=[G:H]\\cdot |H|$，故 $|H|\\mid |G|$ 且 $|a|\\mid |G|$。子群乘积计数公式：$|HK|=\\frac{|H||K|}{|H\\cap K|}$。",
-          "detail": "高频应用（例：$|G|=n^2$，$n$ 阶子群 $H$ 满足 $\\forall x\\in G,\\; x^{-1}Hx\\cap H\\neq\\{e\\}$）：令 $N=x^{-1}Hx$，则 $|N|=n$；若 $x\\notin H$ 且 $H\\cap N=\\{e\\}$，由 $|HN|=|H||N|/|H\\cap N|=n^2=|G|$ 得 $G=HN$，进而 $x=h_1(x^{-1}h_2x)\\implies x=h_2h_1\\in H$ 矛盾。",
+          "core": "设 $H\\le G$，左陪集 $aH=\\{ah\\mid h\\in H\\}$ 满足 $aH=bH\\iff a^{-1}b\\in H$；\n全体左陪集构成 $G$ 的划分，且 $|aH|=|H|$。\nLagrange 定理（有限群）：$|G|=[G:H]\\cdot |H|$，故 $|H|\\mid |G|$ 且 $|a|\\mid |G|$。\n子群乘积计数公式：$|HK|=\\frac{|H||K|}{|H\\cap K|}$。",
+          "detail": "高频应用（例：$|G|=n^2$，$n$ 阶子群 $H$ 满足 $\\forall x\\in G,\\; x^{-1}Hx\\cap H\\neq\\{e\\}$）：令 $N=x^{-1}Hx$，则 $|N|=n$；\n若 $x\\notin H$ 且 $H\\cap N=\\{e\\}$，由 $|HN|=|H||N|/|H\\cap N|=n^2=|G|$ 得 $G=HN$，进而 $x=h_1(x^{-1}h_2x)\\implies x=h_2h_1\\in H$ 矛盾。",
           "search_kw": "陪集"
         },
         {
           "kind": "thm",
           "title": "正规子群与商群",
-          "core": "$N\\trianglelefteq G$（正规子群）等价条件：$\\forall g\\in G,\\; gN=Ng \\iff \\forall g\\in G,\\; gNg^{-1}\\subseteq N \\iff (aN)(bN)=(ab)N$。商群 $G/N=\\{aN\\mid a\\in G\\}$，阶为 $[G:N]=|G|/|N|$。指标 $[G:N]=2$ 的子群必为正规子群。",
-          "detail": "典型正规子群：（1）交换群的任意子群；（2）群 $G$ 的中心 $Z(G)$；（3）换位子群 $G'$（由所有 $aba^{-1}b^{-1}$ 生成，因 $ghg^{-1}=(ghg^{-1}h^{-1})h\\in G'$，且 $G/G'$ 为交换群）；（4）任意群同态的核 $\\ker\\varphi$。",
+          "core": "$N\\trianglelefteq G$（正规子群）等价条件：$\\forall g\\in G,\\; gN=Ng \\iff \\forall g\\in G,\\; gNg^{-1}\\subseteq N \\iff (aN)(bN)=(ab)N$。\n商群 $G/N=\\{aN\\mid a\\in G\\}$，阶为 $[G:N]=|G|/|N|$。\n指标 $[G:N]=2$ 的子群必为正规子群。",
+          "detail": "典型正规子群：\n（1）交换群的任意子群；\n（2）群 $G$ 的中心 $Z(G)$；\n（3）换位子群 $G'$（由所有 $aba^{-1}b^{-1}$ 生成，因 $ghg^{-1}=(ghg^{-1}h^{-1})h\\in G'$，且 $G/G'$ 为交换群）；\n（4）任意群同态的核 $\\ker\\varphi$。",
           "search_kw": "正规子群"
         },
         {
           "kind": "thm",
           "title": "群同态基本定理与直积",
-          "core": "群同态 $\\varphi:G_1\\to G_2$ 自动保单位元与逆元；核 $\\ker\\varphi=\\{x\\in G_1\\mid \\varphi(x)=e_2\\}\\trianglelefteq G_1$，象 $\\operatorname{Im}\\varphi\\le G_2$；$\\varphi$ 为单同态 $\\iff \\ker\\varphi=\\{e_1\\}$。同态基本定理：$G_1/\\ker\\varphi\\cong\\operatorname{Im}\\varphi$。直积 $G_1\\times G_2$ 中 $|(a,b)|=\\operatorname{lcm}(|a|,|b|)$，且 $\\mathbf{Z}_m\\times\\mathbf{Z}_n\\cong\\mathbf{Z}_{mn}\\iff\\gcd(m,n)=1$。",
-          "detail": "经典同构：$\\varphi(x)=\\log_p x$（$p>0,p\\neq 1$）给出 $(\\mathbf{R}_+,\\times)\\cong(\\mathbf{R},+)$；$\\varphi(a)=a^{-1}$ 是 $G$ 的自同构 $\\iff G$ 为交换群；平面向量加法群同构于直积 $(\\mathbf{R}\\times\\mathbf{R},+)$。",
+          "core": "群同态 $\\varphi:G_1\\to G_2$ 自动保单位元与逆元；\n核 $\\ker\\varphi=\\{x\\in G_1\\mid \\varphi(x)=e_2\\}\\trianglelefteq G_1$，象 $\\operatorname{Im}\\varphi\\le G_2$；\n$\\varphi$ 为单同态 $\\iff \\ker\\varphi=\\{e_1\\}$。\n同态基本\n定理：$G_1/\\ker\\varphi\\cong\\operatorname{Im}\\varphi$。\n直积 $G_1\\times G_2$ 中 $|(a,b)|=\\operatorname{lcm}(|a|,|b|)$，且 $\\mathbf{Z}_m\\times\\mathbf{Z}_n\\cong\\mathbf{Z}_{mn}\\iff\\gcd(m,n)=1$。",
+          "detail": "经典同构：$\\varphi(x)=\\log_p x$（$p>0,p\\neq 1$）给出 $(\\mathbf{R}_+,\\times)\\cong(\\mathbf{R},+)$；\n$\\varphi(a)=a^{-1}$ 是 $G$ 的自同构 $\\iff G$ 为交换群；\n平面向量加法群同构于直积 $(\\mathbf{R}\\times\\mathbf{R},+)$。",
           "search_kw": "群同构"
         },
         {
           "kind": "trap",
           "title": "高频辨析与反例陷阱",
-          "core": "1. 左单位元配右逆元（异边）不能保证成群，须同边（左+左或右+右）。 2. Lagrange 定理逆命题不成立：$|G|$ 的因子 $d$ 未必对应 $d$ 阶子群（如 $A_4$ 阶 $12$，无 $6$ 阶子群）。 3. 正规性不传递：$H\\trianglelefteq K$ 且 $K\\trianglelefteq G$ 不一定有 $H\\trianglelefteq G$。 4. 一般半群生成理想是 $A\\cup SA\\cup AS\\cup SAS$，不可漏掉 $A$ 本身。",
-          "detail": "有限群消去律必成群，但无限半群满足双边消去律未必成群（反例：$(\\mathbf{N}^+,+)$ 满足消去律却无单位元与逆元）。",
+          "core": "1. 左单位元配右逆元（异边）不能保证成群，须同边（左+左或右+右）。\n2. Lagrange 定理逆命题不成立：$|G|$ 的因子 $d$ 未必对应 $d$ 阶子群（如 $A_4$ 阶 $12$，无 $6$ 阶子群）。\n3. 正规性不传递：$H\\trianglelefteq K$ 且 $K\\trianglelefteq G$ 不一定有 $H\\trianglelefteq G$。\n4. 一般半群生成理想是 $A\\cup SA\\cup AS\\cup SAS$，不可漏掉 $A$ 本身。",
+          "detail": "有限群消去律必成群，但无限半群满足双边消去律未必成群（\n反例：$(\\mathbf{N}^+,+)$ 满足消去律却无单位元与逆元）。",
           "search_kw": "4阶群"
         }
       ],
@@ -1130,7 +1130,7 @@ window.LISAN_STUDY = {
         },
         {
           "label": "子群判定",
-          "formula": "H\\neq\\varnothing\\text{ 且 }\\forall a,b\\in H,\\; ab^{-1}\\in H\\text{（有限时只需 }HH\\subseteq H\\text{）}"
+          "formula": "H\\neq\\varnothing\\text{ 且 }\\forall a,b\\in H,\\;\nab^{-1}\\in H\\text{（有限时只需 }HH\\subseteq H\\text{）}"
         },
         {
           "label": "子群之并充要条件",
@@ -1150,11 +1150,11 @@ window.LISAN_STUDY = {
         },
         {
           "label": "群同态基本定理",
-          "formula": "\\ker\\varphi\\trianglelefteq G_1,\\; G_1/\\ker\\varphi\\cong\\operatorname{Im}\\varphi;\\; \\varphi\\text{ 单}\\iff \\ker\\varphi=\\{e_1\\}"
+          "formula": "\\ker\\varphi\\trianglelefteq G_1,\\;\nG_1/\\ker\\varphi\\cong\\operatorname{Im}\\varphi;\n\\;\n\\varphi\\text{ 单}\\iff \\ker\\varphi=\\{e_1\\}"
         },
         {
           "label": "直积阶与循环判定",
-          "formula": "|(a,b)|=\\operatorname{lcm}(|a|,|b|);\\; \\mathbf{Z}_m\\times\\mathbf{Z}_n\\cong\\mathbf{Z}_{mn}\\iff \\gcd(m,n)=1"
+          "formula": "|(a,b)|=\\operatorname{lcm}(|a|,|b|);\n\\;\n\\mathbf{Z}_m\\times\\mathbf{Z}_n\\cong\\mathbf{Z}_{mn}\\iff \\gcd(m,n)=1"
         }
       ]
     }
@@ -1168,17 +1168,17 @@ window.LISAN_STUDY = {
     {
       "chapter": 1,
       "front": "集合包含关系 $A \\subseteq B$ 与幂集包含关系 $2^A \\subseteq 2^B$ 是否等价？如何简要互推？",
-      "back": "等价（$A \\subseteq B \\iff 2^A \\subseteq 2^B$）。正向由 $E \\subseteq A \\subseteq B$ 得 $E \\in 2^B$；反向由 $A \\in 2^A \\subseteq 2^B$ 直接得 $A \\subseteq B$。"
+      "back": "等价（$A \\subseteq B \\iff 2^A \\subseteq 2^B$）。\n正向由 $E \\subseteq A \\subseteq B$ 得 $E \\in 2^B$；\n反向由 $A \\in 2^A \\subseteq 2^B$ 直接得 $A \\subseteq B$。"
     },
     {
       "chapter": 1,
       "front": "写出差对交的分配律，以及对称差 $\\triangle$ 中任意集合 $A$ 的逆元与消去律。",
-      "back": "$A \\cap (B \\setminus C) = (A \\cap B) \\setminus (A \\cap C)$。在 $\\triangle$ 下 $A \\triangle A = \\varnothing$，故 $A$ 是自身逆元；由 $A \\triangle B = A \\triangle C$ 两边左作 $\\triangle A$ 即消去得 $B = C$。"
+      "back": "$A \\cap (B \\setminus C) = (A \\cap B) \\setminus (A \\cap C)$。\n在 $\\triangle$ 下 $A \\triangle A = \\varnothing$，故 $A$ 是自身逆元；\n由 $A \\triangle B = A \\triangle C$ 两边左作 $\\triangle A$ 即消去得 $B = C$。"
     },
     {
       "chapter": 1,
       "front": "正闭包 $A^+$ 与克林闭包 $A^*$ 的定义差别是什么？",
-      "back": "$A^+ = \\bigcup_{n=1}^{\\infty} A^n$，$A^* = \\bigcup_{n=0}^{\\infty} A^n$；克林闭包比正闭包多出 $A^0 = \\{\\varepsilon\\}$（空串/零次幂）。"
+      "back": "$A^+ = \\bigcup_{n=1}^{\\infty} A^n$，$A^* = \\bigcup_{n=0}^{\\infty} A^n$；\n克林闭包比正闭包多出 $A^0 = \\{\\varepsilon\\}$（空串/零次幂）。"
     },
     {
       "chapter": 1,
@@ -1188,57 +1188,57 @@ window.LISAN_STUDY = {
     {
       "chapter": 1,
       "front": "写出欧拉函数 $\\varphi(n)$ 的乘积公式；计算 $[1,1000]$ 中不能被 $5,6,8$ 整除的整数个数时，同时被 $6,8$ 整除项应除以多少？",
-      "back": "若 $n = \\prod_{i=1}^k p_i^{\\alpha_i}$，则 $\\varphi(n) = n\\prod_{i=1}^k \\left(1 - \\frac{1}{p_i}\\right)$。同时被 $6,8$ 整除等价于被 $\\operatorname{lcm}(6,8)=24$ 整除，应除以 $24$ 而非 $48$。"
+      "back": "若 $n = \\prod_{i=1}^k p_i^{\\alpha_i}$，则 $\\varphi(n) = n\\prod_{i=1}^k \\left(1 - \\frac{1}{p_i}\\right)$。\n同时被 $6,8$ 整除等价于被 $\\operatorname{lcm}(6,8)=24$ 整除，应除以 $24$ 而非 $48$。"
     },
     {
       "chapter": 2,
       "front": "设 $|X|=m, |Y|=n$，从 $X$ 到 $Y$ 的映射、单射、满射与双射个数各为多少？",
-      "back": "映射总数 $n^m$；单射数 $A_n^m = \\frac{n!}{(n-m)!}$（$m\\le n$）；满射数 $\\sum_{k=0}^{n-1}\\binom{n}{k}(-1)^k(n-k)^m$（$m\\ge n$）；双射数 $n!$（$m=n$）。"
+      "back": "映射总数 $n^m$；\n单射数 $A_n^m = \\frac{n!}{(n-m)!}$（$m\\le n$）；\n满射数 $\\sum_{k=0}^{n-1}\\binom{n}{k}(-1)^k(n-k)^m$（$m\\ge n$）；\n双射数 $n!$（$m=n$）。"
     },
     {
       "chapter": 2,
       "front": "象 $f(\\cdot)$ 与原象 $f^{-1}(\\cdot)$ 对交集、差集、补集的作用有何本质区别？",
-      "back": "原象 $f^{-1}$ 严格保持 $\\cup,\\cap,\\triangle,\\setminus,(\\cdot)^c$ 全部取等；象 $f$ 仅对并取等，而 $f(A\\cap B)\\subseteq f(A)\\cap f(B)$，$f(A\\setminus B)\\supseteq f(A)\\setminus f(B)$，$f(A^c)\\supseteq f(X)\\setminus f(A)$。"
+      "back": "原象 $f^{-1}$ 严格保持 $\\cup,\\cap,\\triangle,\\setminus,(\\cdot)^c$ 全部取等；\n象 $f$ 仅对并取等，而 $f(A\\cap B)\\subseteq f(A)\\cap f(B)$，$f(A\\setminus B)\\supseteq f(A)\\setminus f(B)$，$f(A^c)\\supseteq f(X)\\setminus f(A)$。"
     },
     {
       "chapter": 2,
       "front": "已知 $g \\circ f$ 为单射（或满射），能推出 $f, g$ 的什么性质？何时可由 $g \\circ f$ 满射推出 $f$ 满射？",
-      "back": "$g \\circ f$ 单射 $\\implies f$ 单射；$g \\circ f$ 满射 $\\implies g$ 满射。当且仅当再附加条件“$g$ 为单射”时，可由 $g \\circ f$ 满射反证推出 $f$ 也满射。"
+      "back": "$g \\circ f$ 单射 $\\implies f$ 单射；\n$g \\circ f$ 满射 $\\implies g$ 满射。\n当且仅当再附加条件“$g$ 为单射”时，可由 $g \\circ f$ 满射反证推出 $f$ 也满射。"
     },
     {
       "chapter": 2,
       "front": "映射 $f: X \\to Y$ 左可逆、右可逆、可逆的充要条件分别是什么？",
-      "back": "左可逆 $\\iff f$ 为单射；右可逆 $\\iff f$ 为满射；可逆 $\\iff f$ 为双射。"
+      "back": "左可逆 $\\iff f$ 为单射；\n右可逆 $\\iff f$ 为满射；\n可逆 $\\iff f$ 为双射。"
     },
     {
       "chapter": 2,
       "front": "如何将 $k$-轮换 $(i_1\\;i_2\\;\\cdots\\;i_k)$ 拆成对换乘积？如何证明 $S_n$ 中奇置换与偶置换各占 $n!/2$？",
-      "back": "$(i_1\\;i_2\\;\\cdots\\;i_k) = (i_1\\;i_2)(i_1\\;i_3)\\cdots(i_1\\;i_k)$。取奇置换 $\\sigma$ 左乘奇置换集 $A$ 得 $\\sigma A$，由左消去律知 $|\\sigma A|=|A|$ 且 $\\sigma A \\subseteq B$（偶置换集），故 $|A|\\le|B|$；同理 $|B|\\le|A|$，得 $|A|=|B|=n!/2$。"
+      "back": "$(i_1\\;i_2\\;\\cdots\\;i_k) = (i_1\\;i_2)(i_1\\;i_3)\\cdots(i_1\\;i_k)$。\n取奇置换 $\\sigma$ 左乘奇置换集 $A$ 得 $\\sigma A$，由左消去律知 $|\\sigma A|=|A|$ 且 $\\sigma A \\subseteq B$（偶置换集），故 $|A|\\le|B|$；\n同理 $|B|\\le|A|$，得 $|A|=|B|=n!/2$。"
     },
     {
       "chapter": 2,
       "front": "写出 Erdős-Szekeres 定理结论，并说明其基于映射单射的抽屉原理证明构造。",
-      "back": "$mn+1$ 个实数的序列必有长 $m+1$ 的递增子列或长 $n+1$ 的递减子列。反设最长分别 $\\le m,n$，将每项映到以它为首的最长增/减子列长度对 $(\\ell_i^+,\\ell_i^-) \\in [1,m]\\times[1,n]$，可证该映射为单射，导出 $mn+1 \\le mn$ 矛盾。"
+      "back": "$mn+1$ 个实数的序列必有长 $m+1$ 的递增子列或长 $n+1$ 的递减子列。\n反设最长分别 $\\le m,n$，将每项映到以它为首的最长增/减子列长度对 $(\\ell_i^+,\\ell_i^-) \\in [1,m]\\times[1,n]$，可证该映射为单射，导出 $mn+1 \\le mn$ 矛盾。"
     },
     {
       "chapter": 2,
       "front": "写出 $R(3,3)$、$R(4,3)$ 的值以及轨道-稳定子定理、Burnside 引理与 Pólya 定理公式。",
-      "back": "$R(3,3)=6$，$R(4,3)=9$。轨道-稳定子：$|G|=|Z_k|\\cdot|E_k|$；Burnside：$l=\\frac{1}{|G|}\\sum_{g\\in G}c_1(g)$；Pólya（$m$ 色）：$l=\\frac{1}{|G|}\\sum_{g\\in G}m^{c(g)}$。"
+      "back": "$R(3,3)=6$，$R(4,3)=9$。\n轨道-稳定子：$|G|=|Z_k|\\cdot|E_k|$；\nBurnside：$l=\\frac{1}{|G|}\\sum_{g\\in G}c_1(g)$；\nPólya（$m$ 色）：$l=\\frac{1}{|G|}\\sum_{g\\in G}m^{c(g)}$。"
     },
     {
       "chapter": 3,
       "front": "在 $n$ 元集上，反对称关系的个数是多少？对称且反对称的关系有多少个？",
-      "back": "反对称关系有 $2^n \\cdot 3^{n(n-1)/2}$ 个（对角线 $n$ 位任意取，每对共轭非对角位有 3 种合法取值）；同时对称且反对称等价于 $R\\subseteq I_X$，共有 $2^n$ 个。"
+      "back": "反对称关系有 $2^n \\cdot 3^{n(n-1)/2}$ 个（对角线 $n$ 位任意取，每对共轭非对角位有 3 种合法取值）；\n同时对称且反对称等价于 $R\\subseteq I_X$，共有 $2^n$ 个。"
     },
     {
       "chapter": 3,
       "front": "判断正误：若 $|X|=n$ 且 $R\\subseteq X\\times X$，则必存在 $0\\le s<t\\le n^2$ 使得 $R^s=R^t$。",
-      "back": "错误！反例为 $n=19$ 上由长度 $3,4,5,7$ 的循环构成的置换，最小正周期为 $420 > 19^2$。正确上界应由关系总数得 $0\\le s<t\\le 2^{n^2}$。"
+      "back": "错误！反例为 $n=19$ 上由长度 $3,4,5,7$ 的循环构成的置换，最小正周期为 $420 > 19^2$。\n正确上界应由关系总数得 $0\\le s<t\\le 2^{n^2}$。"
     },
     {
       "chapter": 3,
       "front": "关系运算 $R\\circ(S\\cap T)$ 与 $(R\\circ S)\\cap(R\\circ T)$ 是否总相等？对称闭包与自反闭包可交换吗？",
-      "back": "复合对交仅满足单向包含 $R\\circ(S\\cap T)\\subseteq(R\\circ S)\\cap(R\\circ T)$，一般不相等；自反闭包与对称闭包可交换，即 $r(s(R))=s(r(R))$。"
+      "back": "复合对交仅满足单向包含 $R\\circ(S\\cap T)\\subseteq(R\\circ S)\\cap(R\\circ T)$，一般不相等；\n自反闭包与对称闭包可交换，即 $r(s(R))=s(r(R))$。"
     },
     {
       "chapter": 3,
@@ -1248,27 +1248,27 @@ window.LISAN_STUDY = {
     {
       "chapter": 3,
       "front": "给定映射 $f:X\\to Y$ 与等价关系 $\\cong$，诱导映射 $\\bar{f}:X/\\!\\cong\\to Y$ 良定义的条件是什么？它何时是单射？",
-      "back": "$\\bar{f}([x])=f(x)$ 良定义（与代表元无关）$\\iff\\ \\cong$ 与 $f$ 相容（$\\cong\\,\\subseteq\\ker f$）；$\\bar{f}$ 为单射 $\\iff\\ \\cong\\,=\\ker f$。"
+      "back": "$\\bar{f}([x])=f(x)$ 良定义（与代表元无关）$\\iff\\ \\cong$ 与 $f$ 相容（$\\cong\\,\\subseteq\\ker f$）；\n$\\bar{f}$ 为单射 $\\iff\\ \\cong\\,=\\ker f$。"
     },
     {
       "chapter": 3,
       "front": "有限偏序集和无限偏序集中，若子集 $B$ 只有唯一一个极小元，它一定是 $B$ 的最小元吗？",
-      "back": "有限偏序集中一定成立；但无限偏序集中不一定成立。反例：在 $(\\mathbb{Z}\\cup\\{*\\},\\preccurlyeq)$ 中令 $\\mathbb{Z}$ 保持通常序且 $*$ 与所有整数不可比，则 $*$ 是唯一极小元，但不是最小元。"
+      "back": "有限偏序集中一定成立；\n但无限偏序集中不一定成立。\n反例：在 $(\\mathbb{Z}\\cup\\{*\\},\\preccurlyeq)$ 中令 $\\mathbb{Z}$ 保持通常序且 $*$ 与所有整数不可比，则 $*$ 是唯一极小元，但不是最小元。"
     },
     {
       "chapter": 3,
       "front": "如何由自反且传递的关系 $R$（拟序）在商集上构造偏序？证明时最关键的一步是什么？",
-      "back": "令 $x\\sim y\\iff xRy\\land yRx$，在 $X/\\!\\sim$ 上定义 $[x]\\preccurlyeq[y]\\iff xRy$。最关键是先证良定义（代表元替换不改变 $xRy$ 真值），再依次验证自反、反对称、传递。"
+      "back": "令 $x\\sim y\\iff xRy\\land yRx$，在 $X/\\!\\sim$ 上定义 $[x]\\preccurlyeq[y]\\iff xRy$。\n最关键是先证良定义（代表元替换不改变 $xRy$ 真值），再依次验证自反、反对称、传递。"
     },
     {
       "chapter": 4,
       "front": "用 Cantor 对角线法证明 $[0,1]$ 不可数时，为什么必须先约定“小数不以全 $9$ 结尾”？",
-      "back": "因为 $0.999\\dots=1.000\\dots$ 等会导致同一实数有两种小数表示；如果不做约定，构造出的 $b$ 可能仅在数码形式上与某 $a_i$ 不同而数值相等，导致矛盾不成立。"
+      "back": "因为 $0.999\\dots=1.000\\dots$ 等会导致同一实数有两种小数表示；\n如果不做约定，构造出的 $b$ 可能仅在数码形式上与某 $a_i$ 不同而数值相等，导致矛盾不成立。"
     },
     {
       "chapter": 4,
       "front": "可数个可数集的并集一定可数吗？可数个有限集的并集一定可数吗？",
-      "back": "可数个可数集的并集一定可数（至少包含一个可数集且被可数无交并控制）；可数个有限集的并集是“至多可数”（可能为有限集，如全为空集或相同有限集）。"
+      "back": "可数个可数集的并集一定可数（至少包含一个可数集且被可数无交并控制）；\n可数个有限集的并集是“至多可数”（可能为有限集，如全为空集或相同有限集）。"
     },
     {
       "chapter": 4,
@@ -1278,12 +1278,12 @@ window.LISAN_STUDY = {
     {
       "chapter": 4,
       "front": "证明 $c^c=2^c$ 时，构造的两个单射分别是什么？",
-      "back": "设 $F=\\{f:[0,1]\\to\\mathbb{R}\\}$。单射 $\\psi:2^{[0,1]}\\to F$ 取特征函数 $\\chi_E$；单射 $\\varphi:F\\to 2^{[0,1]\\times\\mathbb{R}}$ 取函数图像 $\\{(x,f(x))\\mid x\\in[0,1]\\}$，再用 $|[0,1]\\times\\mathbb{R}|=c$ 与 C-B 定理。"
+      "back": "设 $F=\\{f:[0,1]\\to\\mathbb{R}\\}$。\n单射 $\\psi:2^{[0,1]}\\to F$ 取特征函数 $\\chi_E$；\n单射 $\\varphi:F\\to 2^{[0,1]\\times\\mathbb{R}}$ 取函数图像 $\\{(x,f(x))\\mid x\\in[0,1]\\}$，再用 $|[0,1]\\times\\mathbb{R}|=c$ 与 C-B 定理。"
     },
     {
       "chapter": 4,
       "front": "要证明 $A$ 的基数严格小于 $B$（$|A|<|B|$），只需找到 $B$ 的一个真子集 $X\\subsetneq B$ 使得 $A\\sim X$ 吗？",
-      "back": "不够！无限集可与自身真子集等势（如 $\\mathbb{N}\\sim 2\\mathbb{N}$）。必须同时证明 $A\\sim X\\subseteq B$（存在单射 $A\\to B$）且 $A\\not\\sim B$（不存在双射）。"
+      "back": "不够！无限集可与自身真子集等势（如 $\\mathbb{N}\\sim 2\\mathbb{N}$）。\n必须同时证明 $A\\sim X\\subseteq B$（存在单射 $A\\to B$）且 $A\\not\\sim B$（不存在双射）。"
     },
     {
       "chapter": 4,
@@ -1293,17 +1293,17 @@ window.LISAN_STUDY = {
     {
       "chapter": 5,
       "front": "永真式是否有主合取范式？永假式是否有主析取范式？极小项 $m_i$ 与极大项 $M_i$ 对真值 $0/1$ 的取否规则有何区别？",
-      "back": "永真式**无**主合取范式，永假式**无**主析取范式（因要求至少含 $1$ 个项）。极小项 $m_i$ 中指派 $1$ 取原变元、$0$ 取否定；极大项 $M_i$ 中指派 $0$ 取原变元、$1$ 取否定。"
+      "back": "永真式**无**主合取范式，永假式**无**主析取范式（因要求至少含 $1$ 个项）。\n极小项 $m_i$ 中指派 $1$ 取原变元、$0$ 取否定；\n极大项 $M_i$ 中指派 $0$ 取原变元、$1$ 取否定。"
     },
     {
       "chapter": 5,
       "front": "如何区分形式系统的“完备性”与“完全性”？PC 系统满足哪一个？",
-      "back": "**完备性**：所有语义永真式皆可证（$\\models A\\implies\\vdash A$）；**完全性**：对任意公式 $A$，$\\vdash A$ 或 $\\vdash\\neg A$ 必居其一。PC 是**完备的**，但**不完全**（反例 $A=P\\to Q$ 满足 $\\nvdash A$ 且 $\\nvdash\\neg A$）。"
+      "back": "**完备性**：所有语义永真式皆可证（$\\models A\\implies\\vdash A$）；\n**完全性**：对任意公式 $A$，$\\vdash A$ 或 $\\vdash\\neg A$ 必居其一。\nPC 是**完备的**，但**不完全**（反例 $A=P\\to Q$ 满足 $\\nvdash A$ 且 $\\nvdash\\neg A$）。"
     },
     {
       "chapter": 5,
       "front": "请默写 PC 中 $T_5, T_6, T_7, T_8$ 的公式及名称。",
-      "back": "$T_5$（前件）：$(B\\to C)\\to((A\\to B)\\to(A\\to C))$；$T_6$（置换）：$(A\\to(B\\to C))\\to(B\\to(A\\to C))$；$T_7$（后件/传递）：$(A\\to B)\\to((B\\to C)\\to(A\\to C))$；$T_8$（矛盾式肯定后件）：$(\\neg A\\to A)\\to A$。"
+      "back": "$T_5$（前件）：$(B\\to C)\\to((A\\to B)\\to(A\\to C))$；\n$T_6$（置换）：$(A\\to(B\\to C))\\to(B\\to(A\\to C))$；\n$T_7$（后件/传递）：$(A\\to B)\\to((B\\to C)\\to(A\\to C))$；\n$T_8$（矛盾式肯定后件）：$(\\neg A\\to A)\\to A$。"
     },
     {
       "chapter": 5,
@@ -1313,17 +1313,17 @@ window.LISAN_STUDY = {
     {
       "chapter": 5,
       "front": "FC 公理 $A_4: \\forall v A\\to A_t^v$ 与 $A_6: A\\to\\forall v A$ 各自的合法前提是什么？",
-      "back": "$A_4$ 要求项 $t$ 对 $v$ **可代入**（$t$ 中不含 $A$ 中的约束变元，防止变量捕获）；$A_6$ 要求变元 $v$ 在公式 $A$ 中**无自由出现**。"
+      "back": "$A_4$ 要求项 $t$ 对 $v$ **可代入**（$t$ 中不含 $A$ 中的约束变元，防止变量捕获）；\n$A_6$ 要求变元 $v$ 在公式 $A$ 中**无自由出现**。"
     },
     {
       "chapter": 5,
       "front": "FC 中一般全称推广（UG）与存在消除（ES）对自由变元的限制分别是什么？",
-      "back": "**UG**（$\\Gamma\\vdash A\\Rightarrow\\Gamma\\vdash\\forall v A$）要求 $v$ 不在 $\\Gamma$ 任一公式中自由出现；**ES**（$\\Gamma\\vdash\\exists v A,\\,\\Gamma;A\\vdash B\\Rightarrow\\Gamma\\vdash B$）要求 $v$ 不在 $\\Gamma$ 及 $B$ 中自由出现。"
+      "back": "**UG**（$\\Gamma\\vdash A\\Rightarrow\\Gamma\\vdash\\forall v A$）要求 $v$ 不在 $\\Gamma$ 任一公式中自由出现；\n**ES**（$\\Gamma\\vdash\\exists v A,\\,\\Gamma;A\\vdash B\\Rightarrow\\Gamma\\vdash B$）要求 $v$ 不在 $\\Gamma$ 及 $B$ 中自由出现。"
     },
     {
       "chapter": 5,
       "front": "在等值演算中，将量词从蕴涵前件移到整个公式最前端时，$\\forall x(P(x)\\to B)$ 与 $\\exists x(P(x)\\to B)$（$B$ 不含 $x$）分别等价于什么？",
-      "back": "$\\forall x(P(x)\\to B)\\Leftrightarrow\\exists x P(x)\\to B$；$\\exists x(P(x)\\to B)\\Leftrightarrow\\forall x P(x)\\to B$（前件中的量词移至蕴涵外时，全称与存在互换）。"
+      "back": "$\\forall x(P(x)\\to B)\\Leftrightarrow\\exists x P(x)\\to B$；\n$\\exists x(P(x)\\to B)\\Leftrightarrow\\forall x P(x)\\to B$（前件中的量词移至蕴涵外时，全称与存在互换）。"
     },
     {
       "chapter": 6,
@@ -1333,12 +1333,12 @@ window.LISAN_STUDY = {
     {
       "chapter": 6,
       "front": "如何判定图 $G$ 是否为偶图（二分图）？请给出充要条件与划分类构造法。",
-      "back": "充要条件：$G$ 中所有圈长均为偶数（不含奇圈）。构造法：任取基点 $u$，按距 $u$ 最短路长度的奇偶性划分为 $V_1,V_2$。"
+      "back": "充要条件：$G$ 中所有圈长均为偶数（不含奇圈）。\n构造法：任取基点 $u$，按距 $u$ 最短路长度的奇偶性划分为 $V_1,V_2$。"
     },
     {
       "chapter": 6,
       "front": "连通图 $G$ 恰有 $2n$ ($n\\ge 1$) 个奇度顶点，至少需要多少条欧拉开迹覆盖全部边？",
-      "back": "恰好需要 $n$ 条欧拉开迹；$n=1$（$2$ 个奇度点）时存在单条欧拉开迹，$n=0$ 时为欧拉图。"
+      "back": "恰好需要 $n$ 条欧拉开迹；\n$n=1$（$2$ 个奇度点）时存在单条欧拉开迹，$n=0$ 时为欧拉图。"
     },
     {
       "chapter": 6,
@@ -1348,7 +1348,7 @@ window.LISAN_STUDY = {
     {
       "chapter": 6,
       "front": "写出 Ore 定理关于 $p\\ge 3$ 阶简单图存在哈密顿圈和哈密顿路的度数和条件。",
-      "back": "任意不相邻顶点满足 $\\deg u+\\deg v \\ge p$ 则有哈密顿圈；满足 $\\ge p-1$ 则有哈密顿路。"
+      "back": "任意不相邻顶点满足 $\\deg u+\\deg v \\ge p$ 则有哈密顿圈；\n满足 $\\ge p-1$ 则有哈密顿路。"
     },
     {
       "chapter": 6,
@@ -1358,7 +1358,7 @@ window.LISAN_STUDY = {
     {
       "chapter": 7,
       "front": "非平凡树（$p\\ge 2$）至少有几个叶子？含 $k$ 个分支的 $p$ 阶森林有多少条边？",
-      "back": "非平凡树至少有 $2$ 个叶子（由最长路两端点度为 $1$ 证得）；$k$ 支森林边数为 $q = p - k$。"
+      "back": "非平凡树至少有 $2$ 个叶子（由最长路两端点度为 $1$ 证得）；\n$k$ 支森林边数为 $q = p - k$。"
     },
     {
       "chapter": 7,
@@ -1368,37 +1368,37 @@ window.LISAN_STUDY = {
     {
       "chapter": 7,
       "front": "一棵树的中心可能包含几个顶点？剥叶归纳证明的关键性质是什么？",
-      "back": "恰有 $1$ 个顶点或 $2$ 个相邻顶点。关键性质：同时删去所有叶子后，余下各点偏心率均减 $1$，中心点集合保持不变。"
+      "back": "恰有 $1$ 个顶点或 $2$ 个相邻顶点。\n关键\n性质：同时删去所有叶子后，余下各点偏心率均减 $1$，中心点集合保持不变。"
     },
     {
       "chapter": 7,
       "front": "在正则二叉树中，外路径总长 $E$、内路径总长 $I$ 与内点数 $i$ 满足什么等式？高 $h$ 二叉树最多多少顶点？",
-      "back": "满足 $E = I + 2i$；高度为 $h$（根深度为 $0$）的二叉树最多有 $2^{h+1}-1$ 个顶点，最少 $h+1$ 个。"
+      "back": "满足 $E = I + 2i$；\n高度为 $h$（根深度为 $0$）的二叉树最多有 $2^{h+1}-1$ 个顶点，最少 $h+1$ 个。"
     },
     {
       "chapter": 7,
       "front": "桥的端点一定是割点吗？何时桥的端点必为割点？",
-      "back": "不一定（反例：$K_2$ 的端点非割点）。当桥的端点度数大于 $1$ 时，该端点必为割点。"
+      "back": "不一定（\n反例：$K_2$ 的端点非割点）。\n当桥的端点度数大于 $1$ 时，该端点必为割点。"
     },
     {
       "chapter": 7,
       "front": "连通图中任意圈 $C$ 与任意割集 $S$、以及生成树 $T$ 与割集 $S$ 的公共边数分别有何性质？",
-      "back": "$|C\\cap S|$ 必为偶数；生成树 $T$ 与割集 $S$ 至少有 $1$ 条公共边（$|E(T)\\cap S|\\ge 1$）。"
+      "back": "$|C\\cap S|$ 必为偶数；\n生成树 $T$ 与割集 $S$ 至少有 $1$ 条公共边（$|E(T)\\cap S|\\ge 1$）。"
     },
     {
       "chapter": 8,
       "front": "某图最小度 $\\delta(G)=3$，能否断定 $\\kappa(G)=\\lambda(G)$？若改为 3-正则图（三次图）呢？",
-      "back": "一般图不能，任意 $0 \\le a \\le b \\le 3$ 皆可构造出 $\\kappa=a,\\lambda=b,\\delta=3$ 的图；但若是**三次图**，则恒有 $\\kappa(G)=\\lambda(G)$。"
+      "back": "一般图不能，任意 $0 \\le a \\le b \\le 3$ 皆可构造出 $\\kappa=a,\\lambda=b,\\delta=3$ 的图；\n但若是**三次图**，则恒有 $\\kappa(G)=\\lambda(G)$。"
     },
     {
       "chapter": 8,
       "front": "对无孤立点的 $p$ 阶偶图 $G$，其参数 $\\alpha_0,\\beta_0,\\alpha_1,\\beta_1$ 满足哪三个核心等式？",
-      "back": "Gallai 恒等式：$\\alpha_0 + \\beta_0 = p$，$\\alpha_1 + \\beta_1 = p$；偶图 König 定理：$\\alpha_0 = \\beta_1$（进而 $\\beta_0 = \\alpha_1$）。"
+      "back": "Gallai 恒等式：$\\alpha_0 + \\beta_0 = p$，$\\alpha_1 + \\beta_1 = p$；\n偶图 König\n定理：$\\alpha_0 = \\beta_1$（进而 $\\beta_0 = \\alpha_1$）。"
     },
     {
       "chapter": 8,
       "front": "判断正误：最小点覆盖一定是极小点覆盖；极小支配集一定是最小支配集。",
-      "back": "前半句**正确**；后半句**错误**（极小支配集仅满足不能删点缩小，但基数未必最小）。"
+      "back": "前半句**正确**；\n后半句**错误**（极小支配集仅满足不能删点缩小，但基数未必最小）。"
     },
     {
       "chapter": 8,
@@ -1408,7 +1408,7 @@ window.LISAN_STUDY = {
     {
       "chapter": 8,
       "front": "写出二分图 $G=(X,Y,E)$ 存在饱和 $X$ 的匹配的 Hall 充要条件及其 SDR 对应形式。",
-      "back": "Hall 条件：$\\forall A\\subseteq X,\\ |\\Gamma(A)| \\ge |A|$；SDR 条件：$\\forall I\\subseteq\\{1,\\dots,n\\},\\ |\\bigcup_{i\\in I}A_i| \\ge |I|$。"
+      "back": "Hall 条件：$\\forall A\\subseteq X,\\ |\\Gamma(A)| \\ge |A|$；\nSDR 条件：$\\forall I\\subseteq\\{1,\\dots,n\\},\\ |\\bigcup_{i\\in I}A_i| \\ge |I|$。"
     },
     {
       "chapter": 8,
@@ -1418,17 +1418,17 @@ window.LISAN_STUDY = {
     {
       "chapter": 8,
       "front": "图 $K_2$（两点一边）的点连通度 $\\kappa(K_2)$ 是多少？依据是什么？",
-      "back": "$\\kappa(K_2)=1$。因为点连通度定义为使图成为不连通图**或平凡图**所需删去的最少顶点数，删去 1 点即得平凡图 $K_1$。"
+      "back": "$\\kappa(K_2)=1$。\n因为点连通度定义为使图成为不连通图**或平凡图**所需删去的最少顶点数，删去 1 点即得平凡图 $K_1$。"
     },
     {
       "chapter": 8,
       "front": "Gale-Shapley 男性求婚算法中，为什么不会有男性被所有女性拒绝而单身？",
-      "back": "因为女性一旦收到表白便永不单身；若某男被全部 $n$ 位女性拒绝，说明 $n$ 位女性均非单身，与男女各 $n$ 人且有一男单身矛盾。"
+      "back": "因为女性一旦收到表白便永不单身；\n若某男被全部 $n$ 位女性拒绝，说明 $n$ 位女性均非单身，与男女各 $n$ 人且有一男单身矛盾。"
     },
     {
       "chapter": 9,
       "front": "套用平面图边数界 $q\\le 3p-6$ 与 $q\\le 2p-4$ 时，必须检查哪两个前提？",
-      "back": "① 必须是**简单图**（无重边自环）；② 顶点数 **$p \\ge 3$**（如 $K_2$ 有 $p=2,q=1$ 不满足 $3p-6$）。"
+      "back": "① 必须是**简单图**（无重边自环）；\n② 顶点数 **$p \\ge 3$**（如 $K_2$ 有 $p=2,q=1$ 不满足 $3p-6$）。"
     },
     {
       "chapter": 9,
@@ -1443,7 +1443,7 @@ window.LISAN_STUDY = {
     {
       "chapter": 9,
       "front": "写出 Kuratowski 定理内容，并指出 $K_5$ 与 $K_{3,3}$ 分别违背了哪条边数界。",
-      "back": "$G$ 可平面 $\\iff G$ 不含与 $K_5$ 或 $K_{3,3}$ 同胚的子图。$K_5$ 违背 $q\\le 3p-6$（$10>9$）；$K_{3,3}$ 无三角形，违背 $q\\le 2p-4$（$9>8$）。"
+      "back": "$G$ 可平面 $\\iff G$ 不含与 $K_5$ 或 $K_{3,3}$ 同胚的子图。$K_5$ 违背 $q\\le 3p-6$（$10>9$）；\n$K_{3,3}$ 无三角形，违背 $q\\le 2p-4$（$9>8$）。"
     },
     {
       "chapter": 9,
@@ -1453,52 +1453,52 @@ window.LISAN_STUDY = {
     {
       "chapter": 9,
       "front": "无三角形简单平面图为什么一定是 4-可着色的？归纳证明的关键依据是什么？",
-      "back": "由无三角形平面图界 $q \\le 2p-4$ 得 $2q \\le 4p-8 < 4p$，故必有顶点度数 $\\le 3$；删去该点对 $G-v$ 归纳 4-着色后，其邻点至多占 3 色，必余至少 1 色。"
+      "back": "由无三角形平面图界 $q \\le 2p-4$ 得 $2q \\le 4p-8 < 4p$，故必有顶点度数 $\\le 3$；\n删去该点对 $G-v$ 归纳 4-着色后，其邻点至多占 3 色，必余至少 1 色。"
     },
     {
       "chapter": 9,
       "front": "简述 Brooks 定理与 Vizing 定理各自给出的上界及特例。",
-      "back": "Brooks（点着色）：连通且非 $K_p$、非奇圈时 $\\chi(G) \\le \\Delta(G)$；Vizing（边着色）：简单图恒有 $\\Delta(G) \\le \\chi'(G) \\le \\Delta(G)+1$（偶图恒取 $\\Delta(G)$）。"
+      "back": "Brooks（点着色）：连通且非 $K_p$、非奇圈时 $\\chi(G) \\le \\Delta(G)$；\nVizing（边着色）：简单图恒有 $\\Delta(G) \\le \\chi'(G) \\le \\Delta(G)+1$（偶图恒取 $\\Delta(G)$）。"
     },
     {
       "chapter": 10,
       "front": "半群中存在多个左单位元时，是否可能同时存在右单位元？",
-      "back": "不可能。若半群同时存在左单位元 $e_l$ 和右单位元 $e_r$，则必有 $e_l=e_l\\circ e_r=e_r$，单位元唯一。"
+      "back": "不可能。\n若半群同时存在左单位元 $e_l$ 和右单位元 $e_r$，则必有 $e_l=e_l\\circ e_r=e_r$，单位元唯一。"
     },
     {
       "chapter": 10,
       "front": "一般半群 $(S,\\circ)$ 中非空子集 $A$ 生成的左理想与双边理想分别是什么？若 $S$ 是幺半群呢？",
-      "back": "半群中分别为 $A\\cup SA$ 与 $A\\cup SA\\cup AS\\cup SAS$；幺半群中因 $e\\in S$ 使 $A\\subseteq SA$，分别化简为 $SA$ 与 $SAS$。"
+      "back": "半群中分别为 $A\\cup SA$ 与 $A\\cup SA\\cup AS\\cup SAS$；\n幺半群中因 $e\\in S$ 使 $A\\subseteq SA$，分别化简为 $SA$ 与 $SAS$。"
     },
     {
       "chapter": 10,
       "front": "幺半群 $(M,\\circ,e)$ 中“全体可逆元”和“全体幂等元”分别在什么条件下构成子幺半群？",
-      "back": "全体可逆元恒构成子幺半群（且构成群）；全体幂等元需在可换幺半群中才必构成子幺半群。"
+      "back": "全体可逆元恒构成子幺半群（且构成群）；\n全体幂等元需在可换幺半群中才必构成子幺半群。"
     },
     {
       "chapter": 10,
       "front": "设 $H_1,H_2\\le G$，何时 $H_1\\cup H_2$ 仍是 $G$ 的子群？$H_1\\cap H_2$ 呢？",
-      "back": "$H_1\\cup H_2\\le G \\iff H_1\\subseteq H_2$ 或 $H_2\\subseteq H_1$；而任意子群的交 $H_1\\cap H_2$ 恒为 $G$ 的子群。"
+      "back": "$H_1\\cup H_2\\le G \\iff H_1\\subseteq H_2$ 或 $H_2\\subseteq H_1$；\n而任意子群的交 $H_1\\cap H_2$ 恒为 $G$ 的子群。"
     },
     {
       "chapter": 10,
       "front": "最小非交换群的阶是多少？如何证明 $4$ 阶群必为交换群？",
-      "back": "最小非交换群是 $6$ 阶对称群 $S_3$。$4$ 阶群若有 $4$ 阶元则为循环群（可换）；否则非单位元阶全为 $2$，由 $x=x^{-1}$ 得 $xy=(xy)^{-1}=y^{-1}x^{-1}=yx$。"
+      "back": "最小非交换群是 $6$ 阶对称群 $S_3$。$4$ 阶群若有 $4$ 阶元则为循环群（可换）；\n否则非单位元阶全为 $2$，由 $x=x^{-1}$ 得 $xy=(xy)^{-1}=y^{-1}x^{-1}=yx$。"
     },
     {
       "chapter": 10,
       "front": "有限群 $G$ 的阶为 $n$ 且 $d\\mid n$，是否必有 $d$ 阶子群？若是 $n$ 阶循环群呢？",
-      "back": "一般有限群未必（Lagrange 定理逆命题不成立，如 $12$ 阶群 $A_4$ 无 $6$ 阶子群）；但 $n$ 阶循环群对每个 $d\\mid n$ 都有唯一一个 $d$ 阶子群。"
+      "back": "一般有限群未必（Lagrange 定理逆命题不成立，如 $12$ 阶群 $A_4$ 无 $6$ 阶子群）；\n但 $n$ 阶循环群对每个 $d\\mid n$ 都有唯一一个 $d$ 阶子群。"
     },
     {
       "chapter": 10,
       "front": "如何通过 $\\ker\\varphi$ 判定群同态 $\\varphi:G_1\\to G_2$ 为单同态？商群 $G_1/\\ker\\varphi$ 同构于什么？",
-      "back": "$\\varphi$ 为单同态 $\\iff \\ker\\varphi=\\{e_1\\}$。由群同态基本定理，$\\ker\\varphi\\trianglelefteq G_1$ 且 $G_1/\\ker\\varphi\\cong\\operatorname{Im}\\varphi$。"
+      "back": "$\\varphi$ 为单同态 $\\iff \\ker\\varphi=\\{e_1\\}$。\n由群同态基本定理，$\\ker\\varphi\\trianglelefteq G_1$ 且 $G_1/\\ker\\varphi\\cong\\operatorname{Im}\\varphi$。"
     },
     {
       "chapter": 10,
       "front": "群 $G$ 中指标 $[G:N]=2$ 的子群 $N$ 是否必为正规子群？换位子群呢？",
-      "back": "二者均必为正规子群：指标为 $2$ 时除 $N$ 外仅余一个陪集 $G\\setminus N$，左右陪集必重合；换位子群满足 $ghg^{-1}=(ghg^{-1}h^{-1})h\\in G'$，且 $G/G'$ 为交换群。"
+      "back": "二者均必为正规子群：指标为 $2$ 时除 $N$ 外仅余一个陪集 $G\\setminus N$，左右陪集必重合；\n换位子群满足 $ghg^{-1}=(ghg^{-1}h^{-1})h\\in G'$，且 $G/G'$ 为交换群。"
     }
   ],
   "pc_drills": [

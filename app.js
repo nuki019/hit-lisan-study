@@ -84,6 +84,19 @@
   function fmt(s) {
     return esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
   }
+  function fmtLines(s) {
+    const lines = String(s || '').split('\n').map(l => l.trim()).filter(Boolean);
+    if (lines.length <= 1) return fmt(s);
+    const items = lines.map(raw => {
+      const isBullet = /^[-•·]\s+/.test(raw);
+      const clean = isBullet ? raw.replace(/^[-•·]\s+/, '') : raw;
+      let html = fmt(clean);
+      // Subtle highlight for short Chinese lead labels like "公理：" "定理：" "步骤："
+      html = html.replace(/^([\u4e00-\u9fffA-Za-z0-9()（）]{1,8}[：:])/, '<span class="note-lead">$1</span>');
+      return `<div class="note-line ${isBullet || lines.length >= 3 ? 'is-bullet' : ''}">${html}</div>`;
+    });
+    return `<div class="note-lines">${items.join('')}</div>`;
+  }
   function renderMath(el) {
     if (typeof window.renderMathInElement === 'function' && el) {
       window.renderMathInElement(el, {
@@ -260,22 +273,26 @@
       </button>
     `).join('');
 
-    const cardsHtml = cards.map(c => `
-      <article class="note-card k-${c.kind}">
+    const cardsHtml = cards.map(c => {
+      const lineCount = String(c.core || '').split('\n').filter(Boolean).length;
+      const isWide = lineCount >= 7 || String(c.core || '').length >= 260;
+      return `
+      <article class="note-card k-${c.kind} ${isWide ? 'is-wide' : ''}">
         <div class="note-card-hd">
           <div class="note-card-title">${fmt(c.title)}</div>
           <span class="tag-pill">${KIND_LABELS[c.kind] || c.kind}</span>
         </div>
-        <div class="note-core">${fmt(c.core)}</div>
-        ${c.detail ? `<details class="note-detail"><summary>证明骨架 / 展开细节</summary><div class="note-detail-body">${fmt(c.detail)}</div></details>` : ''}
+        <div class="note-core">${fmtLines(c.core)}</div>
+        ${c.detail ? `<details class="note-detail"><summary>证明骨架 / 展开细节</summary><div class="note-detail-body">${fmtLines(c.detail)}</div></details>` : ''}
         <div class="note-card-ft">
           <button class="btn btn-xs" data-practice-kw="${esc(c.search_kw || '')}" data-practice-ch="${cur.chapter}">练相关题 →</button>
         </div>
       </article>
-    `).join('');
+    `;
+    }).join('');
 
     const csRows = (cur.cheatsheet || []).map(r => `
-      <tr><td style="width:28%;font-weight:500;">${fmt(r.label)}</td><td>${fmt(r.formula)}</td></tr>
+      <tr><td style="width:28%;font-weight:500;">${fmt(r.label)}</td><td>${fmtLines(r.formula)}</td></tr>
     `).join('');
 
     el.innerHTML = `
@@ -467,7 +484,7 @@
               <span>已掌握 ${mastered}/${list.length} · 空格翻转</span>
             </div>
             <div class="fc-front">${fmt(cur.front)}</div>
-            ${ui.fcFlipped ? `<hr class="fc-divider" /><div class="fc-back">${fmt(cur.back)}</div>` : `<div class="muted" style="margin-top:20px;font-size:12.5px;">点击卡片或按 Space 显示结论</div>`}
+            ${ui.fcFlipped ? `<hr class="fc-divider" /><div class="fc-back">${fmtLines(cur.back)}</div>` : `<div class="muted" style="margin-top:20px;font-size:12.5px;">点击卡片或按 Space 显示结论</div>`}
           </div>
           <div class="fc-controls">
             <div class="q-actions">
@@ -731,7 +748,7 @@
       if (!ch || !(ch.cheatsheet || []).length) continue;
       html += `<div class="panel-hd" style="margin-top:10px;">${esc(ch.title)}</div>`;
       html += `<table class="formula-table" style="margin-bottom:12px;"><tbody>`;
-      html += ch.cheatsheet.map(r => `<tr><td style="width:30%;font-weight:500;">${fmt(r.label)}</td><td>${fmt(r.formula)}</td></tr>`).join('');
+      html += ch.cheatsheet.map(r => `<tr><td style="width:30%;font-weight:500;">${fmt(r.label)}</td><td>${fmtLines(r.formula)}</td></tr>`).join('');
       html += `</tbody></table>`;
     }
     bodyEl.innerHTML = html || `<div class="muted">暂无数据</div>`;

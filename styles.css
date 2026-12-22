@@ -384,11 +384,46 @@ body {
   white-space: nowrap;
 }
 
+.note-card.is-wide {
+  grid-column: 1 / -1;
+}
+
 .note-core {
   font-size: 14px;
   color: var(--text);
-  white-space: pre-wrap;
+  line-height: 1.78;
   overflow-x: auto;
+  overflow-y: clip;
+  padding-block: 2px;
+}
+
+.note-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.note-line {
+  padding-left: 0;
+  word-break: break-word;
+}
+
+.note-line.is-bullet {
+  position: relative;
+  padding-left: 14px;
+}
+
+.note-line.is-bullet::before {
+  content: "·";
+  position: absolute;
+  left: 2px;
+  color: var(--text-3);
+  font-weight: 700;
+}
+
+.note-lead {
+  font-weight: 600;
+  color: var(--accent);
 }
 
 .note-detail {
@@ -410,8 +445,10 @@ body {
 
 .note-detail-body {
   margin-top: 6px;
-  white-space: pre-wrap;
+  line-height: 1.75;
   overflow-x: auto;
+  overflow-y: clip;
+  padding-block: 2px;
 }
 
 .note-card-ft {
@@ -666,6 +703,8 @@ body {
   color: var(--text);
   white-space: pre-wrap;
   overflow-x: auto;
+  overflow-y: clip;
+  padding-block: 2px;
   margin-bottom: 10px;
 }
 
@@ -699,6 +738,7 @@ body {
   color: var(--text-2);
   white-space: pre-wrap;
   overflow-x: auto;
+  overflow-y: clip;
 }
 
 .ans-box {
@@ -710,6 +750,7 @@ body {
   font-size: 14px;
   white-space: pre-wrap;
   overflow-x: auto;
+  overflow-y: clip;
 }
 
 .ans-note {
