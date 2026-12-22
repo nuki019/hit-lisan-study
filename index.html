@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>哈工大本部《离散数学》速通工作台（26秋）</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>离散数学速通</h1>
+        <span class="countdown" id="countdownBadge">距 1.4 考试 -- 天</span>
+      </div>
+      <nav class="nav-tabs" id="mainNav">
+        <button class="nav-tab active" data-view="roadmap">速通地图</button>
+        <button class="nav-tab" data-view="notes">笔记与公式</button>
+        <button class="nav-tab" data-view="pc">PC 逐行练</button>
+        <button class="nav-tab" data-view="flashcards">概念闪卡</button>
+        <button class="nav-tab" data-view="bank">题库与模考</button>
+      </nav>
+      <div class="topbar-right">
+        <button class="btn btn-subtle" id="btnOpenDrawer" title="快捷键 F">公式速查</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- VIEW 1: 速通地图 -->
+    <section id="view-roadmap" class="view"></section>
+
+    <!-- VIEW 2: 笔记与公式 -->
+    <section id="view-notes" class="view hidden"></section>
+
+    <!-- VIEW 3: PC 逐行练 -->
+    <section id="view-pc" class="view hidden"></section>
+
+    <!-- VIEW 4: 概念闪卡 -->
+    <section id="view-flashcards" class="view hidden"></section>
+
+    <!-- VIEW 5: 题库与模考 -->
+    <section id="view-bank" class="view hidden"></section>
+  </main>
+
+  <!-- 全局公式速查抽屉 -->
+  <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
+  <aside id="formulaDrawer" class="drawer hidden" aria-label="公式与定理速查">
+    <div class="drawer-header">
+      <div class="drawer-title">公式与定理速查</div>
+      <button class="btn btn-sm" id="btnCloseDrawer">关闭</button>
+    </div>
+    <div class="drawer-tabs" id="drawerTabs"></div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="./data/questions.js"></script>
+  <script src="./data/study_data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
