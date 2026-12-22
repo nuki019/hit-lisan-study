@@ -82,15 +82,15 @@ window.LISAN_STUDY = {
         },
         {
           "label": "差补转换与差交分配",
-          "formula": "$A \\setminus B = A \\cap B^c, \\; A \\cap (B \\setminus C) = (A \\cap B) \\setminus (A \\cap C)$"
+          "formula": "$A \\setminus B = A \\cap B^c$\n$A \\cap (B \\setminus C) = (A \\cap B) \\setminus (A \\cap C)$"
         },
         {
           "label": "广义并交分配律",
-          "formula": "$A \\cap \\bigcup_{\\xi\\in I} A_\\xi = \\bigcup_{\\xi\\in I}(A \\cap A_\\xi), \\; A \\cup \\bigcap_{\\xi\\in I} A_\\xi = \\bigcap_{\\xi\\in I}(A \\cup A_\\xi)$"
+          "formula": "$A \\cap \\bigcup_{\\xi\\in I} A_\\xi = \\bigcup_{\\xi\\in I}(A \\cap A_\\xi)$\n$A \\cup \\bigcap_{\\xi\\in I} A_\\xi = \\bigcap_{\\xi\\in I}(A \\cup A_\\xi)$"
         },
         {
           "label": "对称差运算律",
-          "formula": "$A \\triangle B = (A\\setminus B)\\cup(B\\setminus A), \\; A\\triangle A = \\varnothing, \\; A\\cap(B\\triangle C)=(A\\cap B)\\triangle(A\\cap C)$"
+          "formula": "$A \\triangle B = (A\\setminus B)\\cup(B\\setminus A)$\n$A\\triangle A = \\varnothing$\n$A\\cap(B\\triangle C)=(A\\cap B)\\triangle(A\\cap C)$"
         },
         {
           "label": "正闭包与克林闭包",
@@ -102,7 +102,7 @@ window.LISAN_STUDY = {
         },
         {
           "label": "全错排与欧拉函数",
-          "formula": "$D_n = n!\\sum_{k=0}^n \\frac{(-1)^k}{k!}, \\; \\varphi(n) = n\\prod_{p \\mid n}\\left(1-\\frac{1}{p}\\right)$"
+          "formula": "$D_n = n!\\sum_{k=0}^n \\frac{(-1)^k}{k!}$\n$\\varphi(n) = n\\prod_{p \\mid n}\\left(1-\\frac{1}{p}\\right)$"
         }
       ]
     },
@@ -194,23 +194,23 @@ window.LISAN_STUDY = {
       "cheatsheet": [
         {
           "label": "有穷集映射计数",
-          "formula": "$|Y^X|=n^m, \\; \\text{单射 } A_n^m, \\; \\text{双射 } n!, \\; \\text{满射 } \\sum_{k=0}^{n-1}\\binom{n}{k}(-1)^k(n-k)^m$"
+          "formula": "$|Y^X|=n^m$\n$\\text{单射 } A_n^m$\n$\\text{双射 } n!$\n$\\text{满射 } \\sum_{k=0}^{n-1}\\binom{n}{k}(-1)^k(n-k)^m$"
         },
         {
           "label": "原象保持一切运算",
-          "formula": "$f^{-1}(C\\star D)=f^{-1}(C)\\star f^{-1}(D)\\;(\\star\\in\\{\\cup,\\cap,\\triangle,\\setminus\\}), \\; f^{-1}(D^c)=(f^{-1}(D))^c$"
+          "formula": "$f^{-1}(C\\star D)=f^{-1}(C)\\star f^{-1}(D)\\;(\\star\\in\\{\\cup,\\cap,\\triangle,\\setminus\\})$\n$f^{-1}(D^c)=(f^{-1}(D))^c$"
         },
         {
           "label": "象的包含方向",
-          "formula": "$f(A\\cup B)=f(A)\\cup f(B), \\; f(A\\cap B)\\subseteq f(A)\\cap f(B), \\; f(A\\setminus B)\\supseteq f(A)\\setminus f(B)$"
+          "formula": "$f(A\\cup B)=f(A)\\cup f(B)$\n$f(A\\cap B)\\subseteq f(A)\\cap f(B)$\n$f(A\\setminus B)\\supseteq f(A)\\setminus f(B)$"
         },
         {
           "label": "合成单满反推",
-          "formula": "$g\\circ f\\text{ 单}\\implies f\\text{ 单}, \\; g\\circ f\\text{ 满}\\implies g\\text{ 满}, \\; (g\\circ f\\text{ 满}\\land g\\text{ 单})\\implies f\\text{ 满}$"
+          "formula": "$g\\circ f\\text{ 单}\\implies f\\text{ 单}$\n$g\\circ f\\text{ 满}\\implies g\\text{ 满}$\n$(g\\circ f\\text{ 满}\\land g\\text{ 单})\\implies f\\text{ 满}$"
         },
         {
           "label": "可逆与左右逆条件",
-          "formula": "$\\text{可逆}\\iff\\text{双射}, \\; \\text{左可逆}\\iff\\text{单射}, \\; \\text{右可逆}\\iff\\text{满射}, \\; (g\\circ f)^{-1}=f^{-1}\\circ g^{-1}$"
+          "formula": "$\\text{可逆}\\iff\\text{双射}$\n$\\text{左可逆}\\iff\\text{单射}$\n$\\text{右可逆}\\iff\\text{满射}$\n$(g\\circ f)^{-1}=f^{-1}\\circ g^{-1}$"
         },
         {
           "label": "加强抽屉原理",
@@ -218,15 +218,15 @@ window.LISAN_STUDY = {
         },
         {
           "label": "轮换拆对换与奇偶群",
-          "formula": "$(i_1\\cdots i_k)=(i_1i_2)(i_1i_3)\\cdots(i_1i_k), \\; |A_n|=|\\text{奇置换}|=\\frac{n!}{2}$"
+          "formula": "$(i_1\\cdots i_k)=(i_1i_2)(i_1i_3)\\cdots(i_1i_k)$\n$|A_n|=|\\text{奇置换}|=\\frac{n!}{2}$"
         },
         {
           "label": "特征函数代数同构",
-          "formula": "$(2^X,\\cup,\\cap,^c)\\cong(\\mathrm{Ch}(X),\\vee,\\wedge,^c), \\; \\chi\\vee\\chi'=\\chi+\\chi'-\\chi\\chi'$"
+          "formula": "$(2^X,\\cup,\\cap,^c)\\cong(\\mathrm{Ch}(X),\\vee,\\wedge,^c)$\n$\\chi\\vee\\chi'=\\chi+\\chi'-\\chi\\chi'$"
         },
         {
           "label": "轨道稳定子与Polya",
-          "formula": "$|G|=|Z_k|\\cdot|E_k|, \\; l=\\frac{1}{|G|}\\sum_{g\\in G}c_1(g)=\\frac{1}{|G|}\\sum_{g\\in G}m^{c(g)}$"
+          "formula": "$|G|=|Z_k|\\cdot|E_k|$\n$l=\\frac{1}{|G|}\\sum_{g\\in G}c_1(g)=\\frac{1}{|G|}\\sum_{g\\in G}m^{c(g)}$"
         }
       ]
     },
@@ -296,7 +296,7 @@ window.LISAN_STUDY = {
         {
           "kind": "trap",
           "title": "极值元、最值元与上下确界辨析",
-          "core": "设 $B\\subseteq A$：\n- 最小/最大元 $y\\in B$：$\\forall x\\in B$ 均与 $y$ 可比且 $y\\preccurlyeq x$ / $x\\preccurlyeq y$（存在必唯一）\n- 极小/极大元 $y\\in B$：$B$ 中无严格更小/更大元（有限非空集必存在，孤立点兼为极小与极大）\n- 上/下确界：$\n\\sup B$ 为 $B$ 上界集的最小元，$\\inf B$ 为 $B$ 下界集的最大元（未必在 $B$ 中，未必存在）",
+          "core": "设 $B\\subseteq A$：\n- 最小/最大元 $y\\in B$：$\\forall x\\in B$ 均与 $y$ 可比且 $y\\preccurlyeq x$ / $x\\preccurlyeq y$（存在必唯一）\n- 极小/极大元 $y\\in B$：$B$ 中无严格更小/更大元（有限非空集必存在，孤立点兼为极小与极大）\n- 上/下确界：$\\sup B$ 为 $B$ 上界集的最小元，$\\inf B$ 为 $B$ 下界集的最大元（未必在 $B$ 中，未必存在）",
           "detail": "易错：$B$ 的最小元一定是 $\\inf B$，但 $\\inf B$ 未必是 $B$ 的最小元（可能不在 $B$ 内）；\n有限集中若只有唯一极小元，则它必是最小元，但在无限集中不一定成立！",
           "search_kw": "极大元"
         },
@@ -326,7 +326,7 @@ window.LISAN_STUDY = {
         },
         {
           "label": "合成与逆",
-          "formula": "$(R\\circ S)^{-1}=S^{-1}\\circ R^{-1},\\; R\\circ(S\\cap T)\\subseteq(R\\circ S)\\cap(R\\circ T)$"
+          "formula": "$(R\\circ S)^{-1}=S^{-1}\\circ R^{-1}$\n$R\\circ(S\\cap T)\\subseteq(R\\circ S)\\cap(R\\circ T)$"
         },
         {
           "label": "幂重复上界",
@@ -334,11 +334,11 @@ window.LISAN_STUDY = {
         },
         {
           "label": "闭包公式",
-          "formula": "$r(s(R))=s(r(R)),\\; R^+=\\bigcup_{i=1}^n R^i\\ (|X|=n),\\; e(R)=(R\\cup R^{-1})^*$"
+          "formula": "$r(s(R))=s(r(R))$\n$R^+=\\bigcup_{i=1}^n R^i\\ (|X|=n)$\n$e(R)=(R\\cup R^{-1})^*$"
         },
         {
           "label": "Warshall 递推",
-          "formula": "$W^{(k)}_{ij}=W^{(k-1)}_{ij}\\lor(W^{(k-1)}_{ik}\\land W^{(k-1)}_{kj}),\\; W^{(n)}=M_{R^+}$"
+          "formula": "$W^{(k)}_{ij}=W^{(k-1)}_{ij}\\lor(W^{(k-1)}_{ik}\\land W^{(k-1)}_{kj})$\n$W^{(n)}=M_{R^+}$"
         },
         {
           "label": "映射分解",
@@ -421,7 +421,7 @@ window.LISAN_STUDY = {
       "cheatsheet": [
         {
           "label": "可数集闭性",
-          "formula": "无限子集可数；有限并可数；可数个有限集并至多可数；可数个可数集并可数"
+          "formula": "$无限子集可数；有限并可数；可数个有限集并至多可数；可数个可数集并可数$"
         },
         {
           "label": "对角线构造",
@@ -541,43 +541,43 @@ window.LISAN_STUDY = {
       "cheatsheet": [
         {
           "label": "PC 公理 A1~A3",
-          "formula": "A_1: A\\to(B\\to A),　A_2: (A\\to(B\\to C))\\to((A\\to B)\\to(A\\to C)),　A_3: (\\neg A\\to\\neg B)\\to(B\\to A)"
+          "formula": "$A_1: A\\to(B\\to A)$\n$A_2: (A\\to(B\\to C))\\to((A\\to B)\\to(A\\to C))$\n$A_3: (\\neg A\\to\\neg B)\\to(B\\to A)$"
         },
         {
           "label": "PC 基础定理 T1~T4",
-          "formula": "T_1: \\vdash A\\to A;\nT_2: \\vdash A\\Rightarrow\\vdash B\\to A;\nT_3: \\vdash\\neg A\\to(A\\to B)\\ (T_{3'}: A\\to(\\neg A\\to B));\nT_4: \\neg\\neg A\\vdash A"
+          "formula": "$T_1: \\vdash A\\to A$\n$T_2: \\vdash A\\Rightarrow\\vdash B\\to A$\n$T_3: \\vdash\\neg A\\to(A\\to B)\\ (T_{3'}: A\\to(\\neg A\\to B))$\n$T_4: \\neg\\neg A\\vdash A$"
         },
         {
           "label": "PC 传递定理 T5~T7",
-          "formula": "T_5: (B\\to C)\\to((A\\to B)\\to(A\\to C));\nT_6: (A\\to(B\\to C))\\to(B\\to(A\\to C));\nT_7: (A\\to B)\\to((B\\to C)\\to(A\\to C))"
+          "formula": "$T_5: (B\\to C)\\to((A\\to B)\\to(A\\to C))$\n$T_6: (A\\to(B\\to C))\\to(B\\to(A\\to C))$\n$T_7: (A\\to B)\\to((B\\to C)\\to(A\\to C))$"
         },
         {
           "label": "PC 矛盾与双否 T8~T10",
-          "formula": "T_8: (\\neg A\\to A)\\to A;\nT_{8'}: (A\\to\\neg A)\\to\\neg A;\nT_9: \\neg\\neg A\\to A;\nT_{10}: A\\to\\neg\\neg A"
+          "formula": "$T_8: (\\neg A\\to A)\\to A$\n$T_{8'}: (A\\to\\neg A)\\to\\neg A$\n$T_9: \\neg\\neg A\\to A$\n$T_{10}: A\\to\\neg\\neg A$"
         },
         {
           "label": "PC 反转定理 T11~T13",
-          "formula": "T_{11}: (A\\to\\neg B)\\to(B\\to\\neg A);\nT_{12}: (A\\to B)\\to(\\neg B\\to\\neg A);\nT_{13}: (\\neg A\\to B)\\to(\\neg B\\to A)"
+          "formula": "$T_{11}: (A\\to\\neg B)\\to(B\\to\\neg A)$\n$T_{12}: (A\\to B)\\to(\\neg B\\to\\neg A)$\n$T_{13}: (\\neg A\\to B)\\to(\\neg B\\to A)$"
         },
         {
           "label": "PC 合并与中间 T14~T15",
-          "formula": "T_{14}: (A\\to C)\\to((B\\to C)\\to((\\neg A\\to B)\\to C));\nT_{15}: \\vdash A\\to B,\\vdash C\\to D\\Rightarrow\\vdash(B\\to C)\\to(A\\to D)"
+          "formula": "$T_{14}: (A\\to C)\\to((B\\to C)\\to((\\neg A\\to B)\\to C))$\n$T_{15}: \\vdash A\\to B,\\vdash C\\to D\\Rightarrow\\vdash(B\\to C)\\to(A\\to D)$"
         },
         {
           "label": "PC 导出常用变体",
-          "formula": "T_{7'}: (\\neg C\\to(A\\to B))\\to((B\\to C)\\to(A\\to C));\nT_{14'}: (\\neg A\\to C)\\to((B\\to C)\\to((A\\to B)\\to C));\nT_g: (\\neg A\\to B)\\to((\\neg A\\to\\neg B)\\to A)"
+          "formula": "$T_{7'}: (\\neg C\\to(A\\to B))\\to((B\\to C)\\to(A\\to C))$\n$T_{14'}: (\\neg A\\to C)\\to((B\\to C)\\to((A\\to B)\\to C))$\n$T_g: (\\neg A\\to B)\\to((\\neg A\\to\\neg B)\\to A)$"
         },
         {
           "label": "FC 公理 A4~A6",
-          "formula": "A_4: \\forall v A\\to A_t^v\\ (t\\text{可代入});\nA_5: \\forall v(A\\to B)\\to(\\forall v A\\to\\forall v B);\nA_6: A\\to\\forall v A\\ (v\\text{非自由})"
+          "formula": "$A_4: \\forall v A\\to A_t^v\\ (t\\text{可代入})$\n$A_5: \\forall v(A\\to B)\\to(\\forall v A\\to\\forall v B)$\n$A_6: A\\to\\forall v A\\ (v\\text{非自由})$"
         },
         {
           "label": "FC 规则 UG 与 ES",
-          "formula": "\\Gamma\\vdash A\\Rightarrow\\Gamma\\vdash\\forall v A\\ (v\\notin FV(\\Gamma));\n\\Gamma\\vdash\\exists v A,\\,\\Gamma;\nA\\vdash B\\Rightarrow\\Gamma\\vdash B\\ (v\\notin FV(\\Gamma\\cup\\{B\\}))"
+          "formula": "$\\Gamma\\vdash A\\Rightarrow\\Gamma\\vdash\\forall v A\\ (v\\notin FV(\\Gamma))$\n$\\Gamma\\vdash\\exists v A,\\,\\Gamma;A\\vdash B\\Rightarrow\\Gamma\\vdash B\\ (v\\notin FV(\\Gamma\\cup\\{B\\}))$"
         },
         {
           "label": "范式与联结词完备",
-          "formula": "\\text{最小完备集}: \\{\\uparrow\\},\\{\\downarrow\\},\\{\\neg,\\land\\},\\{\\neg,\\lor\\},\\{\\neg,\\to\\};\n(A^*)^\\neg\\Leftrightarrow\\neg A"
+          "formula": "$\\text{最小完备集}: \\{\\uparrow\\},\\{\\downarrow\\},\\{\\neg,\\land\\},\\{\\neg,\\lor\\},\\{\\neg,\\to\\}$\n$(A^*)^\\neg\\Leftrightarrow\\neg A$"
         }
       ]
     },
@@ -662,39 +662,39 @@ window.LISAN_STUDY = {
       "cheatsheet": [
         {
           "label": "握手定理",
-          "formula": "\\sum_{v\\in V} \\deg(v) = 2|E| = 2q"
+          "formula": "$\\sum_{v\\in V} \\deg(v) = 2|E| = 2q$"
         },
         {
           "label": "连通边数阈值",
-          "formula": "q > \\binom{p-1}{2} \\implies G\\text{ 连通}"
+          "formula": "$q > \\binom{p-1}{2} \\implies G\\text{ 连通}$"
         },
         {
           "label": "Ore 连通条件",
-          "formula": "\\forall uv\\notin E,\\ \\deg u+\\deg v \\ge p-1 \\implies G\\text{ 连通},\\ d\\le 2"
+          "formula": "$\\forall uv\\notin E,\\ \\deg u+\\deg v \\ge p-1 \\implies G\\text{ 连通},\\ d\\le 2$"
         },
         {
           "label": "自补图阶与边",
-          "formula": "q = \\frac{p(p-1)}{4},\\ p \\equiv 0,1 \\pmod 4"
+          "formula": "$q = \\frac{p(p-1)}{4},\\ p \\equiv 0,1 \\pmod 4$"
         },
         {
           "label": "偶图判别",
-          "formula": "G\\text{ 为偶图} \\iff \\text{所有圈长均为偶数}"
+          "formula": "$G\\text{ 为偶图} \\iff \\text{所有圈长均为偶数}$"
         },
         {
           "label": "Turán 无K3上界",
-          "formula": "q \\le \\lfloor p^2/4 \\rfloor"
+          "formula": "$q \\le \\lfloor p^2/4 \\rfloor$"
         },
         {
           "label": "欧拉开迹覆盖数",
-          "formula": "2n\\text{ 个奇度点} \\implies \\text{需 } n \\text{ 条开迹}"
+          "formula": "$2n\\text{ 个奇度点} \\implies \\text{需 } n \\text{ 条开迹}$"
         },
         {
           "label": "H图必要条件",
-          "formula": "\\forall \\emptyset\\neq S\\subseteq V,\\ \\omega(G-S) \\le |S|"
+          "formula": "$\\forall \\emptyset\\neq S\\subseteq V,\\ \\omega(G-S) \\le |S|$"
         },
         {
           "label": "Dirac / Ore",
-          "formula": "\\delta \\ge p/2 \\ \\text{或}\\ \\deg u+\\deg v \\ge p\\ (uv\\notin E)"
+          "formula": "$\\delta \\ge p/2 \\ \\text{或}\\ \\deg u+\\deg v \\ge p\\ (uv\\notin E)$"
         }
       ]
     },
@@ -772,35 +772,35 @@ window.LISAN_STUDY = {
       "cheatsheet": [
         {
           "label": "树与森林边数",
-          "formula": "p = q + 1\\ (\\text{树}),\\ q = p - k\\ (k\\text{支森林})"
+          "formula": "$p = q + 1\\ (\\text{树}),\\ q = p - k\\ (k\\text{支森林})$"
         },
         {
           "label": "叶子数公式",
-          "formula": "n_1 = 2 + \\sum_{i\\ge 3}(i-2)n_i"
+          "formula": "$n_1 = 2 + \\sum_{i\\ge 3}(i-2)n_i$"
         },
         {
           "label": "偏心率与中心",
-          "formula": "e(v)=\\max_u d(u,v),\\ \\text{树中心}=1\\text{点或}2\\text{相邻点}"
+          "formula": "$e(v)=\\max_u d(u,v),\\ \\text{树中心}=1\\text{点或}2\\text{相邻点}$"
         },
         {
           "label": "Cayley 树计数",
-          "formula": "t(K_p) = p^{p-2}"
+          "formula": "$t(K_p) = p^{p-2}$"
         },
         {
           "label": "m-正则树计数",
-          "formula": "n = mi + 1,\\ l = (m-1)i + 1"
+          "formula": "$n = mi + 1,\\ l = (m-1)i + 1$"
         },
         {
           "label": "正则二叉树路径",
-          "formula": "E = I + 2i,\\ n \\in [h+1,\\ 2^{h+1}-1]"
+          "formula": "$E = I + 2i,\\ n \\in [h+1,\\ 2^{h+1}-1]$"
         },
         {
           "label": "桥的圈判别",
-          "formula": "e\\text{ 是桥} \\iff e\\text{ 不在任何圈上}"
+          "formula": "$e\\text{ 是桥} \\iff e\\text{ 不在任何圈上}$"
         },
         {
           "label": "圈与割集偶交",
-          "formula": "|C \\cap S| \\equiv 0 \\pmod 2\\ (C\\text{为圈},\\ S\\text{为割集})"
+          "formula": "$|C \\cap S| \\equiv 0 \\pmod 2\\ (C\\text{为圈},\\ S\\text{为割集})$"
         }
       ]
     },
@@ -1100,7 +1100,7 @@ window.LISAN_STUDY = {
         {
           "kind": "thm",
           "title": "正规子群与商群",
-          "core": "$N\\trianglelefteq G$（正规子群）等价条件：$\\forall g\\in G,\\; gN=Ng \\iff \\forall g\\in G,\\; gNg^{-1}\\subseteq N \\iff (aN)(bN)=(ab)N$。\n商群 $G/N=\\{aN\\mid a\\in G\\}$，阶为 $[G:N]=|G|/|N|$。\n指标 $[G:N]=2$ 的子群必为正规子群。",
+          "core": "$N\\trianglelefteq G$（正规子群）等价条件：$\\forall g\\in G$\n$gN=Ng \\iff \\forall g\\in G$\n$gNg^{-1}\\subseteq N \\iff (aN)(bN)=(ab)N$。\n商群 $G/N=\\{aN\\mid a\\in G\\}$，阶为 $[G:N]=|G|/|N|$。\n指标 $[G:N]=2$ 的子群必为正规子群。",
           "detail": "典型正规子群：\n（1）交换群的任意子群；\n（2）群 $G$ 的中心 $Z(G)$；\n（3）换位子群 $G'$（由所有 $aba^{-1}b^{-1}$ 生成，因 $ghg^{-1}=(ghg^{-1}h^{-1})h\\in G'$，且 $G/G'$ 为交换群）；\n（4）任意群同态的核 $\\ker\\varphi$。",
           "search_kw": "正规子群"
         },
@@ -1122,39 +1122,39 @@ window.LISAN_STUDY = {
       "cheatsheet": [
         {
           "label": "左右单位元唯一性",
-          "formula": "\\exists e_l,e_r\\in S \\implies e_l=e_r=e\\text{（唯一）}"
+          "formula": "$\\exists e_l,e_r\\in S \\implies e_l=e_r=e\\text{（唯一）}$"
         },
         {
           "label": "生成左/右/双边理想",
-          "formula": "A\\cup SA,\\; A\\cup AS,\\; A\\cup SA\\cup AS\\cup SAS\\text{（幺半群简为 }SA,AS,SAS\\text{）}"
+          "formula": "$A\\cup SA,\\; A\\cup AS,\\; A\\cup SA\\cup AS\\cup SAS\\text{（幺半群简为 }SA,AS,SAS\\text{）}$"
         },
         {
           "label": "子群判定",
-          "formula": "H\\neq\\varnothing\\text{ 且 }\\forall a,b\\in H,\\;\nab^{-1}\\in H\\text{（有限时只需 }HH\\subseteq H\\text{）}"
+          "formula": "$H\\neq\\varnothing\\text{ 且 }\\forall a,b\\in H,\\; ab^{-1}\\in H\\text{（有限时只需 }HH\\subseteq H\\text{）}$"
         },
         {
           "label": "子群之并充要条件",
-          "formula": "H_1\\cup H_2\\le G \\iff H_1\\subseteq H_2\\text{ 或 }H_2\\subseteq H_1"
+          "formula": "$H_1\\cup H_2\\le G \\iff H_1\\subseteq H_2\\text{ 或 }H_2\\subseteq H_1$"
         },
         {
           "label": "Lagrange 定理",
-          "formula": "|G|=[G:H]\\cdot |H|,\\; |a|\\mid |G|\\text{（有限群）}"
+          "formula": "$|G|=[G:H]\\cdot |H|,\\; |a|\\mid |G|\\text{（有限群）}$"
         },
         {
           "label": "子群乘积计数",
-          "formula": "|HK|=\\dfrac{|H|\\cdot |K|}{|H\\cap K|}"
+          "formula": "$|HK|=\\dfrac{|H|\\cdot |K|}{|H\\cap K|}$"
         },
         {
           "label": "正规子群等价刻画",
-          "formula": "gN=Ng \\iff gNg^{-1}\\subseteq N \\iff (aN)(bN)=(ab)N"
+          "formula": "$gN=Ng \\iff gNg^{-1}\\subseteq N \\iff (aN)(bN)=(ab)N$"
         },
         {
           "label": "群同态基本定理",
-          "formula": "\\ker\\varphi\\trianglelefteq G_1,\\;\nG_1/\\ker\\varphi\\cong\\operatorname{Im}\\varphi;\n\\;\n\\varphi\\text{ 单}\\iff \\ker\\varphi=\\{e_1\\}"
+          "formula": "$\\ker\\varphi\\trianglelefteq G_1,\\; G_1/\\ker\\varphi\\cong\\operatorname{Im}\\varphi$\n$\\varphi\\text{ 单}\\iff \\ker\\varphi=\\{e_1\\}$"
         },
         {
           "label": "直积阶与循环判定",
-          "formula": "|(a,b)|=\\operatorname{lcm}(|a|,|b|);\n\\;\n\\mathbf{Z}_m\\times\\mathbf{Z}_n\\cong\\mathbf{Z}_{mn}\\iff \\gcd(m,n)=1"
+          "formula": "$|(a,b)|=\\operatorname{lcm}(|a|,|b|)$\n$\\mathbf{Z}_m\\times\\mathbf{Z}_n\\cong\\mathbf{Z}_{mn}\\iff \\gcd(m,n)=1$"
         }
       ]
     }
